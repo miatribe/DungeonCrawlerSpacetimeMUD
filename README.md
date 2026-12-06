@@ -1,35 +1,59 @@
 # Dungeon Crawler Spacetime
 
 First-person, grid-based multiplayer dungeon crawler: Godot 4 (GDScript, web) client,
-SpacetimeDB (C#) server, maps from DCMM. See [docs/project-plan.md](docs/project-plan.md).
+SpacetimeDB (C#) server, maps from DCMM. See [docs/project-plan.md](docs/project-plan.md);
+where things stand is in [docs/status.md](docs/status.md).
 
 | Folder | What |
 | --- | --- |
-| `client/` | Godot 4.7 project (Compatibility renderer) |
-| `client/maps/` | DCMM runtime JSON exports (`dcmm-map` v1) |
-| `server/` | SpacetimeDB C# module (milestone 3+) |
-| `tools/` | `gen_tutorial_map.py` (writes `client/maps/tutorial.json`); map importer later (milestone 4) |
-| `docs/` | Plan and the DCMM export format reference |
+| `client/` | Godot 4.7 project (Compatibility renderer, web export preset `Web`) |
+| `client/maps/` | DCMM runtime JSON exports (`dcmm-map` v1). The server imports the shared ones |
+| `server/` | SpacetimeDB 2.11 C# module: `Rules/` (pure, unit-tested) and `Module/` (tables, reducers) |
+| `server-tests/` | `dotnet run` unit tests for `server/Rules` |
+| `tools/` | Map generators (`gen_tutorial_map.py`, `gen_world_maps.py`, `mapgen.py`) and `import_map.py` |
+| `docs/` | Plan, status, DCMM export format, SDK spike notes |
 
 ## Client layout
 
-- `scripts/dcmm/dcmm_map.gd` — `DcmmMap`: parse + validate an export, `can_move`, live edge/prop state
-- `scripts/dcmm/dcmm_level_builder.gd` — geometry: one quad per surface batched per material; doors, gates, hatches, ladders, secret walls, props
-- `scripts/world/move_rules.gd` — step/turn/use durations and the `NextActionAt` gate (mirror in C# on the server)
-- `scripts/dcmm/dcmm_events.gd` — `DcmmEvents`: GDScript event interpreter (conditions, actions, `once`, delayed `runEvent`), semantics from DCMM's `runtime.ts`. `SUPPORTED_ACTIONS` is the list the C# server interpreter must match
-- `scripts/world/local_world.gd` — client-only "server" for the solo tutorial: `request_move` / `request_turn` / `request_use` / `teleport`, following DCMM's movement and use rules
-- `scripts/player/` — first-person view (interpolates `MoveStartedAt` → `NextActionAt`) and input
-- `scripts/main.gd` — local play harness: map, logic, HUD and message log. Custom action `completeTutorial` is stubbed until milestone 3
+- `scripts/game.gd` (main scene `scenes/game.tscn`): sign-in → name → solo tutorial → shared maps
+- `scripts/net/net.gd`: autoload `Net`. Connection, subscriptions, reducer calls
+- `scripts/net/auth_login.gd` + `oidc.gd`: SpacetimeAuth sign-in (OIDC code + PKCE; web redirect or desktop loopback)
+- `scripts/world/online_world.gd`: shared map. Requests become reducers; rows become motion and map state
+- `scripts/world/local_world.gd` + `scripts/dcmm/dcmm_events.gd`: the client-only tutorial world and event interpreter
+- `scripts/world/actors_layer.gd`: other players and monsters (placeholder boxes with name and HP)
+- `scripts/ui/game_ui.gd`: login, name, HUD bars, message log, chat
+- `scripts/main.gd` (`scenes/main.tscn`): the offline map harness (Tab cycles maps)
 
-## Run
+## Run locally
 
-Controls: WASD move/strafe, Q/E or arrows turn, Space use, Tab next map. The tutorial loads first.
+Controls: WASD move/strafe, Q/E turn, Space use, F attack, Enter chat (Esc cancels).
 
 ```powershell
-# tests (from client/)
-godot --headless --script res://tests/run_tests.gd
-# screenshot after scripted inputs (F/B/L/R move, < > turn, U use)
-godot --path . -- --map=res://maps/keep-of-echoes.json --walk="FUF" --screenshot=shot.png
-# regenerate the tutorial map (from the repo root)
-python tools/gen_tutorial_map.py
+$S = "$env:LOCALAPPDATA\SpacetimeDB\spacetime.exe"
+& $S start --listen-addr 127.0.0.1:3000                     # separate terminal
+& $S publish -s local dungeon -p server --yes
+python tools/import_map.py client/maps/hub.json client/maps/crypt.json
+& $S call -s local dungeon admin_configure_auth false '""'   # dev login on
+godot --path client                                         # then "Dev login"
+```
+
+Tests:
+
+```powershell
+cd server-tests; dotnet run                                              # server rules
+godot --headless --path client --script res://tests/run_tests.gd         # client rules + tutorial
+godot --headless --path client res://tests/e2e_online.tscn               # two bots against the local server
+```
+
+Scripted smoke run with a screenshot (F/B/L/R move, `<` `>` turn, U use, X attack):
+
+```powershell
+godot --path client -- --dev-login=user://bot.txt --name=Bot1 "--tutorial-walk=<FU>FRFFFUFFFFR>U<BBLL<U>FFRFF<FF>FF" "--walk=FFF" --screenshot=shot.png
+```
+
+After changing server tables or reducers, regenerate the client bindings:
+
+```powershell
+curl.exe -s "http://127.0.0.1:3000/v1/database/dungeon/schema?version=10" -o schema.json
+godot --headless --path client --script res://tools/codegen_cli.gd -- schema.json dungeon
 ```

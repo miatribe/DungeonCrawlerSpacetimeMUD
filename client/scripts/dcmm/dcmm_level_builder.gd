@@ -5,6 +5,8 @@ extends Node3D
 ## follows its live state. Follows "Building geometry" in the export format doc.
 
 const WALL_THICKNESS := 0.06
+## Server-side markers (spawner -> SpawnPoint) that aren't drawn.
+const HIDDEN_PROP_TYPES: Array[String] = ["spawner"]
 
 var map: DcmmMap
 var _materials: Dictionary = {}    # material id -> StandardMaterial3D
@@ -247,6 +249,8 @@ func _apply_edge_state(e: Dictionary) -> void:
 # --- Props -------------------------------------------------------------------
 
 func _build_prop(p: Dictionary) -> void:
+	if p.type in HIDDEN_PROP_TYPES:
+		return
 	var cell: Vector3i = p._cell
 	var side: String = p.get("side", "")
 	var off: Dictionary = p.get("offset", {})

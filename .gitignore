@@ -12,3 +12,10 @@ server/obj/
 .vs/
 Thumbs.db
 .DS_Store
+
+# Server unit tests
+server-tests/bin/
+server-tests/obj/
+
+# Python
+__pycache__/

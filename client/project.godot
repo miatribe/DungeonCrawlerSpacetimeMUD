@@ -5,14 +5,23 @@ config_version=5
 [application]
 
 config/name="Dungeon Crawler Spacetime"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/game.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+
+SpacetimeDB="*res://spacetime_bindings/schema/spacetime_autoload.gd"
+Net="*res://scripts/net/net.gd"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/SpacetimeDB/plugin.cfg")
 
 [rendering]
 

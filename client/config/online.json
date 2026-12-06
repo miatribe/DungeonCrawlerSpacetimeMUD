@@ -1,0 +1,15 @@
+{
+  "server": "http://127.0.0.1:3000",
+  "database": "dungeon",
+  "allow_dev_login": true,
+  "auth": {
+    "issuer": "https://auth.spacetimedb.com/oidc",
+    "client_id": "",
+    "authorize_url": "https://auth.spacetimedb.com/oidc/auth",
+    "token_url": "https://auth.spacetimedb.com/oidc/token",
+    "scopes": "openid profile",
+    "web_redirect_uri": "",
+    "desktop_redirect_port": 8077,
+    "desktop_redirect_path": "/callback"
+  }
+}

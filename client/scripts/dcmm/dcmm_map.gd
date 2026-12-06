@@ -153,6 +153,11 @@ func edge_on(pos: Vector3i, dir: String) -> Variant:
 	return _edge_by_side.get(side_key(pos, dir))
 
 
+## The edge with canonical key "x,y,z:dir" (the server's EdgeState.key), or null.
+func edge_by_key(key: String) -> Variant:
+	return _edge_by_side.get(key)
+
+
 func edge_by_id(edge_id: String) -> Variant:
 	return _edge_by_id.get(edge_id)
 

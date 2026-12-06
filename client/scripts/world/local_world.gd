@@ -1,5 +1,5 @@
 class_name LocalWorld
-extends RefCounted
+extends GameWorld
 ## Client-only stand-in for the server: runs the same checks the reducers will
 ## (RequestMove, Turn, Use) against a DcmmMap and reports results as state
 ## changes, the way row updates will arrive from SpacetimeDB. Used for the
@@ -8,18 +8,10 @@ extends RefCounted
 ## Movement and use follow DCMM's reference runtime (src/core/logic/runtime.ts).
 ## Map logic is run by DcmmEvents, which listens to the trigger signals here.
 
-## The actor changed. `motion` is "spawn", "step", "fall", "climb", "turn", "bump" or "teleport".
-signal actor_changed(actor: GridActor, motion: String)
 signal cell_exited(actor: GridActor, cell: Vector3i)
 signal cell_entered(actor: GridActor, cell: Vector3i)
 ## A trigger with logic attached fired: kind is "edge" or "prop", trigger is "onUse" or "onBump".
 signal trigger_fired(actor: GridActor, kind: String, target: Dictionary, trigger: String)
-## Feedback text for the player ("The door is closed.").
-signal info(text: String)
-
-var map: DcmmMap
-var player := GridActor.new()
-
 
 func _init(m: DcmmMap) -> void:
 	map = m
