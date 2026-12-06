@@ -1,0 +1,2682 @@
+{
+  "format": "dcmm-map",
+  "schemaVersion": 1,
+  "generator": "DCMM 0.1.0",
+  "map": {
+    "id": "trap-gauntlet",
+    "name": "Trap Gauntlet",
+    "cellSize": 1,
+    "levelHeight": 1,
+    "bounds": {
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "max": {
+        "x": 22,
+        "y": 2,
+        "z": 0
+      }
+    },
+    "start": {
+      "cell": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "facing": "east"
+    },
+    "defaults": {
+      "wall": "stone",
+      "floor": "flagstone",
+      "ceiling": "ceiling"
+    },
+    "onLoad": "arrive",
+    "tags": [
+      "example"
+    ]
+  },
+  "levels": [
+    {
+      "z": -1,
+      "name": "Below"
+    },
+    {
+      "z": 0,
+      "name": "Ground"
+    }
+  ],
+  "cells": [
+    {
+      "pos": {
+        "x": 8,
+        "y": 1,
+        "z": -1
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "stone",
+        "down": "stone"
+      },
+      "onEnter": "spikes"
+    },
+    {
+      "pos": {
+        "x": 12,
+        "y": 1,
+        "z": -1
+      },
+      "surfaces": {
+        "north": "moss",
+        "east": "moss",
+        "south": "moss",
+        "west": "moss",
+        "up": "moss",
+        "down": "dirt"
+      },
+      "onEnter": "cellarLanding"
+    },
+    {
+      "pos": {
+        "x": 13,
+        "y": 1,
+        "z": -1
+      },
+      "surfaces": {
+        "north": "moss",
+        "east": "moss",
+        "south": "moss",
+        "west": "moss",
+        "up": "moss",
+        "down": "dirt"
+      }
+    },
+    {
+      "pos": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 7,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 8,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 9,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 14,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 15,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "rune"
+      },
+      "onEnter": "rune"
+    },
+    {
+      "pos": {
+        "x": 16,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 17,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 18,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 20,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 21,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 22,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      },
+      "onEnter": {
+        "once": true,
+        "actions": [
+          {
+            "type": "showMessage",
+            "text": "A loose stone in the floor ahead. Step on it, then keep moving."
+          }
+        ]
+      }
+    },
+    {
+      "pos": {
+        "x": 4,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      },
+      "onEnter": "dartPlate"
+    },
+    {
+      "pos": {
+        "x": 5,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 7,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      },
+      "onEnter": {
+        "once": true,
+        "actions": [
+          {
+            "type": "showMessage",
+            "text": "A spiked pit fills the middle of this room."
+          }
+        ]
+      }
+    },
+    {
+      "pos": {
+        "x": 8,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 9,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 10,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 11,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      },
+      "onEnter": {
+        "once": true,
+        "actions": [
+          {
+            "type": "showMessage",
+            "text": "The floor here sounds hollow..."
+          }
+        ]
+      }
+    },
+    {
+      "pos": {
+        "x": 12,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      },
+      "onEnter": "trapdoorOpens"
+    },
+    {
+      "pos": {
+        "x": 13,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 14,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      },
+      "onEnter": {
+        "once": true,
+        "actions": [
+          {
+            "type": "showMessage",
+            "text": "Purple runes glow in the floor. Don't step on them."
+          }
+        ]
+      }
+    },
+    {
+      "pos": {
+        "x": 15,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "rune"
+      },
+      "onEnter": "rune"
+    },
+    {
+      "pos": {
+        "x": 16,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 17,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "rune"
+      },
+      "onEnter": "rune"
+    },
+    {
+      "pos": {
+        "x": 18,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 19,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 20,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 21,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      },
+      "onEnter": "slam"
+    },
+    {
+      "pos": {
+        "x": 22,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 1,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 7,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 8,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 9,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 14,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 15,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 16,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 17,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "rune"
+      },
+      "onEnter": "rune"
+    },
+    {
+      "pos": {
+        "x": 18,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 20,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 21,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 22,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "x": 8,
+        "y": 1,
+        "z": -1
+      },
+      "to": {
+        "x": 8,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "up",
+      "type": "pit",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 12,
+        "y": 1,
+        "z": -1
+      },
+      "to": {
+        "x": 13,
+        "y": 1,
+        "z": -1
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "id": "trapdoor",
+      "from": {
+        "x": 12,
+        "y": 1,
+        "z": -1
+      },
+      "to": {
+        "x": 12,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "up",
+      "type": "hatch",
+      "state": "closed"
+    },
+    {
+      "from": {
+        "x": 13,
+        "y": 1,
+        "z": -1
+      },
+      "to": {
+        "x": 13,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "up",
+      "type": "ladder",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 7,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 8,
+        "y": 0,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 7,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 7,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 8,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 9,
+        "y": 0,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 8,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 8,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 9,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 9,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 14,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 15,
+        "y": 0,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 14,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 14,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 15,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 16,
+        "y": 0,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 15,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 15,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 16,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 17,
+        "y": 0,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 16,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 16,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 17,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 18,
+        "y": 0,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 17,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 17,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 18,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 18,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 20,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 21,
+        "y": 0,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 20,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 20,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 21,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 22,
+        "y": 0,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 21,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 21,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 22,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 22,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 1,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 3,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 3,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 4,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 4,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 5,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 5,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 6,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 6,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 7,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 7,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 8,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 7,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 7,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 8,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 9,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 8,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 8,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 9,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 10,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 9,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 9,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 10,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 11,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 11,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 12,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 12,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 13,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 13,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 14,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 14,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 15,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 14,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 14,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 15,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 16,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 15,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 15,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 16,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 17,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 16,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 16,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 17,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 18,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 17,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 17,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 18,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 19,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 18,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 18,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "id": "slam_door",
+      "from": {
+        "x": 19,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 20,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "door",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 20,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 21,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 20,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 20,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 21,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 22,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 21,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 21,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 22,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 22,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      "to": {
+        "x": 1,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 7,
+        "y": 2,
+        "z": 0
+      },
+      "to": {
+        "x": 8,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 8,
+        "y": 2,
+        "z": 0
+      },
+      "to": {
+        "x": 9,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 14,
+        "y": 2,
+        "z": 0
+      },
+      "to": {
+        "x": 15,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 15,
+        "y": 2,
+        "z": 0
+      },
+      "to": {
+        "x": 16,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 16,
+        "y": 2,
+        "z": 0
+      },
+      "to": {
+        "x": 17,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 17,
+        "y": 2,
+        "z": 0
+      },
+      "to": {
+        "x": 18,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 20,
+        "y": 2,
+        "z": 0
+      },
+      "to": {
+        "x": 21,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 21,
+        "y": 2,
+        "z": 0
+      },
+      "to": {
+        "x": 22,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    }
+  ],
+  "props": [
+    {
+      "id": "dart_plate",
+      "type": "pressurePlate",
+      "cell": {
+        "x": 4,
+        "y": 1,
+        "z": 0
+      },
+      "state": "up"
+    },
+    {
+      "id": "drain_lever",
+      "type": "lever",
+      "cell": {
+        "x": 22,
+        "y": 1,
+        "z": 0
+      },
+      "side": "east",
+      "state": "off",
+      "onUse": "drain"
+    }
+  ],
+  "materials": {
+    "brick": {
+      "name": "Red brick",
+      "color": "#a5503a"
+    },
+    "ceiling": {
+      "name": "Ceiling",
+      "color": "#2a2630"
+    },
+    "dirt": {
+      "name": "Dirt",
+      "color": "#5a4632"
+    },
+    "flagstone": {
+      "name": "Flagstone",
+      "color": "#4a4440"
+    },
+    "iron": {
+      "name": "Iron",
+      "color": "#9aa0a8"
+    },
+    "moss": {
+      "name": "Mossy stone",
+      "color": "#5b8a58"
+    },
+    "rune": {
+      "name": "Glowing rune",
+      "color": "#9b5cff"
+    },
+    "stone": {
+      "name": "Grey stone",
+      "color": "#7b8190"
+    },
+    "water": {
+      "name": "Water",
+      "color": "#2f5f8a"
+    },
+    "wood": {
+      "name": "Oak planks",
+      "color": "#8a5a2b"
+    }
+  },
+  "connectionTypes": {
+    "door": {
+      "name": "Wooden door",
+      "kind": "door",
+      "axis": "horizontal",
+      "material": "wood",
+      "initialState": "closed",
+      "states": {
+        "closed": {
+          "passable": false,
+          "blocksSight": true,
+          "transitions": [
+            "open"
+          ]
+        },
+        "open": {
+          "passable": true,
+          "blocksSight": false,
+          "transitions": [
+            "closed"
+          ]
+        },
+        "locked": {
+          "passable": false,
+          "blocksSight": true,
+          "transitions": []
+        }
+      }
+    },
+    "gate": {
+      "name": "Iron gate",
+      "kind": "gate",
+      "axis": "horizontal",
+      "material": "iron",
+      "initialState": "closed",
+      "states": {
+        "closed": {
+          "passable": false,
+          "blocksSight": false,
+          "transitions": []
+        },
+        "open": {
+          "passable": true,
+          "blocksSight": false,
+          "transitions": []
+        }
+      }
+    },
+    "grate": {
+      "name": "Grate",
+      "kind": "grate",
+      "axis": "vertical",
+      "material": "iron",
+      "initialState": "closed",
+      "states": {
+        "closed": {
+          "passable": false,
+          "blocksSight": false,
+          "transitions": []
+        }
+      }
+    },
+    "hatch": {
+      "name": "Trapdoor",
+      "kind": "hatch",
+      "axis": "vertical",
+      "material": "wood",
+      "initialState": "closed",
+      "states": {
+        "closed": {
+          "passable": false,
+          "blocksSight": true,
+          "transitions": [
+            "open"
+          ]
+        },
+        "open": {
+          "passable": true,
+          "blocksSight": false,
+          "transitions": [
+            "closed"
+          ]
+        }
+      }
+    },
+    "ladder": {
+      "name": "Ladder",
+      "kind": "ladder",
+      "axis": "vertical",
+      "material": "wood",
+      "initialState": "open",
+      "states": {
+        "open": {
+          "passable": true,
+          "blocksSight": false
+        }
+      }
+    },
+    "open": {
+      "name": "Open",
+      "kind": "opening",
+      "axis": "vertical",
+      "initialState": "open",
+      "states": {
+        "open": {
+          "passable": true,
+          "blocksSight": false
+        }
+      }
+    },
+    "opening": {
+      "name": "Opening",
+      "kind": "opening",
+      "axis": "horizontal",
+      "initialState": "open",
+      "states": {
+        "open": {
+          "passable": true,
+          "blocksSight": false
+        }
+      }
+    },
+    "pit": {
+      "name": "Pit",
+      "kind": "pit",
+      "axis": "vertical",
+      "initialState": "open",
+      "states": {
+        "open": {
+          "passable": true,
+          "blocksSight": false
+        }
+      }
+    },
+    "secretWall": {
+      "name": "Secret wall",
+      "kind": "wall",
+      "axis": "horizontal",
+      "initialState": "closed",
+      "states": {
+        "closed": {
+          "passable": false,
+          "blocksSight": true,
+          "transitions": []
+        },
+        "open": {
+          "passable": true,
+          "blocksSight": false,
+          "transitions": []
+        }
+      }
+    }
+  },
+  "propTypes": {
+    "button": {
+      "name": "Button",
+      "states": [
+        "up",
+        "down"
+      ],
+      "initialState": "up",
+      "preview": {
+        "color": "#c9ccd1",
+        "icon": "button"
+      }
+    },
+    "chest": {
+      "name": "Chest",
+      "states": [
+        "closed",
+        "open"
+      ],
+      "initialState": "closed",
+      "preview": {
+        "color": "#f2c744",
+        "icon": "chest"
+      }
+    },
+    "lever": {
+      "name": "Lever",
+      "states": [
+        "off",
+        "on"
+      ],
+      "initialState": "off",
+      "preview": {
+        "color": "#c9ccd1",
+        "icon": "lever"
+      }
+    },
+    "pressurePlate": {
+      "name": "Pressure plate",
+      "states": [
+        "up",
+        "down"
+      ],
+      "initialState": "up",
+      "preview": {
+        "color": "#8c8c8c",
+        "icon": "plate"
+      }
+    },
+    "sign": {
+      "name": "Sign",
+      "states": [
+        "default"
+      ],
+      "initialState": "default",
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "preview": {
+        "color": "#c8a46e",
+        "icon": "sign"
+      }
+    }
+  },
+  "customTypes": {},
+  "events": {
+    "arrive": {
+      "actions": [
+        {
+          "type": "showMessage",
+          "text": "Five traps lie between you and the exit. Watch the floor."
+        }
+      ]
+    },
+    "cellarLanding": {
+      "actions": [
+        {
+          "type": "addFlag",
+          "name": "hits",
+          "amount": 1
+        },
+        {
+          "type": "setConnectionState",
+          "target": {
+            "kind": "edge",
+            "id": "trapdoor"
+          },
+          "state": "closed"
+        },
+        {
+          "type": "showMessage",
+          "text": "You land in a damp cellar and the trapdoor snaps shut above you. There's a ladder to the east."
+        }
+      ]
+    },
+    "climbOutOfPit": {
+      "actions": [
+        {
+          "type": "teleport",
+          "to": {
+            "x": 7,
+            "y": 1,
+            "z": 0
+          },
+          "facing": "east"
+        },
+        {
+          "type": "showMessage",
+          "text": "You climb back out. Walk around the pit this time."
+        }
+      ]
+    },
+    "dartFires": {
+      "conditions": [
+        {
+          "type": "playerAt",
+          "pos": {
+            "x": 4,
+            "y": 1,
+            "z": 0
+          }
+        }
+      ],
+      "actions": [
+        {
+          "type": "addFlag",
+          "name": "hits",
+          "amount": 1
+        },
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "dart_plate"
+          },
+          "state": "up"
+        },
+        {
+          "type": "showMessage",
+          "text": "A dart shoots out of the wall and hits you!"
+        }
+      ],
+      "else": [
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "dart_plate"
+          },
+          "state": "up"
+        },
+        {
+          "type": "showMessage",
+          "text": "A dart whistles through the spot where you just stood."
+        }
+      ],
+      "notes": "Fires 1.2 s after the plate. It only hits if the player is still standing on it."
+    },
+    "dartPlate": {
+      "actions": [
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "dart_plate"
+          },
+          "state": "down"
+        },
+        {
+          "type": "showMessage",
+          "text": "Click! The plate sinks under your foot. Move!"
+        },
+        {
+          "type": "runEvent",
+          "event": "dartFires",
+          "delayMs": 1200
+        }
+      ]
+    },
+    "drain": {
+      "once": true,
+      "actions": [
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "drain_lever"
+          },
+          "state": "on"
+        },
+        {
+          "type": "setConnectionState",
+          "target": {
+            "kind": "edge",
+            "id": "slam_door"
+          },
+          "state": "open"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 20,
+            "y": 0,
+            "z": 0
+          },
+          "side": "down",
+          "material": "flagstone"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 21,
+            "y": 0,
+            "z": 0
+          },
+          "side": "down",
+          "material": "flagstone"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 22,
+            "y": 0,
+            "z": 0
+          },
+          "side": "down",
+          "material": "flagstone"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 20,
+            "y": 1,
+            "z": 0
+          },
+          "side": "down",
+          "material": "flagstone"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 21,
+            "y": 1,
+            "z": 0
+          },
+          "side": "down",
+          "material": "flagstone"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 22,
+            "y": 1,
+            "z": 0
+          },
+          "side": "down",
+          "material": "flagstone"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 20,
+            "y": 2,
+            "z": 0
+          },
+          "side": "down",
+          "material": "flagstone"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 21,
+            "y": 2,
+            "z": 0
+          },
+          "side": "down",
+          "material": "flagstone"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 22,
+            "y": 2,
+            "z": 0
+          },
+          "side": "down",
+          "material": "flagstone"
+        },
+        {
+          "type": "showMessage",
+          "text": "The water drains away and the door unlocks."
+        },
+        {
+          "type": "runEvent",
+          "event": "score"
+        }
+      ]
+    },
+    "drowning": {
+      "conditions": [
+        {
+          "type": "state",
+          "target": {
+            "kind": "prop",
+            "id": "drain_lever"
+          },
+          "equals": "off"
+        }
+      ],
+      "actions": [
+        {
+          "type": "addFlag",
+          "name": "hits",
+          "amount": 1
+        },
+        {
+          "type": "showMessage",
+          "text": "The water is up to your chin. Pull the lever!"
+        }
+      ]
+    },
+    "rune": {
+      "actions": [
+        {
+          "type": "addFlag",
+          "name": "hits",
+          "amount": 1
+        },
+        {
+          "type": "teleport",
+          "to": {
+            "x": 14,
+            "y": 1,
+            "z": 0
+          },
+          "facing": "east"
+        },
+        {
+          "type": "showMessage",
+          "text": "The rune flares and throws you back to the start of the hall."
+        }
+      ]
+    },
+    "score": {
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "hits",
+          "op": "==",
+          "value": 0
+        }
+      ],
+      "actions": [
+        {
+          "type": "showMessage",
+          "text": "You beat the gauntlet without a scratch!"
+        }
+      ],
+      "else": [
+        {
+          "type": "showMessage",
+          "text": "You beat the gauntlet. The hits flag shows how often the traps got you."
+        }
+      ]
+    },
+    "slam": {
+      "once": true,
+      "actions": [
+        {
+          "type": "setConnectionState",
+          "target": {
+            "kind": "edge",
+            "id": "slam_door"
+          },
+          "state": "locked"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 20,
+            "y": 0,
+            "z": 0
+          },
+          "side": "down",
+          "material": "water"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 21,
+            "y": 0,
+            "z": 0
+          },
+          "side": "down",
+          "material": "water"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 22,
+            "y": 0,
+            "z": 0
+          },
+          "side": "down",
+          "material": "water"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 20,
+            "y": 1,
+            "z": 0
+          },
+          "side": "down",
+          "material": "water"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 21,
+            "y": 1,
+            "z": 0
+          },
+          "side": "down",
+          "material": "water"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 22,
+            "y": 1,
+            "z": 0
+          },
+          "side": "down",
+          "material": "water"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 20,
+            "y": 2,
+            "z": 0
+          },
+          "side": "down",
+          "material": "water"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 21,
+            "y": 2,
+            "z": 0
+          },
+          "side": "down",
+          "material": "water"
+        },
+        {
+          "type": "setSurface",
+          "cell": {
+            "x": 22,
+            "y": 2,
+            "z": 0
+          },
+          "side": "down",
+          "material": "water"
+        },
+        {
+          "type": "showMessage",
+          "text": "The door slams behind you and water pours in from the walls! There's a lever on the east wall."
+        },
+        {
+          "type": "runEvent",
+          "event": "drowning",
+          "delayMs": 10000
+        }
+      ]
+    },
+    "spikes": {
+      "actions": [
+        {
+          "type": "addFlag",
+          "name": "hits",
+          "amount": 1
+        },
+        {
+          "type": "showMessage",
+          "text": "You fall onto rusty spikes!"
+        },
+        {
+          "type": "runEvent",
+          "event": "climbOutOfPit",
+          "delayMs": 1500
+        }
+      ]
+    },
+    "trapdoorOpens": {
+      "conditions": [
+        {
+          "type": "state",
+          "target": {
+            "kind": "edge",
+            "id": "trapdoor"
+          },
+          "equals": "closed"
+        }
+      ],
+      "actions": [
+        {
+          "type": "setConnectionState",
+          "target": {
+            "kind": "edge",
+            "id": "trapdoor"
+          },
+          "state": "open"
+        },
+        {
+          "type": "showMessage",
+          "text": "The floor gives way!"
+        }
+      ]
+    }
+  },
+  "flags": {
+    "hits": {
+      "type": "int",
+      "initial": 0
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# Godot
+client/.godot/
+client/builds/
+*.translation
+
+# SpacetimeDB C# module
+server/bin/
+server/obj/
+
+# Editors / OS
+.vscode/
+.vs/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,88 @@
+{
+	"module": "SdkSpike",
+	"types": [
+		{
+			"name": "SdkSpikePlayerPos",
+			"godot_type_hint": "SdkSpikePlayerPos",
+			"struct": [
+				{
+					"name": "identity",
+					"type": "__identity__",
+					"godot_type_hint": "PackedByteArray"
+				},
+				{
+					"name": "map_id",
+					"type": "U32",
+					"godot_type_hint": "int"
+				},
+				{
+					"name": "x",
+					"type": "I32",
+					"godot_type_hint": "int"
+				},
+				{
+					"name": "y",
+					"type": "I32",
+					"godot_type_hint": "int"
+				},
+				{
+					"name": "updated",
+					"type": "__timestamp_micros_since_unix_epoch__",
+					"godot_type_hint": "int"
+				}
+			],
+			"table_names": [
+				"player_pos"
+			],
+			"table_name": "player_pos",
+			"primary_key": 0,
+			"primary_key_name": "identity",
+			"is_public": [
+				true
+			]
+		}
+	],
+	"reducers": [
+		{
+			"name": "set_pos",
+			"source_name": "SetPos",
+			"params": [
+				{
+					"name": "mapId",
+					"type": "U32",
+					"godot_type_hint": "int"
+				},
+				{
+					"name": "x",
+					"type": "I32",
+					"godot_type_hint": "int"
+				},
+				{
+					"name": "y",
+					"type": "I32",
+					"godot_type_hint": "int"
+				}
+			],
+			"return_type": {}
+		}
+	],
+	"procedures": [],
+	"tables": [
+		{
+			"name": "sdk_spike_player_pos",
+			"type_idx": 0,
+			"primary_key": 0,
+			"primary_key_name": "identity",
+			"unique_indexes": [
+				{
+					"name": "identity",
+					"type": "__identity__",
+					"godot_type_hint": "PackedByteArray",
+					"constraint_name": "player_pos_identity_key"
+				}
+			],
+			"is_public": true,
+			"is_event": false
+		}
+	]
+}

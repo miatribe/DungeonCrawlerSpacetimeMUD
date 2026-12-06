@@ -1,0 +1,252 @@
+{
+	"sections": [
+		{
+			"Environment": []
+		},
+		{
+			"Typespace": {
+				"types": [
+					{
+						"Product": {
+							"elements": [
+								{
+									"name": {
+										"some": "identity"
+									},
+									"algebraic_type": {
+										"Product": {
+											"elements": [
+												{
+													"name": {
+														"some": "__identity__"
+													},
+													"algebraic_type": {
+														"U256": []
+													}
+												}
+											]
+										}
+									}
+								},
+								{
+									"name": {
+										"some": "map_id"
+									},
+									"algebraic_type": {
+										"U32": []
+									}
+								},
+								{
+									"name": {
+										"some": "x"
+									},
+									"algebraic_type": {
+										"I32": []
+									}
+								},
+								{
+									"name": {
+										"some": "y"
+									},
+									"algebraic_type": {
+										"I32": []
+									}
+								},
+								{
+									"name": {
+										"some": "updated"
+									},
+									"algebraic_type": {
+										"Product": {
+											"elements": [
+												{
+													"name": {
+														"some": "__timestamp_micros_since_unix_epoch__"
+													},
+													"algebraic_type": {
+														"I64": []
+													}
+												}
+											]
+										}
+									}
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"Types": [
+				{
+					"source_name": {
+						"scope": [],
+						"source_name": "PlayerPos"
+					},
+					"ty": 0.0,
+					"custom_ordering": true
+				}
+			]
+		},
+		{
+			"Tables": [
+				{
+					"source_name": "PlayerPos",
+					"product_type_ref": 0.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "PlayerPos_Identity_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Identity"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "PlayerPos_MapId_idx_btree"
+							},
+							"accessor_name": {
+								"some": "MapId"
+							},
+							"algorithm": {
+								"BTree": [
+									1.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "player_pos_identity_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Public": []
+					},
+					"default_values": [],
+					"is_event": false
+				}
+			]
+		},
+		{
+			"Reducers": [
+				{
+					"source_name": "ClientConnected",
+					"params": {
+						"elements": []
+					},
+					"visibility": {
+						"Private": []
+					},
+					"ok_return_type": {
+						"Product": {
+							"elements": []
+						}
+					},
+					"err_return_type": {
+						"String": []
+					}
+				},
+				{
+					"source_name": "SetPos",
+					"params": {
+						"elements": [
+							{
+								"name": {
+									"some": "mapId"
+								},
+								"algebraic_type": {
+									"U32": []
+								}
+							},
+							{
+								"name": {
+									"some": "x"
+								},
+								"algebraic_type": {
+									"I32": []
+								}
+							},
+							{
+								"name": {
+									"some": "y"
+								},
+								"algebraic_type": {
+									"I32": []
+								}
+							}
+						]
+					},
+					"visibility": {
+						"ClientCallable": []
+					},
+					"ok_return_type": {
+						"Product": {
+							"elements": []
+						}
+					},
+					"err_return_type": {
+						"String": []
+					}
+				}
+			]
+		},
+		{
+			"LifeCycleReducers": [
+				{
+					"lifecycle_spec": {
+						"OnConnect": []
+					},
+					"function_name": "client_connected"
+				}
+			]
+		},
+		{
+			"ExplicitNames": {
+				"entries": [
+					{
+						"Table": {
+							"source_name": "PlayerPos",
+							"canonical_name": "player_pos"
+						}
+					},
+					{
+						"Function": {
+							"source_name": "ClientConnected",
+							"canonical_name": "client_connected"
+						}
+					},
+					{
+						"Function": {
+							"source_name": "SetPos",
+							"canonical_name": "set_pos"
+						}
+					}
+				]
+			}
+		}
+	]
+}

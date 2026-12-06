@@ -1,0 +1,1343 @@
+{
+  "format": "dcmm-map",
+  "schemaVersion": 1,
+  "generator": "tools/gen_tutorial_map.py",
+  "map": {
+    "id": "tutorial",
+    "name": "The Cellar (Tutorial)",
+    "cellSize": 1,
+    "levelHeight": 1,
+    "bounds": {
+      "min": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "max": {
+        "x": 11,
+        "y": 2,
+        "z": 1
+      }
+    },
+    "start": {
+      "cell": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "facing": "east"
+    },
+    "defaults": {
+      "wall": "stone",
+      "floor": "flagstone",
+      "ceiling": "ceiling"
+    },
+    "onLoad": {
+      "actions": [
+        {
+          "type": "showMessage",
+          "text": "Welcome, delver. W/S walk, A/D sidestep, Q/E turn. Turn to the sign on the north wall and press Space."
+        }
+      ]
+    },
+    "tags": [
+      "tutorial"
+    ]
+  },
+  "levels": [
+    {
+      "z": 0,
+      "name": "Cellar"
+    },
+    {
+      "z": 1,
+      "name": "Stairwell"
+    }
+  ],
+  "cells": [
+    {
+      "pos": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 5,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 6,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 7,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 9,
+        "y": 0,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 3,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 4,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      },
+      "onEnter": {
+        "once": true,
+        "actions": [
+          {
+            "type": "showMessage",
+            "text": "A door blocks the way. Face it and press Space to open it."
+          }
+        ]
+      }
+    },
+    {
+      "pos": {
+        "x": 5,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      },
+      "onEnter": {
+        "once": true,
+        "actions": [
+          {
+            "type": "showMessage",
+            "text": "Gates have no handle. Look around this room for levers."
+          }
+        ]
+      }
+    },
+    {
+      "pos": {
+        "x": 6,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 7,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 8,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 9,
+        "y": 1,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      },
+      "onEnter": {
+        "once": true,
+        "actions": [
+          {
+            "type": "showMessage",
+            "text": "There's a ladder to the north. Walk forward into it to climb."
+          }
+        ]
+      }
+    },
+    {
+      "pos": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 1,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 2,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "brick",
+        "east": "brick",
+        "south": "brick",
+        "west": "brick",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 5,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 6,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 7,
+        "y": 2,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 9,
+        "y": 0,
+        "z": 1
+      },
+      "surfaces": {
+        "north": "wood",
+        "east": "wood",
+        "south": "wood",
+        "west": "wood",
+        "up": "ceiling",
+        "down": "wood"
+      }
+    },
+    {
+      "pos": {
+        "x": 10,
+        "y": 0,
+        "z": 1
+      },
+      "surfaces": {
+        "north": "wood",
+        "east": "wood",
+        "south": "wood",
+        "west": "wood",
+        "up": "ceiling",
+        "down": "wood"
+      }
+    },
+    {
+      "pos": {
+        "x": 11,
+        "y": 0,
+        "z": 1
+      },
+      "surfaces": {
+        "north": "wood",
+        "east": "wood",
+        "south": "wood",
+        "west": "wood",
+        "up": "ceiling",
+        "down": "wood"
+      },
+      "onEnter": "finish"
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 5,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 6,
+        "y": 0,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 5,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 5,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 6,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 7,
+        "y": 0,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 6,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 6,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 7,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 7,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 9,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 9,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 9,
+        "y": 0,
+        "z": 0
+      },
+      "to": {
+        "x": 9,
+        "y": 0,
+        "z": 1
+      },
+      "dir": "up",
+      "type": "ladder",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 1,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 3,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 2,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 3,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 4,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 4,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 5,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "id": "first_door",
+      "type": "door",
+      "state": "closed"
+    },
+    {
+      "from": {
+        "x": 5,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 6,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 5,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 5,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 6,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 7,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 6,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 6,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 7,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 8,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "id": "gate",
+      "type": "gate",
+      "state": "closed",
+      "onBump": "bumpGate"
+    },
+    {
+      "from": {
+        "x": 7,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 7,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 8,
+        "y": 1,
+        "z": 0
+      },
+      "to": {
+        "x": 9,
+        "y": 1,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      "to": {
+        "x": 1,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 1,
+        "y": 2,
+        "z": 0
+      },
+      "to": {
+        "x": 2,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 5,
+        "y": 2,
+        "z": 0
+      },
+      "to": {
+        "x": 6,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 6,
+        "y": 2,
+        "z": 0
+      },
+      "to": {
+        "x": 7,
+        "y": 2,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 9,
+        "y": 0,
+        "z": 1
+      },
+      "to": {
+        "x": 10,
+        "y": 0,
+        "z": 1
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 10,
+        "y": 0,
+        "z": 1
+      },
+      "to": {
+        "x": 11,
+        "y": 0,
+        "z": 1
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    }
+  ],
+  "props": [
+    {
+      "id": "sign_start",
+      "type": "sign",
+      "cell": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "side": "north",
+      "state": "default",
+      "onUse": "readSign",
+      "params": {
+        "text": "Every delver starts in the cellar."
+      }
+    },
+    {
+      "id": "lever_a",
+      "type": "lever",
+      "cell": {
+        "x": 5,
+        "y": 0,
+        "z": 0
+      },
+      "side": "north",
+      "state": "off",
+      "onUse": "pullLeverA"
+    },
+    {
+      "id": "lever_b",
+      "type": "lever",
+      "cell": {
+        "x": 7,
+        "y": 2,
+        "z": 0
+      },
+      "side": "south",
+      "state": "off",
+      "onUse": "pullLeverB"
+    }
+  ],
+  "materials": {
+    "brick": {
+      "name": "Red brick",
+      "color": "#a5503a"
+    },
+    "ceiling": {
+      "name": "Ceiling",
+      "color": "#2a2630"
+    },
+    "flagstone": {
+      "name": "Flagstone",
+      "color": "#4a4440"
+    },
+    "iron": {
+      "name": "Iron",
+      "color": "#9aa0a8"
+    },
+    "stone": {
+      "name": "Grey stone",
+      "color": "#7b8190"
+    },
+    "wood": {
+      "name": "Oak planks",
+      "color": "#8a5a2b"
+    }
+  },
+  "connectionTypes": {
+    "door": {
+      "name": "Wooden door",
+      "kind": "door",
+      "axis": "horizontal",
+      "material": "wood",
+      "initialState": "closed",
+      "states": {
+        "closed": {
+          "passable": false,
+          "blocksSight": true,
+          "transitions": [
+            "open"
+          ]
+        },
+        "open": {
+          "passable": true,
+          "blocksSight": false,
+          "transitions": [
+            "closed"
+          ]
+        },
+        "locked": {
+          "passable": false,
+          "blocksSight": true,
+          "transitions": []
+        }
+      }
+    },
+    "gate": {
+      "name": "Iron gate",
+      "kind": "gate",
+      "axis": "horizontal",
+      "material": "iron",
+      "initialState": "closed",
+      "states": {
+        "closed": {
+          "passable": false,
+          "blocksSight": false,
+          "transitions": []
+        },
+        "open": {
+          "passable": true,
+          "blocksSight": false,
+          "transitions": []
+        }
+      }
+    },
+    "ladder": {
+      "name": "Ladder",
+      "kind": "ladder",
+      "axis": "vertical",
+      "material": "wood",
+      "initialState": "open",
+      "states": {
+        "open": {
+          "passable": true,
+          "blocksSight": false
+        }
+      }
+    },
+    "opening": {
+      "name": "Opening",
+      "kind": "opening",
+      "axis": "horizontal",
+      "initialState": "open",
+      "states": {
+        "open": {
+          "passable": true,
+          "blocksSight": false
+        }
+      }
+    }
+  },
+  "propTypes": {
+    "lever": {
+      "name": "Lever",
+      "states": [
+        "off",
+        "on"
+      ],
+      "initialState": "off",
+      "preview": {
+        "color": "#c9ccd1",
+        "icon": "lever"
+      }
+    },
+    "sign": {
+      "name": "Sign",
+      "states": [
+        "default"
+      ],
+      "initialState": "default",
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": ""
+        }
+      ],
+      "preview": {
+        "color": "#c8a46e",
+        "icon": "sign"
+      }
+    }
+  },
+  "customTypes": {
+    "completeTutorial": {
+      "category": "action",
+      "name": "Complete tutorial",
+      "params": []
+    }
+  },
+  "events": {
+    "readSign": {
+      "actions": [
+        {
+          "type": "showMessage",
+          "text": "\"Every delver starts in the cellar. Doors open, levers pull, ladders climb.\""
+        }
+      ]
+    },
+    "pullLeverA": {
+      "conditions": [
+        {
+          "type": "state",
+          "target": {
+            "kind": "prop",
+            "id": "lever_a"
+          },
+          "equals": "off"
+        }
+      ],
+      "actions": [
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "lever_a"
+          },
+          "state": "on"
+        },
+        {
+          "type": "runEvent",
+          "event": "checkGate"
+        }
+      ],
+      "else": [
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "lever_a"
+          },
+          "state": "off"
+        },
+        {
+          "type": "runEvent",
+          "event": "checkGate"
+        }
+      ]
+    },
+    "pullLeverB": {
+      "conditions": [
+        {
+          "type": "state",
+          "target": {
+            "kind": "prop",
+            "id": "lever_b"
+          },
+          "equals": "off"
+        }
+      ],
+      "actions": [
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "lever_b"
+          },
+          "state": "on"
+        },
+        {
+          "type": "runEvent",
+          "event": "checkGate"
+        }
+      ],
+      "else": [
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "lever_b"
+          },
+          "state": "off"
+        },
+        {
+          "type": "runEvent",
+          "event": "checkGate"
+        }
+      ]
+    },
+    "checkGate": {
+      "conditions": [
+        {
+          "type": "state",
+          "target": {
+            "kind": "prop",
+            "id": "lever_a"
+          },
+          "equals": "on"
+        },
+        {
+          "type": "state",
+          "target": {
+            "kind": "prop",
+            "id": "lever_b"
+          },
+          "equals": "on"
+        }
+      ],
+      "actions": [
+        {
+          "type": "setConnectionState",
+          "target": {
+            "kind": "edge",
+            "id": "gate"
+          },
+          "state": "open"
+        },
+        {
+          "type": "addFlag",
+          "name": "gate_openings",
+          "amount": 1
+        },
+        {
+          "type": "showMessage",
+          "text": "Both levers are down. The gate rattles open!"
+        }
+      ],
+      "else": [
+        {
+          "type": "setConnectionState",
+          "target": {
+            "kind": "edge",
+            "id": "gate"
+          },
+          "state": "closed"
+        },
+        {
+          "type": "showMessage",
+          "text": "A lever clicks. Somewhere, a mechanism waits for its partner."
+        }
+      ],
+      "notes": "Runs after either lever moves. Both on opens the gate; anything else closes it."
+    },
+    "bumpGate": {
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "gate_openings",
+          "op": ">",
+          "value": 0
+        }
+      ],
+      "actions": [
+        {
+          "type": "showMessage",
+          "text": "The gate has closed again. Both levers must be down."
+        }
+      ],
+      "else": [
+        {
+          "type": "showMessage",
+          "text": "The iron gate won't budge. There are two levers in this room."
+        }
+      ]
+    },
+    "finish": {
+      "once": true,
+      "actions": [
+        {
+          "type": "showMessage",
+          "text": "Daylight! You've made it out of the cellar."
+        },
+        {
+          "type": "custom",
+          "custom": "completeTutorial",
+          "params": {}
+        }
+      ]
+    }
+  },
+  "flags": {
+    "gate_openings": {
+      "type": "int",
+      "initial": 0
+    }
+  }
+}
