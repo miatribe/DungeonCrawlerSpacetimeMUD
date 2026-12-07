@@ -1,6 +1,6 @@
 # Status (2026-12-06)
 
-M0–M2 were committed in `1a072d0`. This round wrote M3–M8 as a first playable pass. None of it is committed yet.
+M0–M2 are in commit `1a072d0`, and M3–M8 (a first playable pass) are in `428cade`. Both are pushed to [miatribe/DungeonCrawlerSpacetimeMUD](https://github.com/miatribe/DungeonCrawlerSpacetimeMUD).
 
 ## What works, and how it was checked
 
