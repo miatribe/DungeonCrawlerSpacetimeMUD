@@ -1,8 +1,9 @@
 class_name PlayerInput
 extends Node
 ## Reads first-person controls and turns them into LocalWorld requests with
-## absolute directions. A held key repeats as soon as the action window opens;
-## a tap that arrives slightly early is buffered briefly instead of dropped.
+## absolute directions. A held movement key repeats as soon as the action window opens;
+## turning, use and attack happen once per press. A press that arrives slightly early is
+## buffered briefly instead of dropped.
 
 const BUFFER_MS := 250
 
@@ -59,8 +60,9 @@ func _process(_delta: float) -> void:
 		_buffered = ""
 		_perform(action, now, true)
 		return
-	# Held keys repeat (no bump spam against walls).
-	for action: String in ["move_forward", "move_back", "strafe_left", "strafe_right", "turn_left", "turn_right"]:
+	# Held movement keys repeat (no bump spam against walls). Turns, use and attack don't:
+	# one per press.
+	for action: String in ["move_forward", "move_back", "strafe_left", "strafe_right"]:
 		if Input.is_action_pressed(action) and _perform(action, now, false):
 			return
 
