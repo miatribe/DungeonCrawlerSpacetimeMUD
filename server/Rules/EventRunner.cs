@@ -57,10 +57,10 @@ public sealed class EventRunner
     {
         "state", "flag", "playerAt", "playerFacing", "eventFired", "any", "not", "custom",
     };
-    /// spawnMonster {monster, at}, changeMap {map, cell?, facing?}, heal {amount?}.
+    /// spawnMonster {monster, at}, changeMap {map, cell?, facing?}, heal {amount?, cooldownSec?}.
     public static readonly HashSet<string> SupportedCustomActions = new() { "spawnMonster", "changeMap", "heal" };
-    /// minLevel {level}.
-    public static readonly HashSet<string> SupportedCustomConditions = new() { "minLevel" };
+    /// minLevel {level}, healReady {} (the player's heal cooldown is over).
+    public static readonly HashSet<string> SupportedCustomConditions = new() { "minLevel", "healReady" };
 
     readonly IEventHost host;
     int depth;

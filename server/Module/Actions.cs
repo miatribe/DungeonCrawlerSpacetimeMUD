@@ -177,7 +177,7 @@ public static partial class Module
         p.MoveStartedAt = Math.Max(now, p.NextActionAt);
         p.NextActionAt = MoveRules.NextActionAfter(now, p.NextActionAt, MoveRules.AttackMs);
         p.LastMotion = Motion.Attack;
-        if (CanMoveIgnoringOccupants(ctx, p.MapId, p.X, p.Y, p.Z, p.Facing))
+        if (CanMove(ctx, p.MapId, p.X, p.Y, p.Z, p.Facing))
         {
             var (dx, dy, _) = Grid.Delta(p.Facing);
             if (EnemyAt(ctx, p.MapId, p.X + dx, p.Y + dy, p.Z) is { } enemy)
@@ -202,19 +202,18 @@ public static partial class Module
                 }
                 else
                 {
-                    // Being hit makes it notice you.
-                    enemy.State = EnemyAi.Chase;
-                    enemy.Aggro = Math.Max(enemy.Aggro, Grid.Manhattan(enemy.X, enemy.Y, p.X, p.Y) + 3);
+                    // Being hit makes it notice you, unless it's already given up and heading home.
+                    if (enemy.State != EnemyAi.Return)
+                    {
+                        enemy.State = EnemyAi.Chase;
+                        enemy.Aggro = Math.Max(enemy.Aggro, Grid.Manhattan(enemy.X, enemy.Y, p.X, p.Y) + 3);
+                    }
                     ctx.Db.Enemy.Id.Update(enemy);
                 }
             }
         }
         ctx.Db.Player.Identity.Update(p);
     }
-
-    /// Is the side open (edge passable, far cell exists), regardless of who stands there.
-    static bool CanMoveIgnoringOccupants(ReducerContext ctx, uint mapId, int x, int y, int z, byte dir)
-        => CanMove(ctx, mapId, x, y, z, dir);
 
     static void KillEnemy(ReducerContext ctx, Enemy enemy, long now)
     {

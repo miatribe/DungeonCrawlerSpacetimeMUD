@@ -59,7 +59,8 @@ public static partial class Module
         public long SentAt;
     }
 
-    /// Text for one player (event showMessage, level-ups, deaths). Clients subscribe to their own.
+    /// Text for one player (event showMessage, level-ups, deaths). Public so clients can
+    /// subscribe, but OwnMessagesOnly below means each client only ever sees its own rows.
     [SpacetimeDB.Table(Accessor = "PlayerMessage", Public = true)]
     public partial class PlayerMessage
     {
@@ -68,6 +69,22 @@ public static partial class Module
         public string Text = "";
         public string Kind = "";
         public long SentAt;
+    }
+
+#pragma warning disable STDB_UNSTABLE
+    /// Row-level security: a client's queries on player_message only return its own rows,
+    /// whatever SQL it sends. (Experimental in SpacetimeDB 2.11.)
+    [SpacetimeDB.ClientVisibilityFilter]
+    public static readonly Filter OwnMessagesOnly = new Filter.Sql("SELECT * FROM player_message WHERE owner = :sender");
+#pragma warning restore STDB_UNSTABLE
+
+    /// Per-player cooldowns that aren't the action slot, e.g. "identity|heal". Server-only.
+    [SpacetimeDB.Table(Accessor = "Cooldown")]
+    public partial class Cooldown
+    {
+        [SpacetimeDB.PrimaryKey] public string Key = "";
+        [SpacetimeDB.Index.BTree] public Identity Owner;
+        public long ReadyAt;
     }
 
     // --- Maps (imported from DCMM exports by AdminLoadMap) -------------------------------

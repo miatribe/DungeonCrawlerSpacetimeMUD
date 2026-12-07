@@ -2765,8 +2765,17 @@
         {
           "name": "amount",
           "type": "int"
+        },
+        {
+          "name": "cooldownSec",
+          "type": "int"
         }
       ]
+    },
+    "healReady": {
+      "category": "condition",
+      "name": "Player can be healed (cooldown over)",
+      "params": []
     },
     "minLevel": {
       "category": "condition",
@@ -2937,9 +2946,32 @@
       ],
       "actions": [
         {
+          "type": "runEvent",
+          "event": "altarHeal"
+        }
+      ],
+      "else": [
+        {
+          "type": "showMessage",
+          "text": "The altar is cold to the touch. (Level 4 to use it.)"
+        }
+      ]
+    },
+    "altarHeal": {
+      "conditions": [
+        {
+          "type": "custom",
+          "custom": "healReady",
+          "params": {}
+        }
+      ],
+      "actions": [
+        {
           "type": "custom",
           "custom": "heal",
-          "params": {}
+          "params": {
+            "cooldownSec": 60
+          }
         },
         {
           "type": "showMessage",
@@ -2949,7 +2981,7 @@
       "else": [
         {
           "type": "showMessage",
-          "text": "The altar is cold to the touch. (Level 4 to use it.)"
+          "text": "The altar's glow is faint. It needs time to gather strength."
         }
       ]
     },

@@ -2,8 +2,8 @@
 # FILE WILL NOT BE SAVED. MODIFY TABLES IN YOUR MODULE SOURCE CODE INSTEAD.
 class_name DungeonPlayerTable extends _ModuleTable
 
-var identity: DungeonPlayerIdentityUniqueIndex
 var name_lower: DungeonPlayerNameLowerUniqueIndex
+var identity: DungeonPlayerIdentityUniqueIndex
 
 func _init() -> void:
 	set_meta("table_name", "player")
@@ -13,8 +13,8 @@ func _init() -> void:
 static func create(p_local_db: LocalDatabase) -> DungeonPlayerTable:
 	var table: DungeonPlayerTable = DungeonPlayerTable.new()
 	table._db = p_local_db
-	table.identity = DungeonPlayerIdentityUniqueIndex.create(p_local_db)
 	table.name_lower = DungeonPlayerNameLowerUniqueIndex.create(p_local_db)
+	table.identity = DungeonPlayerIdentityUniqueIndex.create(p_local_db)
 	return table
 
 func iter() -> Array[DungeonPlayer]:

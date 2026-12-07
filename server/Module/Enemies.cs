@@ -56,7 +56,18 @@ public static partial class Module
         bool Open(int x, int y, int z, byte d) => CanMove(ctx, mapId, x, y, z, d);
 
         var targets = players.Where(p => p.MapId == mapId && p.Hp > 0).Select(p => new EnemyAi.Target(0, p.X, p.Y, p.Z)).ToList();
-        var decision = EnemyAi.Decide(enemy.X, enemy.Y, enemy.Z, enemy.Facing, enemy.Aggro, targets, CanStep, Open, ctx.Rng);
+        // Spawner enemies are leashed to their spawner; ones from spawnMonster events roam free.
+        var spawn = enemy.SpawnId != 0 ? ctx.Db.SpawnPoint.Id.Find(enemy.SpawnId) : null;
+        EnemyAi.Home? home = spawn is null ? null : new(spawn.X, spawn.Y, spawn.Z, EnemyAi.LeashFor(spawn.Aggro));
+        var decision = EnemyAi.Decide(enemy.X, enemy.Y, enemy.Z, enemy.Facing, enemy.Aggro, targets, CanStep, Open, ctx.Rng,
+            home, enemy.State);
+        if (decision.NewState == EnemyAi.Return && enemy.State != EnemyAi.Return && spawn is not null)
+        {
+            // Giving up the chase: heal up and forget the provocation, so it can't be kited
+            // to the edge of its leash and whittled down.
+            enemy.Hp = enemy.MaxHp;
+            enemy.Aggro = spawn.Aggro;
+        }
         enemy.State = decision.NewState;
         enemy.MoveStartedAt = now;
         switch (decision.Kind)
@@ -78,6 +89,21 @@ public static partial class Module
                 enemy.Facing = decision.Dir;
                 enemy.LastMotion = Motion.Step;
                 enemy.NextActionAt = now + stats.StepMs;
+                break;
+            }
+            case EnemyAi.Kind.Reset:
+            {
+                if (spawn is null || Occupied(spawn.X, spawn.Y, spawn.Z))
+                {
+                    enemy.State = EnemyAi.Return;   // try again next think
+                    enemy.NextActionAt = now + 500;
+                    break;
+                }
+                (enemy.X, enemy.Y, enemy.Z) = (spawn.X, spawn.Y, spawn.Z);
+                enemy.Hp = enemy.MaxHp;
+                enemy.Aggro = spawn.Aggro;
+                enemy.LastMotion = Motion.Teleport;
+                enemy.NextActionAt = now + 800;
                 break;
             }
             case EnemyAi.Kind.Attack:

@@ -222,8 +222,6 @@ public static partial class Module
             Tell(ctx, pl.Identity, $"{def.Name} was closed. You're back in town.", "info");
         }
         ClearMap(ctx, def.Id);
-        foreach (var r in ctx.Db.DelayedEvent.Iter().Where(r => r.MapId == def.Id).ToList())
-            ctx.Db.DelayedEvent.ScheduledId.Delete(r.ScheduledId);
         ctx.Db.MapDef.Id.Delete(def.Id);
         Log.Info($"unloaded map '{mapKey}' ({def.Id})");
     }
@@ -243,5 +241,9 @@ public static partial class Module
         foreach (var r in ctx.Db.SurfaceState.MapId.Filter(mapId).ToList()) ctx.Db.SurfaceState.Id.Delete(r.Id);
         foreach (var r in ctx.Db.SpawnPoint.MapId.Filter(mapId).ToList()) ctx.Db.SpawnPoint.Id.Delete(r.Id);
         foreach (var r in ctx.Db.Enemy.MapId.Filter(mapId).ToList()) ctx.Db.Enemy.Id.Delete(r.Id);
+        foreach (var r in ctx.Db.CombatEvent.MapId.Filter(mapId).ToList()) ctx.Db.CombatEvent.Id.Delete(r.Id);
+        // Pending runEvent delays would otherwise fire against the reloaded (or removed) map.
+        foreach (var r in ctx.Db.DelayedEvent.Iter().Where(r => r.MapId == mapId).ToList())
+            ctx.Db.DelayedEvent.ScheduledId.Delete(r.ScheduledId);
     }
 }

@@ -2,8 +2,8 @@
 # FILE WILL NOT BE SAVED. MODIFY TABLES IN YOUR MODULE SOURCE CODE INSTEAD.
 class_name DungeonSurfaceStateTable extends _ModuleTable
 
-var id: DungeonSurfaceStateIdUniqueIndex
 var key: DungeonSurfaceStateKeyUniqueIndex
+var id: DungeonSurfaceStateIdUniqueIndex
 
 func _init() -> void:
 	set_meta("table_name", "surface_state")
@@ -13,8 +13,8 @@ func _init() -> void:
 static func create(p_local_db: LocalDatabase) -> DungeonSurfaceStateTable:
 	var table: DungeonSurfaceStateTable = DungeonSurfaceStateTable.new()
 	table._db = p_local_db
-	table.id = DungeonSurfaceStateIdUniqueIndex.create(p_local_db)
 	table.key = DungeonSurfaceStateKeyUniqueIndex.create(p_local_db)
+	table.id = DungeonSurfaceStateIdUniqueIndex.create(p_local_db)
 	return table
 
 func iter() -> Array[DungeonSurfaceState]:

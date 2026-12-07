@@ -59,10 +59,11 @@ def hub():
 
     b.event("readWelcome", actions=[msg("\"Lanternfall Square. Delvers rest here; the dead do not follow.\"")])
     b.event("readCryptSign", actions=[msg("\"The Old Crypt. Rats in the halls, bones in the deep. Two levers open the ossuary gate.\"")])
-    b.event("drink", actions=[custom("heal"), msg("The cold water restores you.")])
+    # The hub has no monsters, so its heals have no cooldown.
+    b.event("drink", actions=[custom("heal", cooldownSec=0), msg("The cold water restores you.")])
     b.event("pray",
             conditions=[custom_condition("minLevel", level=5)],
-            actions=[msg("The shrine hums. The deep crypt will not turn you away."), custom("heal")],
+            actions=[msg("The shrine hums. The deep crypt will not turn you away."), custom("heal", cooldownSec=0)],
             **{"else": [msg("The shrine is silent. Return when you are stronger (level 5).")]})
     b.event("toCrypt", actions=[custom("changeMap", map="crypt")])
     return b
@@ -113,8 +114,13 @@ def crypt():
     b.event("readEntry", actions=[msg("\"Mind the rats. Pull both levers to reach the bones. The altar below blesses the brave.\"")])
     b.event("touchAltar",
             conditions=[custom_condition("minLevel", level=4)],
-            actions=[custom("heal"), msg("The altar flares. Your wounds close.")],
+            actions=[{"type": "runEvent", "event": "altarHeal"}],
             **{"else": [msg("The altar is cold to the touch. (Level 4 to use it.)")]})
+    # Mid-dungeon heal: once a minute per player, so it can't be spammed during a fight.
+    b.event("altarHeal",
+            conditions=[custom_condition("healReady")],
+            actions=[custom("heal", cooldownSec=60), msg("The altar flares. Your wounds close.")],
+            **{"else": [msg("The altar's glow is faint. It needs time to gather strength.")]})
     b.event("toHub", actions=[custom("changeMap", map="hub", cell={"x": HUB_FROM_CRYPT[0], "y": HUB_FROM_CRYPT[1], "z": 0},
                                      facing="south")])
     return b

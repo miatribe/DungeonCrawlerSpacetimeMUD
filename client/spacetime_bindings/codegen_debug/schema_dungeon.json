@@ -292,6 +292,36 @@
 			]
 		},
 		{
+			"name": "DungeonCooldown",
+			"godot_type_hint": "DungeonCooldown",
+			"struct": [
+				{
+					"name": "key",
+					"type": "String",
+					"godot_type_hint": "String"
+				},
+				{
+					"name": "owner",
+					"type": "__identity__",
+					"godot_type_hint": "PackedByteArray"
+				},
+				{
+					"name": "ready_at",
+					"type": "I64",
+					"godot_type_hint": "int"
+				}
+			],
+			"table_names": [
+				"cooldown"
+			],
+			"table_name": "cooldown",
+			"primary_key": 0,
+			"primary_key_name": "key",
+			"is_public": [
+				false
+			]
+		},
+		{
 			"name": "DungeonEdgeState",
 			"godot_type_hint": "DungeonEdgeState",
 			"struct": [
@@ -1256,6 +1286,22 @@
 	"procedures": [],
 	"tables": [
 		{
+			"name": "dungeon_enemy",
+			"type_idx": 9,
+			"primary_key": 0,
+			"primary_key_name": "id",
+			"unique_indexes": [
+				{
+					"name": "id",
+					"type": "U64",
+					"godot_type_hint": "int",
+					"constraint_name": "enemy_id_key"
+				}
+			],
+			"is_public": true,
+			"is_event": false
+		},
+		{
 			"name": "dungeon_config",
 			"type_idx": 5,
 			"primary_key": 0,
@@ -1272,46 +1318,8 @@
 			"is_event": false
 		},
 		{
-			"name": "dungeon_edge_state",
-			"type_idx": 7,
-			"primary_key": 0,
-			"primary_key_name": "edge_key",
-			"unique_indexes": [
-				{
-					"name": "edge_key",
-					"type": "U64",
-					"godot_type_hint": "int",
-					"constraint_name": "edge_state_edge_key_key"
-				}
-			],
-			"is_public": true,
-			"is_event": false
-		},
-		{
-			"name": "dungeon_map_def",
-			"type_idx": 11,
-			"primary_key": 0,
-			"primary_key_name": "id",
-			"unique_indexes": [
-				{
-					"name": "id",
-					"type": "U32",
-					"godot_type_hint": "int",
-					"constraint_name": "map_def_id_key"
-				},
-				{
-					"name": "key",
-					"type": "String",
-					"godot_type_hint": "String",
-					"constraint_name": "map_def_key_key"
-				}
-			],
-			"is_public": true,
-			"is_event": false
-		},
-		{
 			"name": "dungeon_map_cell",
-			"type_idx": 10,
+			"type_idx": 11,
 			"primary_key": 0,
 			"primary_key_name": "cell_key",
 			"unique_indexes": [
@@ -1326,8 +1334,8 @@
 			"is_event": false
 		},
 		{
-			"name": "dungeon_map_prop",
-			"type_idx": 16,
+			"name": "dungeon_spawn_point",
+			"type_idx": 22,
 			"primary_key": 0,
 			"primary_key_name": "id",
 			"unique_indexes": [
@@ -1335,15 +1343,101 @@
 					"name": "id",
 					"type": "U64",
 					"godot_type_hint": "int",
-					"constraint_name": "map_prop_id_key"
+					"constraint_name": "spawn_point_id_key"
 				}
 			],
 			"is_public": false,
 			"is_event": false
 		},
 		{
-			"name": "dungeon_prop_state",
-			"type_idx": 20,
+			"name": "dungeon_delayed_event",
+			"type_idx": 1,
+			"primary_key": 0,
+			"primary_key_name": "scheduled_id",
+			"unique_indexes": [
+				{
+					"name": "scheduled_id",
+					"type": "U64",
+					"godot_type_hint": "int",
+					"constraint_name": "delayed_event_scheduled_id_key"
+				}
+			],
+			"is_public": false,
+			"is_event": false
+		},
+		{
+			"name": "dungeon_map_edge",
+			"type_idx": 13,
+			"primary_key": 0,
+			"primary_key_name": "edge_key",
+			"unique_indexes": [
+				{
+					"name": "edge_key",
+					"type": "U64",
+					"godot_type_hint": "int",
+					"constraint_name": "map_edge_edge_key_key"
+				}
+			],
+			"is_public": false,
+			"is_event": false
+		},
+		{
+			"name": "dungeon_cleanup_tick",
+			"type_idx": 0,
+			"primary_key": 0,
+			"primary_key_name": "scheduled_id",
+			"unique_indexes": [
+				{
+					"name": "scheduled_id",
+					"type": "U64",
+					"godot_type_hint": "int",
+					"constraint_name": "cleanup_tick_scheduled_id_key"
+				}
+			],
+			"is_public": false,
+			"is_event": false
+		},
+		{
+			"name": "dungeon_map_event",
+			"type_idx": 14,
+			"primary_key": 0,
+			"primary_key_name": "id",
+			"unique_indexes": [
+				{
+					"name": "key",
+					"type": "String",
+					"godot_type_hint": "String",
+					"constraint_name": "map_event_key_key"
+				},
+				{
+					"name": "id",
+					"type": "U64",
+					"godot_type_hint": "int",
+					"constraint_name": "map_event_id_key"
+				}
+			],
+			"is_public": false,
+			"is_event": false
+		},
+		{
+			"name": "dungeon_cooldown",
+			"type_idx": 7,
+			"primary_key": 0,
+			"primary_key_name": "key",
+			"unique_indexes": [
+				{
+					"name": "key",
+					"type": "String",
+					"godot_type_hint": "String",
+					"constraint_name": "cooldown_key_key"
+				}
+			],
+			"is_public": false,
+			"is_event": false
+		},
+		{
+			"name": "dungeon_map_flag",
+			"type_idx": 15,
 			"primary_key": 0,
 			"primary_key_name": "id",
 			"unique_indexes": [
@@ -1351,7 +1445,73 @@
 					"name": "id",
 					"type": "U64",
 					"godot_type_hint": "int",
-					"constraint_name": "prop_state_id_key"
+					"constraint_name": "map_flag_id_key"
+				},
+				{
+					"name": "key",
+					"type": "String",
+					"godot_type_hint": "String",
+					"constraint_name": "map_flag_key_key"
+				}
+			],
+			"is_public": false,
+			"is_event": false
+		},
+		{
+			"name": "dungeon_surface_state",
+			"type_idx": 23,
+			"primary_key": 0,
+			"primary_key_name": "id",
+			"unique_indexes": [
+				{
+					"name": "key",
+					"type": "String",
+					"godot_type_hint": "String",
+					"constraint_name": "surface_state_key_key"
+				},
+				{
+					"name": "id",
+					"type": "U64",
+					"godot_type_hint": "int",
+					"constraint_name": "surface_state_id_key"
+				}
+			],
+			"is_public": true,
+			"is_event": false
+		},
+		{
+			"name": "dungeon_fired",
+			"type_idx": 10,
+			"primary_key": 0,
+			"primary_key_name": "id",
+			"unique_indexes": [
+				{
+					"name": "id",
+					"type": "U64",
+					"godot_type_hint": "int",
+					"constraint_name": "fired_id_key"
+				},
+				{
+					"name": "key",
+					"type": "String",
+					"godot_type_hint": "String",
+					"constraint_name": "fired_key_key"
+				}
+			],
+			"is_public": false,
+			"is_event": false
+		},
+		{
+			"name": "dungeon_chat_message",
+			"type_idx": 3,
+			"primary_key": 0,
+			"primary_key_name": "id",
+			"unique_indexes": [
+				{
+					"name": "id",
+					"type": "U64",
+					"godot_type_hint": "int",
+					"constraint_name": "chat_message_id_key"
 				}
 			],
 			"is_public": true,
@@ -1374,8 +1534,24 @@
 			"is_event": false
 		},
 		{
-			"name": "dungeon_surface_state",
-			"type_idx": 22,
+			"name": "dungeon_edge_state",
+			"type_idx": 8,
+			"primary_key": 0,
+			"primary_key_name": "edge_key",
+			"unique_indexes": [
+				{
+					"name": "edge_key",
+					"type": "U64",
+					"godot_type_hint": "int",
+					"constraint_name": "edge_state_edge_key_key"
+				}
+			],
+			"is_public": true,
+			"is_event": false
+		},
+		{
+			"name": "dungeon_map_prop",
+			"type_idx": 17,
 			"primary_key": 0,
 			"primary_key_name": "id",
 			"unique_indexes": [
@@ -1383,32 +1559,48 @@
 					"name": "id",
 					"type": "U64",
 					"godot_type_hint": "int",
-					"constraint_name": "surface_state_id_key"
-				},
+					"constraint_name": "map_prop_id_key"
+				}
+			],
+			"is_public": false,
+			"is_event": false
+		},
+		{
+			"name": "dungeon_player",
+			"type_idx": 18,
+			"primary_key": 0,
+			"primary_key_name": "identity",
+			"unique_indexes": [
 				{
-					"name": "key",
+					"name": "name_lower",
 					"type": "String",
 					"godot_type_hint": "String",
-					"constraint_name": "surface_state_key_key"
+					"constraint_name": "player_name_lower_key"
+				},
+				{
+					"name": "identity",
+					"type": "__identity__",
+					"godot_type_hint": "PackedByteArray",
+					"constraint_name": "player_identity_key"
 				}
 			],
 			"is_public": true,
 			"is_event": false
 		},
 		{
-			"name": "dungeon_cleanup_tick",
-			"type_idx": 0,
+			"name": "dungeon_player_message",
+			"type_idx": 20,
 			"primary_key": 0,
-			"primary_key_name": "scheduled_id",
+			"primary_key_name": "id",
 			"unique_indexes": [
 				{
-					"name": "scheduled_id",
+					"name": "id",
 					"type": "U64",
 					"godot_type_hint": "int",
-					"constraint_name": "cleanup_tick_scheduled_id_key"
+					"constraint_name": "player_message_id_key"
 				}
 			],
-			"is_public": false,
+			"is_public": true,
 			"is_event": false
 		},
 		{
@@ -1434,168 +1626,22 @@
 			"is_event": false
 		},
 		{
-			"name": "dungeon_enemy",
-			"type_idx": 8,
-			"primary_key": 0,
-			"primary_key_name": "id",
-			"unique_indexes": [
-				{
-					"name": "id",
-					"type": "U64",
-					"godot_type_hint": "int",
-					"constraint_name": "enemy_id_key"
-				}
-			],
-			"is_public": true,
-			"is_event": false
-		},
-		{
 			"name": "dungeon_player_flag",
-			"type_idx": 18,
-			"primary_key": 0,
-			"primary_key_name": "id",
-			"unique_indexes": [
-				{
-					"name": "id",
-					"type": "U64",
-					"godot_type_hint": "int",
-					"constraint_name": "player_flag_id_key"
-				},
-				{
-					"name": "key",
-					"type": "String",
-					"godot_type_hint": "String",
-					"constraint_name": "player_flag_key_key"
-				}
-			],
-			"is_public": false,
-			"is_event": false
-		},
-		{
-			"name": "dungeon_map_event",
-			"type_idx": 13,
-			"primary_key": 0,
-			"primary_key_name": "id",
-			"unique_indexes": [
-				{
-					"name": "key",
-					"type": "String",
-					"godot_type_hint": "String",
-					"constraint_name": "map_event_key_key"
-				},
-				{
-					"name": "id",
-					"type": "U64",
-					"godot_type_hint": "int",
-					"constraint_name": "map_event_id_key"
-				}
-			],
-			"is_public": false,
-			"is_event": false
-		},
-		{
-			"name": "dungeon_map_edge",
-			"type_idx": 12,
-			"primary_key": 0,
-			"primary_key_name": "edge_key",
-			"unique_indexes": [
-				{
-					"name": "edge_key",
-					"type": "U64",
-					"godot_type_hint": "int",
-					"constraint_name": "map_edge_edge_key_key"
-				}
-			],
-			"is_public": false,
-			"is_event": false
-		},
-		{
-			"name": "dungeon_map_flag_def",
-			"type_idx": 15,
-			"primary_key": 0,
-			"primary_key_name": "id",
-			"unique_indexes": [
-				{
-					"name": "id",
-					"type": "U64",
-					"godot_type_hint": "int",
-					"constraint_name": "map_flag_def_id_key"
-				},
-				{
-					"name": "key",
-					"type": "String",
-					"godot_type_hint": "String",
-					"constraint_name": "map_flag_def_key_key"
-				}
-			],
-			"is_public": false,
-			"is_event": false
-		},
-		{
-			"name": "dungeon_player",
-			"type_idx": 17,
-			"primary_key": 0,
-			"primary_key_name": "identity",
-			"unique_indexes": [
-				{
-					"name": "identity",
-					"type": "__identity__",
-					"godot_type_hint": "PackedByteArray",
-					"constraint_name": "player_identity_key"
-				},
-				{
-					"name": "name_lower",
-					"type": "String",
-					"godot_type_hint": "String",
-					"constraint_name": "player_name_lower_key"
-				}
-			],
-			"is_public": true,
-			"is_event": false
-		},
-		{
-			"name": "dungeon_chat_message",
-			"type_idx": 3,
-			"primary_key": 0,
-			"primary_key_name": "id",
-			"unique_indexes": [
-				{
-					"name": "id",
-					"type": "U64",
-					"godot_type_hint": "int",
-					"constraint_name": "chat_message_id_key"
-				}
-			],
-			"is_public": true,
-			"is_event": false
-		},
-		{
-			"name": "dungeon_player_message",
 			"type_idx": 19,
 			"primary_key": 0,
 			"primary_key_name": "id",
 			"unique_indexes": [
 				{
+					"name": "key",
+					"type": "String",
+					"godot_type_hint": "String",
+					"constraint_name": "player_flag_key_key"
+				},
+				{
 					"name": "id",
 					"type": "U64",
 					"godot_type_hint": "int",
-					"constraint_name": "player_message_id_key"
-				}
-			],
-			"is_public": true,
-			"is_event": false
-		},
-		{
-			"name": "dungeon_delayed_event",
-			"type_idx": 1,
-			"primary_key": 0,
-			"primary_key_name": "scheduled_id",
-			"unique_indexes": [
-				{
-					"name": "scheduled_id",
-					"type": "U64",
-					"godot_type_hint": "int",
-					"constraint_name": "delayed_event_scheduled_id_key"
+					"constraint_name": "player_flag_id_key"
 				}
 			],
 			"is_public": false,
@@ -1618,8 +1664,30 @@
 			"is_event": false
 		},
 		{
-			"name": "dungeon_map_flag",
-			"type_idx": 14,
+			"name": "dungeon_map_def",
+			"type_idx": 12,
+			"primary_key": 0,
+			"primary_key_name": "id",
+			"unique_indexes": [
+				{
+					"name": "key",
+					"type": "String",
+					"godot_type_hint": "String",
+					"constraint_name": "map_def_key_key"
+				},
+				{
+					"name": "id",
+					"type": "U32",
+					"godot_type_hint": "int",
+					"constraint_name": "map_def_id_key"
+				}
+			],
+			"is_public": true,
+			"is_event": false
+		},
+		{
+			"name": "dungeon_map_flag_def",
+			"type_idx": 16,
 			"primary_key": 0,
 			"primary_key_name": "id",
 			"unique_indexes": [
@@ -1627,20 +1695,20 @@
 					"name": "id",
 					"type": "U64",
 					"godot_type_hint": "int",
-					"constraint_name": "map_flag_id_key"
+					"constraint_name": "map_flag_def_id_key"
 				},
 				{
 					"name": "key",
 					"type": "String",
 					"godot_type_hint": "String",
-					"constraint_name": "map_flag_key_key"
+					"constraint_name": "map_flag_def_key_key"
 				}
 			],
 			"is_public": false,
 			"is_event": false
 		},
 		{
-			"name": "dungeon_spawn_point",
+			"name": "dungeon_prop_state",
 			"type_idx": 21,
 			"primary_key": 0,
 			"primary_key_name": "id",
@@ -1649,32 +1717,10 @@
 					"name": "id",
 					"type": "U64",
 					"godot_type_hint": "int",
-					"constraint_name": "spawn_point_id_key"
+					"constraint_name": "prop_state_id_key"
 				}
 			],
-			"is_public": false,
-			"is_event": false
-		},
-		{
-			"name": "dungeon_fired",
-			"type_idx": 9,
-			"primary_key": 0,
-			"primary_key_name": "id",
-			"unique_indexes": [
-				{
-					"name": "id",
-					"type": "U64",
-					"godot_type_hint": "int",
-					"constraint_name": "fired_id_key"
-				},
-				{
-					"name": "key",
-					"type": "String",
-					"godot_type_hint": "String",
-					"constraint_name": "fired_key_key"
-				}
-			],
-			"is_public": false,
+			"is_public": true,
 			"is_event": false
 		}
 	]

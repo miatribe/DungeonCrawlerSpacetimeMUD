@@ -61,8 +61,10 @@ CUSTOM_TYPES = {
     "spawnMonster": {"category": "action", "name": "Spawn monster", "params": [
         {"name": "monster", "type": "enum", "options": ["rat", "bat", "skeleton", "goblin", "ghoul"], "required": True},
         {"name": "at", "type": "gridPos", "required": True}]},
-    "heal": {"category": "action", "name": "Heal player", "params": [{"name": "amount", "type": "int"}]},
+    "heal": {"category": "action", "name": "Heal player", "params": [
+        {"name": "amount", "type": "int"}, {"name": "cooldownSec", "type": "int"}]},
     "minLevel": {"category": "condition", "name": "Player level at least", "params": [{"name": "level", "type": "int", "required": True}]},
+    "healReady": {"category": "condition", "name": "Player can be healed (cooldown over)", "params": []},
     "completeTutorial": {"category": "action", "name": "Complete tutorial", "params": []},
 }
 

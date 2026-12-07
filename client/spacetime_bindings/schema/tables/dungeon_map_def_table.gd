@@ -2,8 +2,8 @@
 # FILE WILL NOT BE SAVED. MODIFY TABLES IN YOUR MODULE SOURCE CODE INSTEAD.
 class_name DungeonMapDefTable extends _ModuleTable
 
-var id: DungeonMapDefIdUniqueIndex
 var key: DungeonMapDefKeyUniqueIndex
+var id: DungeonMapDefIdUniqueIndex
 
 func _init() -> void:
 	set_meta("table_name", "map_def")
@@ -13,8 +13,8 @@ func _init() -> void:
 static func create(p_local_db: LocalDatabase) -> DungeonMapDefTable:
 	var table: DungeonMapDefTable = DungeonMapDefTable.new()
 	table._db = p_local_db
-	table.id = DungeonMapDefIdUniqueIndex.create(p_local_db)
 	table.key = DungeonMapDefKeyUniqueIndex.create(p_local_db)
+	table.id = DungeonMapDefIdUniqueIndex.create(p_local_db)
 	return table
 
 func iter() -> Array[DungeonMapDef]:

@@ -140,6 +140,36 @@ foreach (var (bad, why) in new[] {
     Check(d4.Kind == EnemyAi.Kind.Step, "doesn't attack through a wall");
     var d5 = EnemyAi.Decide(0, 0, 0, Grid.East, 2, players, Open, Open, rng);
     Check(d5.NewState != EnemyAi.Chase, "ignores players outside aggro range");
+
+    // Leash: a long open corridor, home at x=0, leash 4.
+    bool Corridor(int x, int y, int z, byte d)
+    {
+        var (dx, dy, _) = Grid.Delta(d);
+        return dy == 0 && x + dx >= 0 && x + dx < 30;
+    }
+    var home = new EnemyAi.Home(0, 0, 0, 4);
+    var far = new List<EnemyAi.Target> { new(1, 7, 0, 0) };
+    var l1 = EnemyAi.Decide(4, 0, 0, Grid.East, 8, far, Corridor, Corridor, rng, home, EnemyAi.Chase);
+    Check(l1.Kind == EnemyAi.Kind.Step && l1.Dir == Grid.East && l1.NewState == EnemyAi.Chase, "chases up to the leash");
+    var l2 = EnemyAi.Decide(5, 0, 0, Grid.East, 8, far, Corridor, Corridor, rng, home, EnemyAi.Chase);
+    Check(l2.Kind == EnemyAi.Kind.Step && l2.Dir == Grid.West && l2.NewState == EnemyAi.Return, $"past the leash it turns back (got {l2.Kind} {l2.Dir} {l2.NewState})");
+    var near = new List<EnemyAi.Target> { new(1, 3, 0, 0) };
+    var l3 = EnemyAi.Decide(2, 0, 0, Grid.West, 8, near, Corridor, Corridor, rng, home, EnemyAi.Return);
+    Check(l3.Kind == EnemyAi.Kind.Step && l3.Dir == Grid.West && l3.NewState == EnemyAi.Return, "returning ignores an adjacent player");
+    var l4 = EnemyAi.Decide(0, 0, 0, Grid.West, 8, new List<EnemyAi.Target>(), Corridor, Corridor, rng, home, EnemyAi.Return);
+    Check(l4.Kind == EnemyAi.Kind.Wait && l4.NewState == EnemyAi.Idle, "home again: back to idle");
+    var l5 = EnemyAi.Decide(9, 0, 1, Grid.West, 8, new List<EnemyAi.Target>(), Corridor, Corridor, rng, home, EnemyAi.Chase);
+    Check(l5.Kind == EnemyAi.Kind.Reset, "home on another level: reset");
+    int maxFromHome = 0;
+    var wr = new Random(7);
+    int wx = 0;
+    for (int i = 0; i < 2000; i++)
+    {
+        var w = EnemyAi.Decide(wx, 0, 0, Grid.East, 3, new List<EnemyAi.Target>(), Corridor, Corridor, wr, home, EnemyAi.Idle);
+        if (w.Kind == EnemyAi.Kind.Step) wx += Grid.Delta(w.Dir).Item1;
+        maxFromHome = Math.Max(maxFromHome, Math.Abs(wx));
+    }
+    Check(maxFromHome <= 2, $"wandering stays within half the leash (max {maxFromHome})");
 }
 
 Console.WriteLine($"{checks} checks, {failures} failures");

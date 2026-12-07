@@ -516,6 +516,47 @@
 							"elements": [
 								{
 									"name": {
+										"some": "key"
+									},
+									"algebraic_type": {
+										"String": []
+									}
+								},
+								{
+									"name": {
+										"some": "owner"
+									},
+									"algebraic_type": {
+										"Product": {
+											"elements": [
+												{
+													"name": {
+														"some": "__identity__"
+													},
+													"algebraic_type": {
+														"U256": []
+													}
+												}
+											]
+										}
+									}
+								},
+								{
+									"name": {
+										"some": "ready_at"
+									},
+									"algebraic_type": {
+										"I64": []
+									}
+								}
+							]
+						}
+					},
+					{
+						"Product": {
+							"elements": [
+								{
+									"name": {
 										"some": "edge_key"
 									},
 									"algebraic_type": {
@@ -1600,17 +1641,33 @@
 				{
 					"source_name": {
 						"scope": [],
-						"source_name": "CombatEvent"
+						"source_name": "ChatMessage"
 					},
-					"ty": 4.0,
+					"ty": 3.0,
 					"custom_ordering": true
 				},
 				{
 					"source_name": {
 						"scope": [],
-						"source_name": "MapEvent"
+						"source_name": "DelayedEvent"
+					},
+					"ty": 1.0,
+					"custom_ordering": true
+				},
+				{
+					"source_name": {
+						"scope": [],
+						"source_name": "MapEdge"
 					},
 					"ty": 13.0,
+					"custom_ordering": true
+				},
+				{
+					"source_name": {
+						"scope": [],
+						"source_name": "SpawnPoint"
+					},
+					"ty": 22.0,
 					"custom_ordering": true
 				},
 				{
@@ -1624,15 +1681,15 @@
 				{
 					"source_name": {
 						"scope": [],
-						"source_name": "Config"
+						"source_name": "Fired"
 					},
-					"ty": 5.0,
+					"ty": 10.0,
 					"custom_ordering": true
 				},
 				{
 					"source_name": {
 						"scope": [],
-						"source_name": "Fired"
+						"source_name": "Enemy"
 					},
 					"ty": 9.0,
 					"custom_ordering": true
@@ -1640,23 +1697,7 @@
 				{
 					"source_name": {
 						"scope": [],
-						"source_name": "MapFlag"
-					},
-					"ty": 14.0,
-					"custom_ordering": true
-				},
-				{
-					"source_name": {
-						"scope": [],
-						"source_name": "MapProp"
-					},
-					"ty": 16.0,
-					"custom_ordering": true
-				},
-				{
-					"source_name": {
-						"scope": [],
-						"source_name": "PropState"
+						"source_name": "PlayerMessage"
 					},
 					"ty": 20.0,
 					"custom_ordering": true
@@ -1672,39 +1713,15 @@
 				{
 					"source_name": {
 						"scope": [],
-						"source_name": "MapCell"
+						"source_name": "SurfaceState"
 					},
-					"ty": 10.0,
+					"ty": 23.0,
 					"custom_ordering": true
 				},
 				{
 					"source_name": {
 						"scope": [],
-						"source_name": "PlayerMessage"
-					},
-					"ty": 19.0,
-					"custom_ordering": true
-				},
-				{
-					"source_name": {
-						"scope": [],
-						"source_name": "MapDef"
-					},
-					"ty": 11.0,
-					"custom_ordering": true
-				},
-				{
-					"source_name": {
-						"scope": [],
-						"source_name": "MapFlagDef"
-					},
-					"ty": 15.0,
-					"custom_ordering": true
-				},
-				{
-					"source_name": {
-						"scope": [],
-						"source_name": "Player"
+						"source_name": "MapProp"
 					},
 					"ty": 17.0,
 					"custom_ordering": true
@@ -1712,17 +1729,73 @@
 				{
 					"source_name": {
 						"scope": [],
-						"source_name": "SpawnPoint"
+						"source_name": "MapCell"
 					},
-					"ty": 21.0,
+					"ty": 11.0,
 					"custom_ordering": true
 				},
 				{
 					"source_name": {
 						"scope": [],
-						"source_name": "DelayedEvent"
+						"source_name": "PlayerFlag"
 					},
-					"ty": 1.0,
+					"ty": 19.0,
+					"custom_ordering": true
+				},
+				{
+					"source_name": {
+						"scope": [],
+						"source_name": "EdgeState"
+					},
+					"ty": 8.0,
+					"custom_ordering": true
+				},
+				{
+					"source_name": {
+						"scope": [],
+						"source_name": "MapEvent"
+					},
+					"ty": 14.0,
+					"custom_ordering": true
+				},
+				{
+					"source_name": {
+						"scope": [],
+						"source_name": "CombatEvent"
+					},
+					"ty": 4.0,
+					"custom_ordering": true
+				},
+				{
+					"source_name": {
+						"scope": [],
+						"source_name": "MapDef"
+					},
+					"ty": 12.0,
+					"custom_ordering": true
+				},
+				{
+					"source_name": {
+						"scope": [],
+						"source_name": "MapFlagDef"
+					},
+					"ty": 16.0,
+					"custom_ordering": true
+				},
+				{
+					"source_name": {
+						"scope": [],
+						"source_name": "Cooldown"
+					},
+					"ty": 7.0,
+					"custom_ordering": true
+				},
+				{
+					"source_name": {
+						"scope": [],
+						"source_name": "Player"
+					},
+					"ty": 18.0,
 					"custom_ordering": true
 				},
 				{
@@ -1736,55 +1809,106 @@
 				{
 					"source_name": {
 						"scope": [],
-						"source_name": "EdgeState"
+						"source_name": "PropState"
 					},
-					"ty": 7.0,
+					"ty": 21.0,
 					"custom_ordering": true
 				},
 				{
 					"source_name": {
 						"scope": [],
-						"source_name": "ChatMessage"
+						"source_name": "MapFlag"
 					},
-					"ty": 3.0,
+					"ty": 15.0,
 					"custom_ordering": true
 				},
 				{
 					"source_name": {
 						"scope": [],
-						"source_name": "Enemy"
+						"source_name": "Config"
 					},
-					"ty": 8.0,
-					"custom_ordering": true
-				},
-				{
-					"source_name": {
-						"scope": [],
-						"source_name": "PlayerFlag"
-					},
-					"ty": 18.0,
-					"custom_ordering": true
-				},
-				{
-					"source_name": {
-						"scope": [],
-						"source_name": "MapEdge"
-					},
-					"ty": 12.0,
-					"custom_ordering": true
-				},
-				{
-					"source_name": {
-						"scope": [],
-						"source_name": "SurfaceState"
-					},
-					"ty": 22.0,
+					"ty": 5.0,
 					"custom_ordering": true
 				}
 			]
 		},
 		{
 			"Tables": [
+				{
+					"source_name": "Enemy",
+					"product_type_ref": 9.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "Enemy_MapId_idx_btree"
+							},
+							"accessor_name": {
+								"some": "MapId"
+							},
+							"algorithm": {
+								"BTree": [
+									1.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "Enemy_Id_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Id"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "enemy_id_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [
+						{
+							"source_name": {
+								"some": "enemy_id_seq"
+							},
+							"column": 0.0,
+							"start": {
+								"none": []
+							},
+							"min_value": {
+								"none": []
+							},
+							"max_value": {
+								"none": []
+							},
+							"increment": 1.0
+						}
+					],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Public": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
 				{
 					"source_name": "Config",
 					"product_type_ref": 5.0,
@@ -1831,153 +1955,8 @@
 					"is_event": false
 				},
 				{
-					"source_name": "EdgeState",
-					"product_type_ref": 7.0,
-					"primary_key": [
-						0.0
-					],
-					"indexes": [
-						{
-							"source_name": {
-								"some": "EdgeState_EdgeKey_idx_btree"
-							},
-							"accessor_name": {
-								"some": "EdgeKey"
-							},
-							"algorithm": {
-								"BTree": [
-									0.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "EdgeState_MapId_idx_btree"
-							},
-							"accessor_name": {
-								"some": "MapId"
-							},
-							"algorithm": {
-								"BTree": [
-									1.0
-								]
-							}
-						}
-					],
-					"constraints": [
-						{
-							"source_name": {
-								"some": "edge_state_edge_key_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										0.0
-									]
-								}
-							}
-						}
-					],
-					"sequences": [],
-					"table_type": {
-						"User": []
-					},
-					"table_access": {
-						"Public": []
-					},
-					"default_values": [],
-					"is_event": false
-				},
-				{
-					"source_name": "MapDef",
-					"product_type_ref": 11.0,
-					"primary_key": [
-						0.0
-					],
-					"indexes": [
-						{
-							"source_name": {
-								"some": "MapDef_Id_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Id"
-							},
-							"algorithm": {
-								"BTree": [
-									0.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "MapDef_Key_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Key"
-							},
-							"algorithm": {
-								"BTree": [
-									1.0
-								]
-							}
-						}
-					],
-					"constraints": [
-						{
-							"source_name": {
-								"some": "map_def_id_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										0.0
-									]
-								}
-							}
-						},
-						{
-							"source_name": {
-								"some": "map_def_key_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										1.0
-									]
-								}
-							}
-						}
-					],
-					"sequences": [
-						{
-							"source_name": {
-								"some": "map_def_id_seq"
-							},
-							"column": 0.0,
-							"start": {
-								"none": []
-							},
-							"min_value": {
-								"none": []
-							},
-							"max_value": {
-								"none": []
-							},
-							"increment": 1.0
-						}
-					],
-					"table_type": {
-						"User": []
-					},
-					"table_access": {
-						"Public": []
-					},
-					"default_values": [],
-					"is_event": false
-				},
-				{
 					"source_name": "MapCell",
-					"product_type_ref": 10.0,
+					"product_type_ref": 11.0,
 					"primary_key": [
 						0.0
 					],
@@ -2034,232 +2013,7 @@
 					"is_event": false
 				},
 				{
-					"source_name": "MapProp",
-					"product_type_ref": 16.0,
-					"primary_key": [
-						0.0
-					],
-					"indexes": [
-						{
-							"source_name": {
-								"some": "MapProp_Id_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Id"
-							},
-							"algorithm": {
-								"BTree": [
-									0.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "MapProp_CellKey_idx_btree"
-							},
-							"accessor_name": {
-								"some": "CellKey"
-							},
-							"algorithm": {
-								"BTree": [
-									2.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "MapProp_MapId_idx_btree"
-							},
-							"accessor_name": {
-								"some": "MapId"
-							},
-							"algorithm": {
-								"BTree": [
-									1.0
-								]
-							}
-						}
-					],
-					"constraints": [
-						{
-							"source_name": {
-								"some": "map_prop_id_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										0.0
-									]
-								}
-							}
-						}
-					],
-					"sequences": [
-						{
-							"source_name": {
-								"some": "map_prop_id_seq"
-							},
-							"column": 0.0,
-							"start": {
-								"none": []
-							},
-							"min_value": {
-								"none": []
-							},
-							"max_value": {
-								"none": []
-							},
-							"increment": 1.0
-						}
-					],
-					"table_type": {
-						"User": []
-					},
-					"table_access": {
-						"Private": []
-					},
-					"default_values": [],
-					"is_event": false
-				},
-				{
-					"source_name": "PropState",
-					"product_type_ref": 20.0,
-					"primary_key": [
-						0.0
-					],
-					"indexes": [
-						{
-							"source_name": {
-								"some": "PropState_Id_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Id"
-							},
-							"algorithm": {
-								"BTree": [
-									0.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "PropState_MapId_idx_btree"
-							},
-							"accessor_name": {
-								"some": "MapId"
-							},
-							"algorithm": {
-								"BTree": [
-									1.0
-								]
-							}
-						}
-					],
-					"constraints": [
-						{
-							"source_name": {
-								"some": "prop_state_id_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										0.0
-									]
-								}
-							}
-						}
-					],
-					"sequences": [
-						{
-							"source_name": {
-								"some": "prop_state_id_seq"
-							},
-							"column": 0.0,
-							"start": {
-								"none": []
-							},
-							"min_value": {
-								"none": []
-							},
-							"max_value": {
-								"none": []
-							},
-							"increment": 1.0
-						}
-					],
-					"table_type": {
-						"User": []
-					},
-					"table_access": {
-						"Public": []
-					},
-					"default_values": [],
-					"is_event": false
-				},
-				{
-					"source_name": "EnemyTick",
-					"product_type_ref": 2.0,
-					"primary_key": [
-						0.0
-					],
-					"indexes": [
-						{
-							"source_name": {
-								"some": "EnemyTick_ScheduledId_idx_btree"
-							},
-							"accessor_name": {
-								"some": "ScheduledId"
-							},
-							"algorithm": {
-								"BTree": [
-									0.0
-								]
-							}
-						}
-					],
-					"constraints": [
-						{
-							"source_name": {
-								"some": "enemy_tick_scheduled_id_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										0.0
-									]
-								}
-							}
-						}
-					],
-					"sequences": [
-						{
-							"source_name": {
-								"some": "enemy_tick_scheduled_id_seq"
-							},
-							"column": 0.0,
-							"start": {
-								"none": []
-							},
-							"min_value": {
-								"none": []
-							},
-							"max_value": {
-								"none": []
-							},
-							"increment": 1.0
-						}
-					],
-					"table_type": {
-						"User": []
-					},
-					"table_access": {
-						"Private": []
-					},
-					"default_values": [],
-					"is_event": false
-				},
-				{
-					"source_name": "SurfaceState",
+					"source_name": "SpawnPoint",
 					"product_type_ref": 22.0,
 					"primary_key": [
 						0.0
@@ -2267,20 +2021,7 @@
 					"indexes": [
 						{
 							"source_name": {
-								"some": "SurfaceState_MapId_idx_btree"
-							},
-							"accessor_name": {
-								"some": "MapId"
-							},
-							"algorithm": {
-								"BTree": [
-									2.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "SurfaceState_Id_idx_btree"
+								"some": "SpawnPoint_Id_idx_btree"
 							},
 							"accessor_name": {
 								"some": "Id"
@@ -2293,10 +2034,10 @@
 						},
 						{
 							"source_name": {
-								"some": "SurfaceState_Key_idx_btree"
+								"some": "SpawnPoint_MapId_idx_btree"
 							},
 							"accessor_name": {
-								"some": "Key"
+								"some": "MapId"
 							},
 							"algorithm": {
 								"BTree": [
@@ -2308,81 +2049,7 @@
 					"constraints": [
 						{
 							"source_name": {
-								"some": "surface_state_id_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										0.0
-									]
-								}
-							}
-						},
-						{
-							"source_name": {
-								"some": "surface_state_key_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										1.0
-									]
-								}
-							}
-						}
-					],
-					"sequences": [
-						{
-							"source_name": {
-								"some": "surface_state_id_seq"
-							},
-							"column": 0.0,
-							"start": {
-								"none": []
-							},
-							"min_value": {
-								"none": []
-							},
-							"max_value": {
-								"none": []
-							},
-							"increment": 1.0
-						}
-					],
-					"table_type": {
-						"User": []
-					},
-					"table_access": {
-						"Public": []
-					},
-					"default_values": [],
-					"is_event": false
-				},
-				{
-					"source_name": "CleanupTick",
-					"product_type_ref": 0.0,
-					"primary_key": [
-						0.0
-					],
-					"indexes": [
-						{
-							"source_name": {
-								"some": "CleanupTick_ScheduledId_idx_btree"
-							},
-							"accessor_name": {
-								"some": "ScheduledId"
-							},
-							"algorithm": {
-								"BTree": [
-									0.0
-								]
-							}
-						}
-					],
-					"constraints": [
-						{
-							"source_name": {
-								"some": "cleanup_tick_scheduled_id_key"
+								"some": "spawn_point_id_key"
 							},
 							"data": {
 								"Unique": {
@@ -2396,7 +2063,7 @@
 					"sequences": [
 						{
 							"source_name": {
-								"some": "cleanup_tick_scheduled_id_seq"
+								"some": "spawn_point_id_seq"
 							},
 							"column": 0.0,
 							"start": {
@@ -2416,759 +2083,6 @@
 					},
 					"table_access": {
 						"Private": []
-					},
-					"default_values": [],
-					"is_event": false
-				},
-				{
-					"source_name": "ConnState",
-					"product_type_ref": 6.0,
-					"primary_key": [
-						0.0
-					],
-					"indexes": [
-						{
-							"source_name": {
-								"some": "ConnState_MapId_idx_btree"
-							},
-							"accessor_name": {
-								"some": "MapId"
-							},
-							"algorithm": {
-								"BTree": [
-									2.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "ConnState_Key_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Key"
-							},
-							"algorithm": {
-								"BTree": [
-									1.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "ConnState_Id_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Id"
-							},
-							"algorithm": {
-								"BTree": [
-									0.0
-								]
-							}
-						}
-					],
-					"constraints": [
-						{
-							"source_name": {
-								"some": "conn_state_key_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										1.0
-									]
-								}
-							}
-						},
-						{
-							"source_name": {
-								"some": "conn_state_id_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										0.0
-									]
-								}
-							}
-						}
-					],
-					"sequences": [
-						{
-							"source_name": {
-								"some": "conn_state_id_seq"
-							},
-							"column": 0.0,
-							"start": {
-								"none": []
-							},
-							"min_value": {
-								"none": []
-							},
-							"max_value": {
-								"none": []
-							},
-							"increment": 1.0
-						}
-					],
-					"table_type": {
-						"User": []
-					},
-					"table_access": {
-						"Private": []
-					},
-					"default_values": [],
-					"is_event": false
-				},
-				{
-					"source_name": "Enemy",
-					"product_type_ref": 8.0,
-					"primary_key": [
-						0.0
-					],
-					"indexes": [
-						{
-							"source_name": {
-								"some": "Enemy_Id_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Id"
-							},
-							"algorithm": {
-								"BTree": [
-									0.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "Enemy_MapId_idx_btree"
-							},
-							"accessor_name": {
-								"some": "MapId"
-							},
-							"algorithm": {
-								"BTree": [
-									1.0
-								]
-							}
-						}
-					],
-					"constraints": [
-						{
-							"source_name": {
-								"some": "enemy_id_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										0.0
-									]
-								}
-							}
-						}
-					],
-					"sequences": [
-						{
-							"source_name": {
-								"some": "enemy_id_seq"
-							},
-							"column": 0.0,
-							"start": {
-								"none": []
-							},
-							"min_value": {
-								"none": []
-							},
-							"max_value": {
-								"none": []
-							},
-							"increment": 1.0
-						}
-					],
-					"table_type": {
-						"User": []
-					},
-					"table_access": {
-						"Public": []
-					},
-					"default_values": [],
-					"is_event": false
-				},
-				{
-					"source_name": "PlayerFlag",
-					"product_type_ref": 18.0,
-					"primary_key": [
-						0.0
-					],
-					"indexes": [
-						{
-							"source_name": {
-								"some": "PlayerFlag_Id_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Id"
-							},
-							"algorithm": {
-								"BTree": [
-									0.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "PlayerFlag_Key_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Key"
-							},
-							"algorithm": {
-								"BTree": [
-									1.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "PlayerFlag_Owner_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Owner"
-							},
-							"algorithm": {
-								"BTree": [
-									2.0
-								]
-							}
-						}
-					],
-					"constraints": [
-						{
-							"source_name": {
-								"some": "player_flag_id_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										0.0
-									]
-								}
-							}
-						},
-						{
-							"source_name": {
-								"some": "player_flag_key_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										1.0
-									]
-								}
-							}
-						}
-					],
-					"sequences": [
-						{
-							"source_name": {
-								"some": "player_flag_id_seq"
-							},
-							"column": 0.0,
-							"start": {
-								"none": []
-							},
-							"min_value": {
-								"none": []
-							},
-							"max_value": {
-								"none": []
-							},
-							"increment": 1.0
-						}
-					],
-					"table_type": {
-						"User": []
-					},
-					"table_access": {
-						"Private": []
-					},
-					"default_values": [],
-					"is_event": false
-				},
-				{
-					"source_name": "MapEvent",
-					"product_type_ref": 13.0,
-					"primary_key": [
-						0.0
-					],
-					"indexes": [
-						{
-							"source_name": {
-								"some": "MapEvent_Key_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Key"
-							},
-							"algorithm": {
-								"BTree": [
-									1.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "MapEvent_MapId_idx_btree"
-							},
-							"accessor_name": {
-								"some": "MapId"
-							},
-							"algorithm": {
-								"BTree": [
-									2.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "MapEvent_Id_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Id"
-							},
-							"algorithm": {
-								"BTree": [
-									0.0
-								]
-							}
-						}
-					],
-					"constraints": [
-						{
-							"source_name": {
-								"some": "map_event_key_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										1.0
-									]
-								}
-							}
-						},
-						{
-							"source_name": {
-								"some": "map_event_id_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										0.0
-									]
-								}
-							}
-						}
-					],
-					"sequences": [
-						{
-							"source_name": {
-								"some": "map_event_id_seq"
-							},
-							"column": 0.0,
-							"start": {
-								"none": []
-							},
-							"min_value": {
-								"none": []
-							},
-							"max_value": {
-								"none": []
-							},
-							"increment": 1.0
-						}
-					],
-					"table_type": {
-						"User": []
-					},
-					"table_access": {
-						"Private": []
-					},
-					"default_values": [],
-					"is_event": false
-				},
-				{
-					"source_name": "MapEdge",
-					"product_type_ref": 12.0,
-					"primary_key": [
-						0.0
-					],
-					"indexes": [
-						{
-							"source_name": {
-								"some": "MapEdge_EdgeKey_idx_btree"
-							},
-							"accessor_name": {
-								"some": "EdgeKey"
-							},
-							"algorithm": {
-								"BTree": [
-									0.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "MapEdge_MapId_idx_btree"
-							},
-							"accessor_name": {
-								"some": "MapId"
-							},
-							"algorithm": {
-								"BTree": [
-									1.0
-								]
-							}
-						}
-					],
-					"constraints": [
-						{
-							"source_name": {
-								"some": "map_edge_edge_key_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										0.0
-									]
-								}
-							}
-						}
-					],
-					"sequences": [],
-					"table_type": {
-						"User": []
-					},
-					"table_access": {
-						"Private": []
-					},
-					"default_values": [],
-					"is_event": false
-				},
-				{
-					"source_name": "MapFlagDef",
-					"product_type_ref": 15.0,
-					"primary_key": [
-						0.0
-					],
-					"indexes": [
-						{
-							"source_name": {
-								"some": "MapFlagDef_MapId_idx_btree"
-							},
-							"accessor_name": {
-								"some": "MapId"
-							},
-							"algorithm": {
-								"BTree": [
-									2.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "MapFlagDef_Id_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Id"
-							},
-							"algorithm": {
-								"BTree": [
-									0.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "MapFlagDef_Key_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Key"
-							},
-							"algorithm": {
-								"BTree": [
-									1.0
-								]
-							}
-						}
-					],
-					"constraints": [
-						{
-							"source_name": {
-								"some": "map_flag_def_id_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										0.0
-									]
-								}
-							}
-						},
-						{
-							"source_name": {
-								"some": "map_flag_def_key_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										1.0
-									]
-								}
-							}
-						}
-					],
-					"sequences": [
-						{
-							"source_name": {
-								"some": "map_flag_def_id_seq"
-							},
-							"column": 0.0,
-							"start": {
-								"none": []
-							},
-							"min_value": {
-								"none": []
-							},
-							"max_value": {
-								"none": []
-							},
-							"increment": 1.0
-						}
-					],
-					"table_type": {
-						"User": []
-					},
-					"table_access": {
-						"Private": []
-					},
-					"default_values": [],
-					"is_event": false
-				},
-				{
-					"source_name": "Player",
-					"product_type_ref": 17.0,
-					"primary_key": [
-						0.0
-					],
-					"indexes": [
-						{
-							"source_name": {
-								"some": "Player_NameLower_idx_btree"
-							},
-							"accessor_name": {
-								"some": "NameLower"
-							},
-							"algorithm": {
-								"BTree": [
-									2.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "Player_Identity_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Identity"
-							},
-							"algorithm": {
-								"BTree": [
-									0.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "Player_MapId_idx_btree"
-							},
-							"accessor_name": {
-								"some": "MapId"
-							},
-							"algorithm": {
-								"BTree": [
-									9.0
-								]
-							}
-						}
-					],
-					"constraints": [
-						{
-							"source_name": {
-								"some": "player_identity_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										0.0
-									]
-								}
-							}
-						},
-						{
-							"source_name": {
-								"some": "player_name_lower_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										2.0
-									]
-								}
-							}
-						}
-					],
-					"sequences": [],
-					"table_type": {
-						"User": []
-					},
-					"table_access": {
-						"Public": []
-					},
-					"default_values": [],
-					"is_event": false
-				},
-				{
-					"source_name": "ChatMessage",
-					"product_type_ref": 3.0,
-					"primary_key": [
-						0.0
-					],
-					"indexes": [
-						{
-							"source_name": {
-								"some": "ChatMessage_Id_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Id"
-							},
-							"algorithm": {
-								"BTree": [
-									0.0
-								]
-							}
-						}
-					],
-					"constraints": [
-						{
-							"source_name": {
-								"some": "chat_message_id_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										0.0
-									]
-								}
-							}
-						}
-					],
-					"sequences": [
-						{
-							"source_name": {
-								"some": "chat_message_id_seq"
-							},
-							"column": 0.0,
-							"start": {
-								"none": []
-							},
-							"min_value": {
-								"none": []
-							},
-							"max_value": {
-								"none": []
-							},
-							"increment": 1.0
-						}
-					],
-					"table_type": {
-						"User": []
-					},
-					"table_access": {
-						"Public": []
-					},
-					"default_values": [],
-					"is_event": false
-				},
-				{
-					"source_name": "PlayerMessage",
-					"product_type_ref": 19.0,
-					"primary_key": [
-						0.0
-					],
-					"indexes": [
-						{
-							"source_name": {
-								"some": "PlayerMessage_Id_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Id"
-							},
-							"algorithm": {
-								"BTree": [
-									0.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "PlayerMessage_Owner_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Owner"
-							},
-							"algorithm": {
-								"BTree": [
-									1.0
-								]
-							}
-						}
-					],
-					"constraints": [
-						{
-							"source_name": {
-								"some": "player_message_id_key"
-							},
-							"data": {
-								"Unique": {
-									"columns": [
-										0.0
-									]
-								}
-							}
-						}
-					],
-					"sequences": [
-						{
-							"source_name": {
-								"some": "player_message_id_seq"
-							},
-							"column": 0.0,
-							"start": {
-								"none": []
-							},
-							"min_value": {
-								"none": []
-							},
-							"max_value": {
-								"none": []
-							},
-							"increment": 1.0
-						}
-					],
-					"table_type": {
-						"User": []
-					},
-					"table_access": {
-						"Public": []
 					},
 					"default_values": [],
 					"is_event": false
@@ -3236,18 +2150,18 @@
 					"is_event": false
 				},
 				{
-					"source_name": "CombatEvent",
-					"product_type_ref": 4.0,
+					"source_name": "MapEdge",
+					"product_type_ref": 13.0,
 					"primary_key": [
 						0.0
 					],
 					"indexes": [
 						{
 							"source_name": {
-								"some": "CombatEvent_Id_idx_btree"
+								"some": "MapEdge_EdgeKey_idx_btree"
 							},
 							"accessor_name": {
-								"some": "Id"
+								"some": "EdgeKey"
 							},
 							"algorithm": {
 								"BTree": [
@@ -3257,7 +2171,7 @@
 						},
 						{
 							"source_name": {
-								"some": "CombatEvent_MapId_idx_btree"
+								"some": "MapEdge_MapId_idx_btree"
 							},
 							"accessor_name": {
 								"some": "MapId"
@@ -3272,7 +2186,52 @@
 					"constraints": [
 						{
 							"source_name": {
-								"some": "combat_event_id_key"
+								"some": "map_edge_edge_key_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Private": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "CleanupTick",
+					"product_type_ref": 0.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "CleanupTick_ScheduledId_idx_btree"
+							},
+							"accessor_name": {
+								"some": "ScheduledId"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "cleanup_tick_scheduled_id_key"
 							},
 							"data": {
 								"Unique": {
@@ -3286,7 +2245,7 @@
 					"sequences": [
 						{
 							"source_name": {
-								"some": "combat_event_id_seq"
+								"some": "cleanup_tick_scheduled_id_seq"
 							},
 							"column": 0.0,
 							"start": {
@@ -3305,18 +2264,189 @@
 						"User": []
 					},
 					"table_access": {
-						"Public": []
+						"Private": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "MapEvent",
+					"product_type_ref": 14.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "MapEvent_Id_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Id"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "MapEvent_Key_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Key"
+							},
+							"algorithm": {
+								"BTree": [
+									1.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "MapEvent_MapId_idx_btree"
+							},
+							"accessor_name": {
+								"some": "MapId"
+							},
+							"algorithm": {
+								"BTree": [
+									2.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "map_event_key_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										1.0
+									]
+								}
+							}
+						},
+						{
+							"source_name": {
+								"some": "map_event_id_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [
+						{
+							"source_name": {
+								"some": "map_event_id_seq"
+							},
+							"column": 0.0,
+							"start": {
+								"none": []
+							},
+							"min_value": {
+								"none": []
+							},
+							"max_value": {
+								"none": []
+							},
+							"increment": 1.0
+						}
+					],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Private": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "Cooldown",
+					"product_type_ref": 7.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "Cooldown_Owner_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Owner"
+							},
+							"algorithm": {
+								"BTree": [
+									1.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "Cooldown_Key_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Key"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "cooldown_key_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Private": []
 					},
 					"default_values": [],
 					"is_event": false
 				},
 				{
 					"source_name": "MapFlag",
-					"product_type_ref": 14.0,
+					"product_type_ref": 15.0,
 					"primary_key": [
 						0.0
 					],
 					"indexes": [
+						{
+							"source_name": {
+								"some": "MapFlag_Id_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Id"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						},
 						{
 							"source_name": {
 								"some": "MapFlag_MapId_idx_btree"
@@ -3340,19 +2470,6 @@
 							"algorithm": {
 								"BTree": [
 									1.0
-								]
-							}
-						},
-						{
-							"source_name": {
-								"some": "MapFlag_Id_idx_btree"
-							},
-							"accessor_name": {
-								"some": "Id"
-							},
-							"algorithm": {
-								"BTree": [
-									0.0
 								]
 							}
 						}
@@ -3411,28 +2528,28 @@
 					"is_event": false
 				},
 				{
-					"source_name": "SpawnPoint",
-					"product_type_ref": 21.0,
+					"source_name": "SurfaceState",
+					"product_type_ref": 23.0,
 					"primary_key": [
 						0.0
 					],
 					"indexes": [
 						{
 							"source_name": {
-								"some": "SpawnPoint_MapId_idx_btree"
+								"some": "SurfaceState_MapId_idx_btree"
 							},
 							"accessor_name": {
 								"some": "MapId"
 							},
 							"algorithm": {
 								"BTree": [
-									1.0
+									2.0
 								]
 							}
 						},
 						{
 							"source_name": {
-								"some": "SpawnPoint_Id_idx_btree"
+								"some": "SurfaceState_Id_idx_btree"
 							},
 							"accessor_name": {
 								"some": "Id"
@@ -3442,12 +2559,37 @@
 									0.0
 								]
 							}
+						},
+						{
+							"source_name": {
+								"some": "SurfaceState_Key_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Key"
+							},
+							"algorithm": {
+								"BTree": [
+									1.0
+								]
+							}
 						}
 					],
 					"constraints": [
 						{
 							"source_name": {
-								"some": "spawn_point_id_key"
+								"some": "surface_state_key_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										1.0
+									]
+								}
+							}
+						},
+						{
+							"source_name": {
+								"some": "surface_state_id_key"
 							},
 							"data": {
 								"Unique": {
@@ -3461,7 +2603,7 @@
 					"sequences": [
 						{
 							"source_name": {
-								"some": "spawn_point_id_seq"
+								"some": "surface_state_id_seq"
 							},
 							"column": 0.0,
 							"start": {
@@ -3480,14 +2622,14 @@
 						"User": []
 					},
 					"table_access": {
-						"Private": []
+						"Public": []
 					},
 					"default_values": [],
 					"is_event": false
 				},
 				{
 					"source_name": "Fired",
-					"product_type_ref": 9.0,
+					"product_type_ref": 10.0,
 					"primary_key": [
 						0.0
 					],
@@ -3581,6 +2723,971 @@
 					},
 					"table_access": {
 						"Private": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "ChatMessage",
+					"product_type_ref": 3.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "ChatMessage_Id_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Id"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "chat_message_id_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [
+						{
+							"source_name": {
+								"some": "chat_message_id_seq"
+							},
+							"column": 0.0,
+							"start": {
+								"none": []
+							},
+							"min_value": {
+								"none": []
+							},
+							"max_value": {
+								"none": []
+							},
+							"increment": 1.0
+						}
+					],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Public": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "EnemyTick",
+					"product_type_ref": 2.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "EnemyTick_ScheduledId_idx_btree"
+							},
+							"accessor_name": {
+								"some": "ScheduledId"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "enemy_tick_scheduled_id_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [
+						{
+							"source_name": {
+								"some": "enemy_tick_scheduled_id_seq"
+							},
+							"column": 0.0,
+							"start": {
+								"none": []
+							},
+							"min_value": {
+								"none": []
+							},
+							"max_value": {
+								"none": []
+							},
+							"increment": 1.0
+						}
+					],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Private": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "EdgeState",
+					"product_type_ref": 8.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "EdgeState_MapId_idx_btree"
+							},
+							"accessor_name": {
+								"some": "MapId"
+							},
+							"algorithm": {
+								"BTree": [
+									1.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "EdgeState_EdgeKey_idx_btree"
+							},
+							"accessor_name": {
+								"some": "EdgeKey"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "edge_state_edge_key_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Public": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "MapProp",
+					"product_type_ref": 17.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "MapProp_CellKey_idx_btree"
+							},
+							"accessor_name": {
+								"some": "CellKey"
+							},
+							"algorithm": {
+								"BTree": [
+									2.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "MapProp_Id_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Id"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "MapProp_MapId_idx_btree"
+							},
+							"accessor_name": {
+								"some": "MapId"
+							},
+							"algorithm": {
+								"BTree": [
+									1.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "map_prop_id_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [
+						{
+							"source_name": {
+								"some": "map_prop_id_seq"
+							},
+							"column": 0.0,
+							"start": {
+								"none": []
+							},
+							"min_value": {
+								"none": []
+							},
+							"max_value": {
+								"none": []
+							},
+							"increment": 1.0
+						}
+					],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Private": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "Player",
+					"product_type_ref": 18.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "Player_Identity_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Identity"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "Player_NameLower_idx_btree"
+							},
+							"accessor_name": {
+								"some": "NameLower"
+							},
+							"algorithm": {
+								"BTree": [
+									2.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "Player_MapId_idx_btree"
+							},
+							"accessor_name": {
+								"some": "MapId"
+							},
+							"algorithm": {
+								"BTree": [
+									9.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "player_name_lower_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										2.0
+									]
+								}
+							}
+						},
+						{
+							"source_name": {
+								"some": "player_identity_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Public": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "PlayerMessage",
+					"product_type_ref": 20.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "PlayerMessage_Id_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Id"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "PlayerMessage_Owner_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Owner"
+							},
+							"algorithm": {
+								"BTree": [
+									1.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "player_message_id_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [
+						{
+							"source_name": {
+								"some": "player_message_id_seq"
+							},
+							"column": 0.0,
+							"start": {
+								"none": []
+							},
+							"min_value": {
+								"none": []
+							},
+							"max_value": {
+								"none": []
+							},
+							"increment": 1.0
+						}
+					],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Public": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "ConnState",
+					"product_type_ref": 6.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "ConnState_Key_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Key"
+							},
+							"algorithm": {
+								"BTree": [
+									1.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "ConnState_MapId_idx_btree"
+							},
+							"accessor_name": {
+								"some": "MapId"
+							},
+							"algorithm": {
+								"BTree": [
+									2.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "ConnState_Id_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Id"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "conn_state_key_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										1.0
+									]
+								}
+							}
+						},
+						{
+							"source_name": {
+								"some": "conn_state_id_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [
+						{
+							"source_name": {
+								"some": "conn_state_id_seq"
+							},
+							"column": 0.0,
+							"start": {
+								"none": []
+							},
+							"min_value": {
+								"none": []
+							},
+							"max_value": {
+								"none": []
+							},
+							"increment": 1.0
+						}
+					],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Private": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "PlayerFlag",
+					"product_type_ref": 19.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "PlayerFlag_Id_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Id"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "PlayerFlag_Key_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Key"
+							},
+							"algorithm": {
+								"BTree": [
+									1.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "PlayerFlag_Owner_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Owner"
+							},
+							"algorithm": {
+								"BTree": [
+									2.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "player_flag_key_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										1.0
+									]
+								}
+							}
+						},
+						{
+							"source_name": {
+								"some": "player_flag_id_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [
+						{
+							"source_name": {
+								"some": "player_flag_id_seq"
+							},
+							"column": 0.0,
+							"start": {
+								"none": []
+							},
+							"min_value": {
+								"none": []
+							},
+							"max_value": {
+								"none": []
+							},
+							"increment": 1.0
+						}
+					],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Private": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "CombatEvent",
+					"product_type_ref": 4.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "CombatEvent_MapId_idx_btree"
+							},
+							"accessor_name": {
+								"some": "MapId"
+							},
+							"algorithm": {
+								"BTree": [
+									1.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "CombatEvent_Id_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Id"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "combat_event_id_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [
+						{
+							"source_name": {
+								"some": "combat_event_id_seq"
+							},
+							"column": 0.0,
+							"start": {
+								"none": []
+							},
+							"min_value": {
+								"none": []
+							},
+							"max_value": {
+								"none": []
+							},
+							"increment": 1.0
+						}
+					],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Public": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "MapDef",
+					"product_type_ref": 12.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "MapDef_Key_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Key"
+							},
+							"algorithm": {
+								"BTree": [
+									1.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "MapDef_Id_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Id"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "map_def_key_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										1.0
+									]
+								}
+							}
+						},
+						{
+							"source_name": {
+								"some": "map_def_id_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [
+						{
+							"source_name": {
+								"some": "map_def_id_seq"
+							},
+							"column": 0.0,
+							"start": {
+								"none": []
+							},
+							"min_value": {
+								"none": []
+							},
+							"max_value": {
+								"none": []
+							},
+							"increment": 1.0
+						}
+					],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Public": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "MapFlagDef",
+					"product_type_ref": 16.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "MapFlagDef_Key_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Key"
+							},
+							"algorithm": {
+								"BTree": [
+									1.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "MapFlagDef_Id_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Id"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "MapFlagDef_MapId_idx_btree"
+							},
+							"accessor_name": {
+								"some": "MapId"
+							},
+							"algorithm": {
+								"BTree": [
+									2.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "map_flag_def_id_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						},
+						{
+							"source_name": {
+								"some": "map_flag_def_key_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										1.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [
+						{
+							"source_name": {
+								"some": "map_flag_def_id_seq"
+							},
+							"column": 0.0,
+							"start": {
+								"none": []
+							},
+							"min_value": {
+								"none": []
+							},
+							"max_value": {
+								"none": []
+							},
+							"increment": 1.0
+						}
+					],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Private": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "PropState",
+					"product_type_ref": 21.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "PropState_Id_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Id"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "PropState_MapId_idx_btree"
+							},
+							"accessor_name": {
+								"some": "MapId"
+							},
+							"algorithm": {
+								"BTree": [
+									1.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "prop_state_id_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [
+						{
+							"source_name": {
+								"some": "prop_state_id_seq"
+							},
+							"column": 0.0,
+							"start": {
+								"none": []
+							},
+							"min_value": {
+								"none": []
+							},
+							"max_value": {
+								"none": []
+							},
+							"increment": 1.0
+						}
+					],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Public": []
 					},
 					"default_values": [],
 					"is_event": false
@@ -3999,11 +4106,11 @@
 			"Schedules": [
 				{
 					"source_name": {
-						"some": "enemy_tick_sched"
+						"some": "delayed_event_sched"
 					},
-					"table_name": "enemy_tick",
+					"table_name": "delayed_event",
 					"schedule_at_col": 1.0,
-					"function_name": "run_enemy_tick"
+					"function_name": "run_delayed_event"
 				},
 				{
 					"source_name": {
@@ -4015,11 +4122,11 @@
 				},
 				{
 					"source_name": {
-						"some": "delayed_event_sched"
+						"some": "enemy_tick_sched"
 					},
-					"table_name": "delayed_event",
+					"table_name": "enemy_tick",
 					"schedule_at_col": 1.0,
-					"function_name": "run_delayed_event"
+					"function_name": "run_enemy_tick"
 				}
 			]
 		},
@@ -4046,24 +4153,25 @@
 			]
 		},
 		{
+			"RowLevelSecurity": [
+				{
+					"sql": "SELECT * FROM player_message WHERE owner = :sender"
+				}
+			]
+		},
+		{
 			"ExplicitNames": {
 				"entries": [
 					{
 						"Table": {
+							"source_name": "Enemy",
+							"canonical_name": "enemy"
+						}
+					},
+					{
+						"Table": {
 							"source_name": "Config",
 							"canonical_name": "config"
-						}
-					},
-					{
-						"Table": {
-							"source_name": "EdgeState",
-							"canonical_name": "edge_state"
-						}
-					},
-					{
-						"Table": {
-							"source_name": "MapDef",
-							"canonical_name": "map_def"
 						}
 					},
 					{
@@ -4074,86 +4182,8 @@
 					},
 					{
 						"Table": {
-							"source_name": "MapProp",
-							"canonical_name": "map_prop"
-						}
-					},
-					{
-						"Table": {
-							"source_name": "PropState",
-							"canonical_name": "prop_state"
-						}
-					},
-					{
-						"Table": {
-							"source_name": "EnemyTick",
-							"canonical_name": "enemy_tick"
-						}
-					},
-					{
-						"Table": {
-							"source_name": "SurfaceState",
-							"canonical_name": "surface_state"
-						}
-					},
-					{
-						"Table": {
-							"source_name": "CleanupTick",
-							"canonical_name": "cleanup_tick"
-						}
-					},
-					{
-						"Table": {
-							"source_name": "ConnState",
-							"canonical_name": "conn_state"
-						}
-					},
-					{
-						"Table": {
-							"source_name": "Enemy",
-							"canonical_name": "enemy"
-						}
-					},
-					{
-						"Table": {
-							"source_name": "PlayerFlag",
-							"canonical_name": "player_flag"
-						}
-					},
-					{
-						"Table": {
-							"source_name": "MapEvent",
-							"canonical_name": "map_event"
-						}
-					},
-					{
-						"Table": {
-							"source_name": "MapEdge",
-							"canonical_name": "map_edge"
-						}
-					},
-					{
-						"Table": {
-							"source_name": "MapFlagDef",
-							"canonical_name": "map_flag_def"
-						}
-					},
-					{
-						"Table": {
-							"source_name": "Player",
-							"canonical_name": "player"
-						}
-					},
-					{
-						"Table": {
-							"source_name": "ChatMessage",
-							"canonical_name": "chat_message"
-						}
-					},
-					{
-						"Table": {
-							"source_name": "PlayerMessage",
-							"canonical_name": "player_message"
+							"source_name": "SpawnPoint",
+							"canonical_name": "spawn_point"
 						}
 					},
 					{
@@ -4164,8 +4194,26 @@
 					},
 					{
 						"Table": {
-							"source_name": "CombatEvent",
-							"canonical_name": "combat_event"
+							"source_name": "MapEdge",
+							"canonical_name": "map_edge"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "CleanupTick",
+							"canonical_name": "cleanup_tick"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "MapEvent",
+							"canonical_name": "map_event"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "Cooldown",
+							"canonical_name": "cooldown"
 						}
 					},
 					{
@@ -4176,14 +4224,86 @@
 					},
 					{
 						"Table": {
-							"source_name": "SpawnPoint",
-							"canonical_name": "spawn_point"
+							"source_name": "SurfaceState",
+							"canonical_name": "surface_state"
 						}
 					},
 					{
 						"Table": {
 							"source_name": "Fired",
 							"canonical_name": "fired"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "ChatMessage",
+							"canonical_name": "chat_message"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "EnemyTick",
+							"canonical_name": "enemy_tick"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "EdgeState",
+							"canonical_name": "edge_state"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "MapProp",
+							"canonical_name": "map_prop"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "Player",
+							"canonical_name": "player"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "PlayerMessage",
+							"canonical_name": "player_message"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "ConnState",
+							"canonical_name": "conn_state"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "PlayerFlag",
+							"canonical_name": "player_flag"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "CombatEvent",
+							"canonical_name": "combat_event"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "MapDef",
+							"canonical_name": "map_def"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "MapFlagDef",
+							"canonical_name": "map_flag_def"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "PropState",
+							"canonical_name": "prop_state"
 						}
 					},
 					{

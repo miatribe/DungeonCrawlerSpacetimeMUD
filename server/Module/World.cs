@@ -263,7 +263,19 @@ public static partial class Module
                 }
                 case "heal":
                 {
+                    // params: amount (default full), cooldownSec (default HealCooldownSec; 0 = none).
+                    // The cooldown is per player and shared by every heal with one, so
+                    // alternating sources doesn't help. Pair with the healReady condition so
+                    // the map can say something better than this fallback.
                     if (Player is null) return;
+                    long cooldownMs = (long)((args["cooldownSec"] is JsonValue cd ? cd.GetValue<double>() : HealCooldownSec) * 1000);
+                    long now = NowMs(ctx);
+                    if (cooldownMs > 0)
+                    {
+                        long wait = HealReadyAt(ctx, Player.Identity) - now;
+                        if (wait > 0) { Message($"Nothing happens. ({(wait + 999) / 1000}s)"); return; }
+                        SetCooldown(ctx, Player.Identity, "heal", now + cooldownMs);
+                    }
                     int amount = args["amount"] is JsonValue v ? (int)v.GetValue<double>() : Player.MaxHp;
                     Player.Hp = Math.Min(Player.MaxHp, Player.Hp + amount);
                     return;
@@ -275,10 +287,24 @@ public static partial class Module
         public bool CustomCondition(string id, JsonObject args) => id switch
         {
             "minLevel" => Player is not null && Player.Level >= (uint)(args["level"]?.GetValue<double>() ?? 1),
+            "healReady" => Player is not null && HealReadyAt(ctx, Player.Identity) <= NowMs(ctx),
             _ => false,
         };
 
         public void Warn(string text) => Log.Warn($"map {mapId}: {text}");
+    }
+
+    /// Default cooldown of the heal custom action.
+    const double HealCooldownSec = 60;
+
+    static long HealReadyAt(ReducerContext ctx, Identity who)
+        => ctx.Db.Cooldown.Key.Find($"{who}|heal")?.ReadyAt ?? 0;
+
+    static void SetCooldown(ReducerContext ctx, Identity who, string what, long readyAt)
+    {
+        var key = $"{who}|{what}";
+        if (ctx.Db.Cooldown.Key.Find(key) is { } row) { row.ReadyAt = readyAt; ctx.Db.Cooldown.Key.Update(row); }
+        else ctx.Db.Cooldown.Insert(new Cooldown { Key = key, Owner = who, ReadyAt = readyAt });
     }
 
     static Enemy SpawnEnemy(ReducerContext ctx, uint mapId, MonsterStats m, int x, int y, int z, byte facing, int aggro, ulong spawnId)

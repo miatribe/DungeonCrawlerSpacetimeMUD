@@ -2709,6 +2709,10 @@
         {
           "name": "amount",
           "type": "int"
+        },
+        {
+          "name": "cooldownSec",
+          "type": "int"
         }
       ]
     },
@@ -2746,7 +2750,9 @@
         {
           "type": "custom",
           "custom": "heal",
-          "params": {}
+          "params": {
+            "cooldownSec": 0
+          }
         },
         {
           "type": "showMessage",
@@ -2772,7 +2778,9 @@
         {
           "type": "custom",
           "custom": "heal",
-          "params": {}
+          "params": {
+            "cooldownSec": 0
+          }
         }
       ],
       "else": [

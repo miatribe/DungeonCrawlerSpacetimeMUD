@@ -265,9 +265,15 @@ func show_message(text: String, kind := "message") -> void:
 	_rebuild_log()
 
 
+## Makes player text inert in a BBCode label: an opening bracket becomes the [lb] tag, so
+## nothing a player types can start a tag (sizes, colours, fake "[b]Name[/b]:" lines).
+static func bbcode_escape(text: String) -> String:
+	return text.replace("[", "[lb]")
+
+
 func add_chat(sender: String, text: String) -> void:
 	print("[chat] %s: %s" % [sender, text])
-	_chat.append("[b]%s[/b]: %s" % [sender.xml_escape(), text.xml_escape()])
+	_chat.append("[b]%s[/b]: %s" % [bbcode_escape(sender), bbcode_escape(text)])
 	while _chat.size() > 50:
 		_chat.pop_front()
 	chat_log.text = "\n".join(_chat.slice(maxi(0, _chat.size() - CHAT_LINES)))

@@ -25,6 +25,7 @@ func _init() -> void:
 	test_conditions()
 	test_once_and_delays()
 	test_tutorial_playthrough()
+	test_chat_escape()
 	print("%d checks, %d failures" % [_checks, _failures])
 	quit(1 if _failures > 0 or _checks < 10 else 0)
 
@@ -232,3 +233,13 @@ func test_tutorial_playthrough() -> void:
 	check(not h2.map.can_move(Vector3i(7, 1, 0), "east"), "gate closes when a lever goes back")
 	h2.events.run("bumpGate")
 	check(h2.has_message("closed again"), "flag-gated bump message")
+
+
+func test_chat_escape() -> void:
+	var label := RichTextLabel.new()
+	label.bbcode_enabled = true
+	var evil := "[font_size=200]big[/font_size] [b]Admin[/b]: [url=x]y[/url]"
+	label.text = GameUi.bbcode_escape(evil)
+	check(label.get_parsed_text() == evil, "chat text shows as typed, no tags: %s" % label.get_parsed_text())
+	check(GameUi.bbcode_escape("a ] b") == "a ] b", "lone ] is left alone")
+	label.free()

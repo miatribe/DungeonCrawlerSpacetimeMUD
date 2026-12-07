@@ -2,25 +2,25 @@
 # FILE WILL NOT BE SAVED. MODIFY TABLES IN YOUR MODULE SOURCE CODE INSTEAD.
 class_name DungeonModuleDb extends RefCounted
 
-const table_names : Array[String] = ["edge_state", "map_def", "prop_state", "surface_state", "enemy", "player", "chat_message", "player_message", "combat_event"]
+const table_names : Array[String] = ["enemy", "surface_state", "chat_message", "edge_state", "player", "player_message", "combat_event", "map_def", "prop_state"]
 
-var edge_state: DungeonEdgeStateTable
-var map_def: DungeonMapDefTable
-var prop_state: DungeonPropStateTable
-var surface_state: DungeonSurfaceStateTable
 var enemy: DungeonEnemyTable
-var player: DungeonPlayerTable
+var surface_state: DungeonSurfaceStateTable
 var chat_message: DungeonChatMessageTable
+var edge_state: DungeonEdgeStateTable
+var player: DungeonPlayerTable
 var player_message: DungeonPlayerMessageTable
 var combat_event: DungeonCombatEventTable
+var map_def: DungeonMapDefTable
+var prop_state: DungeonPropStateTable
 
 func _init(p_local_db: LocalDatabase) -> void:
-	edge_state = preload('res://spacetime_bindings/schema/tables/dungeon_edge_state_table.gd').create(p_local_db)
-	map_def = preload('res://spacetime_bindings/schema/tables/dungeon_map_def_table.gd').create(p_local_db)
-	prop_state = preload('res://spacetime_bindings/schema/tables/dungeon_prop_state_table.gd').create(p_local_db)
-	surface_state = preload('res://spacetime_bindings/schema/tables/dungeon_surface_state_table.gd').create(p_local_db)
 	enemy = preload('res://spacetime_bindings/schema/tables/dungeon_enemy_table.gd').create(p_local_db)
-	player = preload('res://spacetime_bindings/schema/tables/dungeon_player_table.gd').create(p_local_db)
+	surface_state = preload('res://spacetime_bindings/schema/tables/dungeon_surface_state_table.gd').create(p_local_db)
 	chat_message = preload('res://spacetime_bindings/schema/tables/dungeon_chat_message_table.gd').create(p_local_db)
+	edge_state = preload('res://spacetime_bindings/schema/tables/dungeon_edge_state_table.gd').create(p_local_db)
+	player = preload('res://spacetime_bindings/schema/tables/dungeon_player_table.gd').create(p_local_db)
 	player_message = preload('res://spacetime_bindings/schema/tables/dungeon_player_message_table.gd').create(p_local_db)
 	combat_event = preload('res://spacetime_bindings/schema/tables/dungeon_combat_event_table.gd').create(p_local_db)
+	map_def = preload('res://spacetime_bindings/schema/tables/dungeon_map_def_table.gd').create(p_local_db)
+	prop_state = preload('res://spacetime_bindings/schema/tables/dungeon_prop_state_table.gd').create(p_local_db)
