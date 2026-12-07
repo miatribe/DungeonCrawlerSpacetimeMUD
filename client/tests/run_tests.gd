@@ -6,7 +6,6 @@ const MAPS: Array[String] = [
 	"res://maps/tutorial.json",
 	"res://maps/doors-levers-levels.json",
 	"res://maps/keep-of-echoes.json",
-	"res://maps/trap-gauntlet.json",
 ]
 ## The tutorial, solved: F/B/L/R move, < > turn, U use (see PlayerInput.scripted).
 const TUTORIAL_SOLUTION := "<FU>FRFFFUFFFF" + "R>U" + "<BBLL<U" + ">FFRFF<FF>FF"

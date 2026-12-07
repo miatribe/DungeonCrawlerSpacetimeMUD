@@ -52,7 +52,7 @@ Check(!EventRunner.Compare("abc", ">", 1L) && !EventRunner.Compare(true, "==", 1
 Check(EventRunner.Normalize(JsonNode.Parse("2.0")) is long, "whole JSON numbers are ints");
 
 // --- DCMM parsing ------------------------------------------------------------------
-foreach (var name in new[] { "tutorial", "doors-levers-levels", "keep-of-echoes", "trap-gauntlet", "hub", "crypt" })
+foreach (var name in new[] { "tutorial", "doors-levers-levels", "keep-of-echoes", "hub", "crypt" })
 {
     var m = DcmmMapData.Parse(File.ReadAllText(MapPath(name)));
     Check(m.Cells.Count > 0 && m.Edges.Count > 0, $"{name} parses");

@@ -9,7 +9,6 @@ const MAPS: Array[String] = [
 	"res://maps/tutorial.json",
 	"res://maps/doors-levers-levels.json",
 	"res://maps/keep-of-echoes.json",
-	"res://maps/trap-gauntlet.json",
 ]
 
 var map: DcmmMap
