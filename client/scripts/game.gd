@@ -176,6 +176,7 @@ func _load_local(path: String) -> void:
 	world = lw
 	lw.actor_changed.connect(view.on_actor_changed)
 	lw.info.connect(func(text: String) -> void: ui.show_message(text, "info"))
+	lw.prop_used.connect(func(p: Dictionary) -> void: builder.pulse_prop(p.id))
 	events = DcmmEvents.new(lw)
 	events.schedule = func(fn: Callable, ms: int) -> void:
 		var w := world
@@ -226,6 +227,7 @@ func _enter_map(row: DungeonPlayer) -> void:
 	world = ow
 	ow.actor_changed.connect(view.on_actor_changed)
 	ow.info.connect(func(text: String) -> void: ui.show_message(text, "info"))
+	ow.prop_used.connect(func(p: Dictionary) -> void: builder.pulse_prop(p.id))
 	ow.entity_changed.connect(actors.update_actor)
 	ow.entity_removed.connect(actors.remove)
 	ow.combat.connect(_on_combat)

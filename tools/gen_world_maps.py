@@ -36,6 +36,27 @@ def lever_events(b, lever_a, lever_b, gate, opened_text, closed_text):
             **{"else": [{"type": "setConnectionState", "target": edge_target(gate), "state": "closed"}, msg(closed_text)]})
 
 
+def torch(b, pid, cell, side):
+    """A wall torch anyone can snuff out or relight (shared with everyone on the map)."""
+    b.prop(pid, "torch", cell, side=side, onUse="use_" + pid)
+    b.event("use_" + pid,
+            conditions=[{"type": "state", "target": prop_target(pid), "equals": "lit"}],
+            actions=[{"type": "setPropState", "target": prop_target(pid), "state": "out"},
+                     msg("You snuff out the torch.")],
+            **{"else": [{"type": "setPropState", "target": prop_target(pid), "state": "lit"},
+                        msg("You relight the torch.")]})
+
+
+def altar_flare(pid, ms=3000):
+    """Actions that light an altar up for a moment (the dim event comes from altar_dim)."""
+    return [{"type": "setPropState", "target": prop_target(pid), "state": "glowing"},
+            {"type": "runEvent", "event": "dim_" + pid, "delayMs": ms}]
+
+
+def altar_dim(b, pid):
+    b.event("dim_" + pid, actions=[{"type": "setPropState", "target": prop_target(pid), "state": "dormant"}])
+
+
 def hub():
     b = MapBuilder("hub", "Lanternfall Square", start=(6, 6, 0), facing="north", levels={0: "Square"})
     b.area("square", rect(3, 3, 9, 9), wall="plaster", floor="cobble", ceiling="sky")
@@ -44,14 +65,14 @@ def hub():
     b.link((6, 2, 0), "south")                                    # road opens onto the square
     b.link((2, 6, 0), "east", "door", id="shrine_door")           # anyone can open or close it
 
-    b.prop("sign_welcome", "sign", (6, 3, 0), side="north", onUse="readWelcome",
+    b.prop("sign_welcome", "sign", (7, 3, 0), side="north", onUse="readWelcome",
            params={"text": "Lanternfall Square"})
     b.prop("sign_crypt", "sign", (6, 1, 0), side="east", onUse="readCryptSign",
            params={"text": "The Old Crypt"})
     b.prop("fountain", "fountain", (9, 6, 0), side="east", onUse="drink")
     b.prop("shrine_altar", "altar", (0, 6, 0), side="west", onUse="pray")
-    b.prop("torch_w", "torch", (3, 9, 0), side="south")
-    b.prop("torch_e", "torch", (9, 9, 0), side="south")
+    torch(b, "torch_w", (3, 9, 0), "south")
+    torch(b, "torch_e", (9, 9, 0), "south")
 
     b.on((6, 0, 0), "onEnter", "toCrypt")
     b.on((5, 5, 0), "onEnter", {"once": True, "actions": [
@@ -63,8 +84,10 @@ def hub():
     b.event("drink", actions=[custom("heal", cooldownSec=0), msg("The cold water restores you.")])
     b.event("pray",
             conditions=[custom_condition("minLevel", level=5)],
-            actions=[msg("The shrine hums. The deep crypt will not turn you away."), custom("heal", cooldownSec=0)],
+            actions=[msg("The shrine hums. The deep crypt will not turn you away."), custom("heal", cooldownSec=0),
+                     *altar_flare("shrine_altar")],
             **{"else": [msg("The shrine is silent. Return when you are stronger (level 5).")]})
+    altar_dim(b, "shrine_altar")
     b.event("toCrypt", actions=[custom("changeMap", map="crypt")])
     return b
 
@@ -97,7 +120,7 @@ def crypt():
     b.prop("lever_w", "lever", (9, 0, 0), side="north", onUse="pull_lever_w")
     b.prop("lever_e", "lever", (11, 4, 0), side="south", onUse="pull_lever_e")
     b.prop("altar", "altar", (12, 11, -1), side="east", onUse="touchAltar")
-    b.prop("torch_entry", "torch", (1, 2, 0), side="south")
+    torch(b, "torch_entry", (1, 2, 0), "south")
 
     b.spawner("sp_rat_hall", (7, 1, 0), "rat", respawn=20, aggro=4)
     b.spawner("sp_rat_levers", (10, 2, 0), "rat", respawn=25, aggro=4)
@@ -119,8 +142,9 @@ def crypt():
     # Mid-dungeon heal: once a minute per player, so it can't be spammed during a fight.
     b.event("altarHeal",
             conditions=[custom_condition("healReady")],
-            actions=[custom("heal", cooldownSec=60), msg("The altar flares. Your wounds close.")],
+            actions=[custom("heal", cooldownSec=60), msg("The altar flares. Your wounds close."), *altar_flare("altar")],
             **{"else": [msg("The altar's glow is faint. It needs time to gather strength.")]})
+    altar_dim(b, "altar")
     b.event("toHub", actions=[custom("changeMap", map="hub", cell={"x": HUB_FROM_CRYPT[0], "y": HUB_FROM_CRYPT[1], "z": 0},
                                      facing="south")])
     return b

@@ -90,6 +90,7 @@ func load_map(path: String) -> void:
 	world = LocalWorld.new(map)
 	world.actor_changed.connect(view.on_actor_changed)
 	world.info.connect(func(text: String) -> void: show_message(text, "info"))
+	world.prop_used.connect(func(p: Dictionary) -> void: builder.pulse_prop(p.id))
 	var unsupported := DcmmEvents.unsupported_actions(map)
 	if not unsupported.is_empty():
 		show_message("Map uses unsupported actions: %s" % ", ".join(unsupported), "warn")

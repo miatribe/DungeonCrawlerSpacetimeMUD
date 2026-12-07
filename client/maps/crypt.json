@@ -2434,7 +2434,8 @@
         "z": 0
       },
       "state": "lit",
-      "side": "south"
+      "side": "south",
+      "onUse": "use_torch_entry"
     },
     {
       "id": "sp_rat_hall",
@@ -2790,6 +2791,46 @@
     }
   },
   "events": {
+    "use_torch_entry": {
+      "conditions": [
+        {
+          "type": "state",
+          "target": {
+            "kind": "prop",
+            "id": "torch_entry"
+          },
+          "equals": "lit"
+        }
+      ],
+      "actions": [
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "torch_entry"
+          },
+          "state": "out"
+        },
+        {
+          "type": "showMessage",
+          "text": "You snuff out the torch."
+        }
+      ],
+      "else": [
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "torch_entry"
+          },
+          "state": "lit"
+        },
+        {
+          "type": "showMessage",
+          "text": "You relight the torch."
+        }
+      ]
+    },
     "pull_lever_w": {
       "conditions": [
         {
@@ -2976,12 +3017,37 @@
         {
           "type": "showMessage",
           "text": "The altar flares. Your wounds close."
+        },
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "altar"
+          },
+          "state": "glowing"
+        },
+        {
+          "type": "runEvent",
+          "event": "dim_altar",
+          "delayMs": 3000
         }
       ],
       "else": [
         {
           "type": "showMessage",
           "text": "The altar's glow is faint. It needs time to gather strength."
+        }
+      ]
+    },
+    "dim_altar": {
+      "actions": [
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "altar"
+          },
+          "state": "dormant"
         }
       ]
     },

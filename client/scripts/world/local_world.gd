@@ -95,6 +95,7 @@ func _use(a: GridActor, now_ms: int) -> void:
 	if prop == null:
 		prop = _usable_prop(a.cell, "")
 	if prop != null:
+		prop_used.emit(prop)
 		trigger_fired.emit(a, "prop", prop, "onUse")
 		return
 	var e: Variant = map.edge_on(a.cell, facing)
@@ -121,19 +122,13 @@ func _use(a: GridActor, now_ms: int) -> void:
 			if across == null:
 				across = _usable_prop(beyond, "")
 			if across != null:
+				prop_used.emit(across)
 				trigger_fired.emit(a, "prop", across, "onUse")
 				return
 	# 5. A ladder here: climb, up first.
 	if _climb(a, "up", now_ms) or _climb(a, "down", now_ms):
 		return
 	info.emit("Nothing to use here.")
-
-
-func _usable_prop(cell: Vector3i, side: String) -> Variant:
-	for p in map.props_in(cell):
-		if p.has("onUse") and p.get("side", "") == side:
-			return p
-	return null
 
 
 func _climb(a: GridActor, dir: String, now_ms: int) -> bool:

@@ -2474,7 +2474,7 @@
       "id": "sign_welcome",
       "type": "sign",
       "cell": {
-        "x": 6,
+        "x": 7,
         "y": 3,
         "z": 0
       },
@@ -2533,7 +2533,8 @@
         "z": 0
       },
       "state": "lit",
-      "side": "south"
+      "side": "south",
+      "onUse": "use_torch_w"
     },
     {
       "id": "torch_e",
@@ -2544,7 +2545,8 @@
         "z": 0
       },
       "state": "lit",
-      "side": "south"
+      "side": "south",
+      "onUse": "use_torch_e"
     }
   ],
   "materials": {
@@ -2729,6 +2731,86 @@
     }
   },
   "events": {
+    "use_torch_w": {
+      "conditions": [
+        {
+          "type": "state",
+          "target": {
+            "kind": "prop",
+            "id": "torch_w"
+          },
+          "equals": "lit"
+        }
+      ],
+      "actions": [
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "torch_w"
+          },
+          "state": "out"
+        },
+        {
+          "type": "showMessage",
+          "text": "You snuff out the torch."
+        }
+      ],
+      "else": [
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "torch_w"
+          },
+          "state": "lit"
+        },
+        {
+          "type": "showMessage",
+          "text": "You relight the torch."
+        }
+      ]
+    },
+    "use_torch_e": {
+      "conditions": [
+        {
+          "type": "state",
+          "target": {
+            "kind": "prop",
+            "id": "torch_e"
+          },
+          "equals": "lit"
+        }
+      ],
+      "actions": [
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "torch_e"
+          },
+          "state": "out"
+        },
+        {
+          "type": "showMessage",
+          "text": "You snuff out the torch."
+        }
+      ],
+      "else": [
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "torch_e"
+          },
+          "state": "lit"
+        },
+        {
+          "type": "showMessage",
+          "text": "You relight the torch."
+        }
+      ]
+    },
     "readWelcome": {
       "actions": [
         {
@@ -2781,12 +2863,37 @@
           "params": {
             "cooldownSec": 0
           }
+        },
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "shrine_altar"
+          },
+          "state": "glowing"
+        },
+        {
+          "type": "runEvent",
+          "event": "dim_shrine_altar",
+          "delayMs": 3000
         }
       ],
       "else": [
         {
           "type": "showMessage",
           "text": "The shrine is silent. Return when you are stronger (level 5)."
+        }
+      ]
+    },
+    "dim_shrine_altar": {
+      "actions": [
+        {
+          "type": "setPropState",
+          "target": {
+            "kind": "prop",
+            "id": "shrine_altar"
+          },
+          "state": "dormant"
         }
       ]
     },

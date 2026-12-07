@@ -9,6 +9,8 @@ extends RefCounted
 signal actor_changed(actor: GridActor, motion: String)
 ## Feedback text for the player ("The door is closed.").
 signal info(text: String)
+## The player used this prop (for a visual reaction; its effects arrive separately).
+signal prop_used(prop: Dictionary)
 
 var map: DcmmMap
 var player := GridActor.new()
@@ -35,3 +37,28 @@ func request_use(_now_ms: int) -> bool:
 
 func request_attack(_now_ms: int) -> bool:
 	return false
+
+
+## The prop a use from `cell` facing `facing` would trigger, in DCMM's order: a usable prop
+## on the faced wall here, a usable floor prop here, then (only if the faced edge has no
+## onUse and is an open passage) one beyond it facing back or on the floor. Null if a door,
+## the edge's own onUse or nothing at all would get the use instead.
+func prop_for_use(cell: Vector3i, facing: String) -> Variant:
+	var prop: Variant = _usable_prop(cell, facing)
+	if prop == null:
+		prop = _usable_prop(cell, "")
+	if prop != null:
+		return prop
+	var e: Variant = map.edge_on(cell, facing)
+	if e == null or e.has("onUse") or map.edge_kind(e) != "opening" or not map.is_passable(e):
+		return null
+	var beyond: Vector3i = cell + DcmmMap.DELTA[facing]
+	var across: Variant = _usable_prop(beyond, DcmmMap.OPPOSITE[facing])
+	return across if across != null else _usable_prop(beyond, "")
+
+
+func _usable_prop(cell: Vector3i, side: String) -> Variant:
+	for p in map.props_in(cell):
+		if p.has("onUse") and p.get("side", "") == side:
+			return p
+	return null

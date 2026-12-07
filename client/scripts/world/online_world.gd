@@ -28,6 +28,7 @@ var last_row: DungeonPlayer
 
 var _in_flight_since := -1
 var _pending_text := ""        ## explanation shown when the pending action is confirmed
+var _pending_prop: Variant = null  ## prop the pending use will trigger, pulsed on confirm
 var _bump_dir := ""
 var _bump_from := Vector3i.ZERO
 var _listeners: Array = []     ## [table, kind, callable] to remove on close
@@ -125,6 +126,7 @@ func request_use(now_ms: int) -> bool:
 	if not can_act(now_ms):
 		return false
 	_pending_text = _explain_use()
+	_pending_prop = prop_for_use(player.cell, player.facing_name())
 	return _send("use", [], now_ms)
 
 
@@ -244,7 +246,10 @@ func apply_own_row(row: DungeonPlayer) -> void:
 			info.emit(text)
 	elif motion in ["use", "climb"] and _pending_text != "":
 		info.emit(_pending_text)
+	if motion == "use" and _pending_prop != null:
+		prop_used.emit(_pending_prop)
 	_pending_text = ""
+	_pending_prop = null
 
 
 # --- Other players and enemies ----------------------------------------------------------

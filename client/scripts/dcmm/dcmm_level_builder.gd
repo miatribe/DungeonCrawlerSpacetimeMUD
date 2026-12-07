@@ -247,6 +247,12 @@ func _apply_edge_state(e: Dictionary) -> void:
 
 
 # --- Props -------------------------------------------------------------------
+# Simple shapes per prop type, built in a local frame where -Z points at the wall the prop
+# hangs on (+Z into the cell) and Y is up. Types without a shape here get a plain box that
+# glows once it leaves its initial state. Each prop's root carries "parts" metadata so
+# _apply_prop_state can show its state.
+
+const STATE_TWEEN_S := 0.25
 
 func _build_prop(p: Dictionary) -> void:
 	if p.type in HIDDEN_PROP_TYPES:
@@ -256,37 +262,174 @@ func _build_prop(p: Dictionary) -> void:
 	var off: Dictionary = p.get("offset", {})
 	var u := float(off.get("u", 0.0))
 	var v := float(off.get("v", 0.0))
-	var g := Vector3.ZERO  # grid position: x, y, height above floor (fraction)
-	var size := Vector3(0.25, 0.25, 0.25)
-	match side:
-		"north": g = Vector3(cell.x + 0.5 + u, cell.y + 0.04, 0.5 + v)
-		"east": g = Vector3(cell.x + 0.96, cell.y + 0.5 + u, 0.5 + v)
-		"south": g = Vector3(cell.x + 0.5 - u, cell.y + 0.96, 0.5 + v)
-		"west": g = Vector3(cell.x + 0.04, cell.y + 0.5 - u, 0.5 + v)
-		"up": g = Vector3(cell.x + 0.5 + u, cell.y + 0.5 + v, 0.92)
-		_: g = Vector3(cell.x + 0.5 + u, cell.y + 0.5 + v, 0.125)
-	if side in ["north", "south"]:
-		size = Vector3(0.18, 0.25, 0.08)
-	elif side in ["east", "west"]:
-		size = Vector3(0.08, 0.25, 0.18)
-	var mat := StandardMaterial3D.new()
-	var preview: Dictionary = map.prop_types.get(p.type, {}).get("preview", {})
-	mat.albedo_color = Color.from_string(preview.get("color", "#c0a040"), Color.GOLD)
-	var mi := _box(self, size, to_world(Vector3(g.x, g.y, cell.z + g.z)), mat)
-	mi.name = "Prop_%s" % p.id
-	_prop_nodes[p.id] = mi
-	_apply_prop_state(p)
+	var cs := map.cell_size
+	var lh := map.level_height
+	var root := Node3D.new()
+	root.name = "Prop_%s" % p.id
+	add_child(root)
+	if side in DcmmMap.FACINGS:
+		var out := dir_vector(side)
+		var along := Vector3(-out.z, 0, out.x)  # u runs left to right as seen from the cell
+		root.position = cell_floor_center(cell) + out * cs * 0.5 + along * u * cs + Vector3(0, (0.5 + v) * lh, 0)
+		root.basis = Basis.looking_at(out, Vector3.UP)
+	elif side == "up":
+		root.position = cell_floor_center(cell) + Vector3(u * cs, lh, v * cs)
+	else:
+		root.position = cell_floor_center(cell) + Vector3(u * cs, 0, v * cs)
+	var color := Color.from_string(map.prop_types.get(p.type, {}).get("preview", {}).get("color", "#c0a040"), Color.GOLD)
+	var parts := {}
+	match p.type:
+		"lever": parts = _shape_lever(root, color)
+		"torch": parts = _shape_torch(root, color)
+		"sign": parts = _shape_sign(root, color)
+		"fountain": parts = _shape_fountain(root, color, side)
+		"altar": parts = _shape_altar(root, color, side)
+		_: parts = _shape_box(root, color, side)
+	root.set_meta("parts", parts)
+	_prop_nodes[p.id] = root
+	_apply_prop_state(p, false)
 
 
-## Until props get real models, a prop that has left its initial state glows.
-func _apply_prop_state(p: Dictionary) -> void:
-	var mi: MeshInstance3D = _prop_nodes.get(p.id)
-	if mi == null:
+static func _mat(color: Color, glow := 0.0) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = color
+	m.roughness = 0.9
+	if glow > 0.0:
+		m.emission_enabled = true
+		m.emission = color
+		m.emission_energy_multiplier = glow
+	return m
+
+
+## A wall plate with a handle that points up when off and down when on.
+func _shape_lever(root: Node3D, color: Color) -> Dictionary:
+	var cs := map.cell_size
+	_box(root, Vector3(cs * 0.14, cs * 0.24, cs * 0.03), Vector3(0, 0, cs * 0.015), _mat(color.darkened(0.5)))
+	var pivot := Node3D.new()
+	pivot.position = Vector3(0, 0, cs * 0.03)
+	root.add_child(pivot)
+	_box(pivot, Vector3(cs * 0.035, cs * 0.2, cs * 0.035), Vector3(0, cs * 0.1, 0), _mat(color))
+	var knob := _box(pivot, Vector3(cs * 0.07, cs * 0.07, cs * 0.07), Vector3(0, cs * 0.2, 0), _mat(Color(0.75, 0.2, 0.15)))
+	return {"pivot": pivot, "knob": knob}
+
+
+## A bracket and stick; while lit, a flame and a warm light.
+func _shape_torch(root: Node3D, color: Color) -> Dictionary:
+	var cs := map.cell_size
+	_box(root, Vector3(cs * 0.06, cs * 0.06, cs * 0.08), Vector3(0, -cs * 0.08, cs * 0.04), _mat(Color(0.25, 0.25, 0.27)))
+	var stick := _box(root, Vector3(cs * 0.04, cs * 0.22, cs * 0.04), Vector3(0, 0, cs * 0.08), _mat(Color(0.35, 0.22, 0.12)))
+	stick.rotation.x = 0.35
+	var flame := _box(root, Vector3(cs * 0.07, cs * 0.1, cs * 0.07), Vector3(0, cs * 0.13, cs * 0.12), _mat(color, 3.0))
+	var light := OmniLight3D.new()
+	light.position = Vector3(0, cs * 0.15, cs * 0.25)
+	light.light_color = color.lightened(0.2)
+	light.light_energy = 1.2
+	light.omni_range = cs * 3.5
+	root.add_child(light)
+	return {"flame": flame, "light": light}
+
+
+func _shape_sign(root: Node3D, color: Color) -> Dictionary:
+	var cs := map.cell_size
+	_box(root, Vector3(cs * 0.4, cs * 0.24, cs * 0.04), Vector3(0, 0, cs * 0.02), _mat(color))
+	_box(root, Vector3(cs * 0.44, cs * 0.28, cs * 0.02), Vector3(0, 0, cs * 0.005), _mat(color.darkened(0.45)))
+	for i in 3:  # "text" lines
+		_box(root, Vector3(cs * 0.28 - i * cs * 0.05, cs * 0.02, cs * 0.01), Vector3(0, cs * (0.05 - i * 0.05), cs * 0.045), _mat(color.darkened(0.7)))
+	return {}
+
+
+## A basin with water, on the floor in front of its wall (or the middle of the cell).
+func _shape_fountain(root: Node3D, color: Color, side: String) -> Dictionary:
+	var cs := map.cell_size
+	var lh := map.level_height
+	var base := _floor_anchor(root, side)
+	var stone := _mat(Color(0.55, 0.55, 0.58))
+	_box(base, Vector3(cs * 0.6, lh * 0.18, cs * 0.6), Vector3(0, lh * 0.09, 0), stone)
+	var water := _box(base, Vector3(cs * 0.5, lh * 0.02, cs * 0.5), Vector3(0, lh * 0.18, 0), _mat(color, 0.6))
+	_box(base, Vector3(cs * 0.08, lh * 0.3, cs * 0.08), Vector3(0, lh * 0.3, 0), stone)
+	return {"water": water}
+
+
+## A stone block; when glowing, its top lights up.
+func _shape_altar(root: Node3D, color: Color, side: String) -> Dictionary:
+	var cs := map.cell_size
+	var lh := map.level_height
+	var base := _floor_anchor(root, side)
+	_box(base, Vector3(cs * 0.5, lh * 0.36, cs * 0.34), Vector3(0, lh * 0.18, 0), _mat(Color(0.5, 0.48, 0.45)))
+	var top := _box(base, Vector3(cs * 0.56, lh * 0.04, cs * 0.4), Vector3(0, lh * 0.38, 0), _mat(color))
+	var light := OmniLight3D.new()
+	light.position = Vector3(0, lh * 0.6, 0)
+	light.light_color = color
+	light.light_energy = 0.0
+	light.omni_range = cs * 2.5
+	base.add_child(light)
+	return {"top": top, "light": light}
+
+
+## Wall-side props that stand on the floor: a node at floor level, pulled into the cell.
+func _floor_anchor(root: Node3D, side: String) -> Node3D:
+	var n := Node3D.new()
+	root.add_child(n)
+	if side in DcmmMap.FACINGS:
+		n.position = Vector3(0, -0.5 * map.level_height, map.cell_size * 0.25)
+	return n
+
+
+func _shape_box(root: Node3D, color: Color, side: String) -> Dictionary:
+	var cs := map.cell_size
+	var size := Vector3(cs * 0.25, cs * 0.25, cs * 0.08) if side in DcmmMap.FACINGS else Vector3.ONE * cs * 0.25
+	var pos := Vector3(0, 0, size.z * 0.5) if side in DcmmMap.FACINGS else Vector3(0, size.y * 0.5, 0)
+	return {"box": _box(root, size, pos, _mat(color))}
+
+
+## Shows a prop's state. Known types have their own look; others glow when changed.
+func _apply_prop_state(p: Dictionary, animate := true) -> void:
+	var root: Node3D = _prop_nodes.get(p.id)
+	if root == null:
 		return
 	if not p.has("_initial_state"):
 		p["_initial_state"] = p.state
-	var initial: String = p._initial_state
-	var mat: StandardMaterial3D = mi.material_override
-	mat.emission_enabled = p.state != initial
-	mat.emission = mat.albedo_color
-	mat.emission_energy_multiplier = 0.8
+	var parts: Dictionary = root.get_meta("parts", {})
+	match p.type:
+		"lever":
+			var pivot: Node3D = parts.pivot
+			var angle := PI * 0.8 if p.state == "on" else 0.0
+			if animate and is_inside_tree():
+				create_tween().tween_property(pivot, "rotation:x", angle, STATE_TWEEN_S).set_trans(Tween.TRANS_BACK)
+			else:
+				pivot.rotation.x = angle
+			(parts.knob as MeshInstance3D).material_override = _mat(Color(0.2, 0.75, 0.3) if p.state == "on" else Color(0.75, 0.2, 0.15), 0.5 if p.state == "on" else 0.0)
+		"torch":
+			var lit: bool = p.state != "out"
+			(parts.flame as Node3D).visible = lit
+			(parts.light as Node3D).visible = lit
+		"altar":
+			var glowing: bool = p.state == "glowing"
+			var top: MeshInstance3D = parts.top
+			var m: StandardMaterial3D = top.material_override
+			m.emission_enabled = glowing
+			m.emission = m.albedo_color
+			m.emission_energy_multiplier = 2.0
+			var light: OmniLight3D = parts.light
+			if animate and is_inside_tree():
+				create_tween().tween_property(light, "light_energy", 1.6 if glowing else 0.0, 0.4)
+			else:
+				light.light_energy = 1.6 if glowing else 0.0
+		_:
+			var box: MeshInstance3D = parts.get("box")
+			if box != null:
+				var m: StandardMaterial3D = box.material_override
+				m.emission_enabled = p.state != p._initial_state
+				m.emission = m.albedo_color
+				m.emission_energy_multiplier = 0.8
+
+
+## Feedback that the player used a prop: a quick bounce, so even props whose state
+## doesn't change (signs, fountains) visibly react.
+func pulse_prop(prop_id: String) -> void:
+	var root: Node3D = _prop_nodes.get(prop_id)
+	if root == null or not is_inside_tree():
+		return
+	var t := create_tween()
+	t.tween_property(root, "scale", Vector3.ONE * 1.12, 0.08)
+	t.tween_property(root, "scale", Vector3.ONE, 0.16)
