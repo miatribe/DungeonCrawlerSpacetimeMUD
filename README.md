@@ -1,4 +1,4 @@
-# Dungeon Crawler Spacetime
+# Dungeon Crawler Spacetime MUD
 
 First-person, grid-based multiplayer dungeon crawler: Godot 4 (GDScript, web) client,
 SpacetimeDB (C#) server, maps from DCMM. See [docs/project-plan.md](docs/project-plan.md);
