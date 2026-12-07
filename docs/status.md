@@ -57,7 +57,7 @@ Test results at the end of this session:
   - With network latency, chained steps have a gap of about (RTT − 60 ms) between them. That's playable; client-side prediction could remove it later.
 - **Map content:** the hub and crypt come from `tools/gen_world_maps.py`, not DCMM. Redraw them in DCMM, keeping the map ids, prop types (`spawner` params: `monster`, `respawnSec`, `aggro`) and custom types (`changeMap`, `spawnMonster`, `heal`, `minLevel`).
 - **Local database:** the E2E test leaves bot players there (names like `Ann12345`).
-- **Web build:** it logs a harmless `SpacetimeParsedSchema` parse error, as noted in `docs/sdk-spike.md`.
+- **Web build:** it logs a harmless `SpacetimeParsedSchema` parse error, as noted in `docs/sdk-notes.md`.
 
 ## Changing the server
 

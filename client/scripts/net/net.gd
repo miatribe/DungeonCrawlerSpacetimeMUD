@@ -4,7 +4,7 @@ extends Node
 ## global chat, map list) and one per-map subscription that OnlineWorld moves between maps.
 ## Reducer calls go through send(); refusals other than "busy" become server messages.
 ##
-## SDK gotchas (docs/sdk-spike.md): register table listeners after `connected` (db is null
+## SDK gotchas (docs/sdk-notes.md): register table listeners after `connected` (db is null
 ## before), never connect_db inside the `disconnected` handler, and ignore the on_delete burst
 ## that disconnect_db(true) fires.
 

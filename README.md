@@ -11,7 +11,7 @@ where things stand is in [docs/status.md](docs/status.md).
 | `server/` | SpacetimeDB 2.11 C# module: `Rules/` (pure, unit-tested) and `Module/` (tables, reducers) |
 | `server-tests/` | `dotnet run` unit tests for `server/Rules` |
 | `tools/` | Map generators (`gen_tutorial_map.py`, `gen_world_maps.py`, `mapgen.py`) and `import_map.py` |
-| `docs/` | Plan, status, DCMM export format, SDK spike notes |
+| `docs/` | Plan, status, DCMM export format, SDK notes |
 
 ## Client layout
 

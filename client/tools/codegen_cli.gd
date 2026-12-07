@@ -1,4 +1,4 @@
-## Headless codegen: godot --headless --path spikes/sdk --script res://tools/codegen_cli.gd -- <schema.json> <db_name>
+## Headless codegen: godot --headless --path client --script res://tools/codegen_cli.gd -- <schema.json> <db_name>
 ## Mirrors SpacetimePlugin._on_generate_schema without the editor dock. The schema comes from
 ## GET /v1/database/<db>/schema?version=10, fetched beforehand with curl.
 extends SceneTree

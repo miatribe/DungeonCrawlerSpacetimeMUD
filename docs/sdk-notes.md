@@ -1,36 +1,14 @@
-# Milestone 0: GDScript SDK spike
+# GDScript SDK notes (milestone 0 spike)
 
 Result: **flametime/Godot-SpacetimeDB-SDK works.** The client uses the same vendored copy as QwenWorld. A thread-less web export, served locally, connected to a local `spacetime start`, called a reducer and received the row insert and update. It also passed a subscription filtered by `map_id`, a reconnect with our own token, and a refused bad token. The plaught-armor SDK was assessed from its docs only and wasn't run.
 
 **Recommendation:** use flametime, vendored byte-for-byte from QwenWorld's copy (commit `f6c59d7`). Pin **SpacetimeDB 2.11** (CLI and server 2.11.0, `SpacetimeDB.Runtime` 2.11.0). Build reconnect and token refresh ourselves in a thin `Net` adapter, as QwenWorld does.
 
-## What was built
+## The spike
 
-| Path | What |
-| --- | --- |
-| `spikes/sdk-server/` | C# module `sdk-spike`. Table `PlayerPos` (`Accessor = "PlayerPos"`, PK `Identity`, BTree index on `MapId`, `X`, `Y`, `Updated`). Reducer `SetPos(mapId, x, y)` inserts or updates the caller's row. `StdbModule.csproj` is copied from QwenWorld (see the notes below). |
-| `spikes/sdk/` | Godot 4.7 project, Compatibility renderer. `addons/SpacetimeDB` is copied unmodified from `QwenWorld/addons/SpacetimeDB`. `main.gd` is a scripted test that prints `SPIKE ok/FAIL` lines and ends with `SPIKE PASS`. |
-| `spikes/sdk/tools/codegen_cli.gd` | Headless binding generation (the SDK only ships the editor dock) |
-| `spikes/sdk/export_presets.cfg` | `Web` preset, `variant/thread_support=false`, excludes `codegen/`, `ui/`, `tools/` |
+Milestone 0 was a pair of throwaway projects: a one-table C# module (`PlayerPos`, reducer `SetPos`) and a small Godot project whose `main.gd` ran the checks below. Both were removed once the real `server/` and `client/` replaced them. They're still in git history, up to commit `f528538`, under `spikes/`.
 
-### Reproduce
-
-```powershell
-$S = "$env:LOCALAPPDATA\SpacetimeDB\spacetime.exe"
-$G = "C:\Users\Tribe\Documents\Godot\Engine\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe"
-& $S start --listen-addr 127.0.0.1:3000 --data-dir <scratch dir>        # separate terminal
-& $S publish -s local sdk-spike -p spikes\sdk-server --yes
-curl.exe -s "http://127.0.0.1:3000/v1/database/sdk-spike/schema?version=10" -o schema.json
-& $G --headless --path spikes\sdk --import
-& $G --headless --path spikes\sdk --script res://tools/codegen_cli.gd -- schema.json sdk-spike
-& $G --headless --path spikes\sdk --import                              # picks up the new class_names
-& $G --headless --path spikes\sdk                                       # desktop run
-& $G --headless --path spikes\sdk --export-release "Web" export/web/index.html
-python -m http.server 8770 --bind 127.0.0.1 --directory spikes\sdk\export\web
-# open http://127.0.0.1:8770/index.html and read the console for SPIKE lines
-```
-
-### Web run (2026-12-06, Godot 4.7.2 web template, `threads=false`)
+## Web run (2026-12-06, Godot 4.7.2 web template, `threads=false`)
 
 | Step | Result |
 | --- | --- |
@@ -66,7 +44,7 @@ python -m http.server 8770 --bind 127.0.0.1 --directory spikes\sdk\export\web
 4. **Web reports a refused token only as `disconnected`.** Treat "disconnected while connecting" as an auth or network failure.
 5. **The web export logs a harmless parse error.** `core_types/module_config.gd` references `SpacetimeParsedSchema` from the excluded `codegen/` folder. The runtime never loads it, and QwenWorld has the same error. Excluding `core_types/module_config.gd` and `plugin_config.gd` too would remove it.
 6. **On web the token is in the WebSocket URL.** It can show up in proxy and server logs. That's acceptable for SpacetimeAuth ID tokens with a short `exp`. A stricter fix would exchange the token at `/v1/identity/websocket-token` for a short-lived one, which means patching the addon.
-7. **Codegen only runs from the editor dock.** `spikes/sdk/tools/codegen_cli.gd` runs it headless from a schema JSON (`/v1/database/<db>/schema?version=10`). Copy it into `client/tools/` for the importer pipeline. Bindings name tables and columns in snake_case (`player_pos`, `map_id`), and reducers too (`set_pos`). SQL uses the same names.
+7. **Codegen only runs from the editor dock.** `client/tools/codegen_cli.gd` runs it headless from a schema JSON (`/v1/database/<db>/schema?version=10`); the README has the command. Bindings name tables and columns in snake_case (`player_pos`, `map_id`), and reducers too (`set_pos`). SQL uses the same names.
 8. **Every table needs a primary key**, or the SDK's local cache doesn't store its rows (only insert and delete callbacks fire).
 9. **Server build:** spacetime CLI 2.11 publishes with `-f net10.0`, so a `net8.0`-only csproj fails (`NETSDK1005`). Use QwenWorld's `StdbModule.csproj` (`net8.0;net10.0` plus the ILCompiler.LLVM items) and `global.json` (SDK 10.0.100). `[Table(Accessor = "...")]` builds fine on `SpacetimeDB.Runtime` 2.11.0.
 
@@ -75,4 +53,4 @@ python -m http.server 8770 --bind 127.0.0.1 --directory spikes\sdk\export\web
 - **SpacetimeDB server and CLI: 2.11.0** (installed locally; QwenWorld's maincloud module also targets 2.11)
 - **`SpacetimeDB.Runtime`: 2.11.0.** Pin it exactly in `server/StdbModule.csproj` rather than `2.11.*`.
 - **Client SDK: flametime commit `f6c59d7068e5dacbde0559906746d0a6c5933ffb`**, vendored unmodified. Its `plugin.cfg` says 0.3.2, so cite the commit, not that version. Upstream claims SpacetimeDB 2.3.0+, and codegen fetches schema `version=10`.
-- Before moving to 2.17 (available), re-run this spike first.
+- Before moving to 2.17 (available), run the client tests and `client/tests/e2e_online.tscn` against it first.
