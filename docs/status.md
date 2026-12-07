@@ -43,7 +43,6 @@ Test results at the end of this session:
      - Other flags and named events are per map.
      - Inline `once` is per player.
      - Messages and teleports reach only the player who triggered them.
-4. **keep-of-echoes** uses custom `playSound` and `hasItem`, which the server rejects. Either implement them (items would be a new system) or drop them from that map.
 
 ## Known gaps and rough edges
 

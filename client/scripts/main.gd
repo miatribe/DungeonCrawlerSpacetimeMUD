@@ -7,8 +7,9 @@ extends Node3D
 
 const MAPS: Array[String] = [
 	"res://maps/tutorial.json",
-	"res://maps/doors-levers-levels.json",
-	"res://maps/keep-of-echoes.json",
+	"res://tests/maps/doors-levers-levels.json",
+	"res://tests/maps/keep-of-echoes.json",
+	"res://tests/maps/trap-gauntlet.json",
 ]
 
 var map: DcmmMap

@@ -10,7 +10,9 @@ void Check(bool ok, string what)
 }
 
 string repo = FindRepo();
-string MapPath(string name) => Path.Combine(repo, "client", "maps", name + ".json");
+string MapPath(string name) => File.Exists(Path.Combine(repo, "client", "maps", name + ".json"))
+    ? Path.Combine(repo, "client", "maps", name + ".json")
+    : Path.Combine(repo, "client", "tests", "maps", name + ".json");  // test-only sample maps
 
 // --- Grid ---------------------------------------------------------------------------
 Check(Grid.EdgeKey(3, 2, 2, 0, Grid.East) == Grid.EdgeKey(3, 3, 2, 0, Grid.West), "edge key same from both sides (E/W)");
@@ -52,7 +54,7 @@ Check(!EventRunner.Compare("abc", ">", 1L) && !EventRunner.Compare(true, "==", 1
 Check(EventRunner.Normalize(JsonNode.Parse("2.0")) is long, "whole JSON numbers are ints");
 
 // --- DCMM parsing ------------------------------------------------------------------
-foreach (var name in new[] { "tutorial", "doors-levers-levels", "keep-of-echoes", "hub", "crypt" })
+foreach (var name in new[] { "tutorial", "doors-levers-levels", "keep-of-echoes", "trap-gauntlet", "hub", "crypt" })
 {
     var m = DcmmMapData.Parse(File.ReadAllText(MapPath(name)));
     Check(m.Cells.Count > 0 && m.Edges.Count > 0, $"{name} parses");

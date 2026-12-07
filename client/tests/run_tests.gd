@@ -4,8 +4,9 @@ extends SceneTree
 
 const MAPS: Array[String] = [
 	"res://maps/tutorial.json",
-	"res://maps/doors-levers-levels.json",
-	"res://maps/keep-of-echoes.json",
+	"res://tests/maps/doors-levers-levels.json",
+	"res://tests/maps/keep-of-echoes.json",
+	"res://tests/maps/trap-gauntlet.json",
 ]
 ## The tutorial, solved: F/B/L/R move, < > turn, U use (see PlayerInput.scripted).
 const TUTORIAL_SOLUTION := "<FU>FRFFFUFFFF" + "R>U" + "<BBLL<U" + ">FFRFF<FF>FF"
@@ -74,7 +75,7 @@ func _open_pair(m: DcmmMap) -> Array:
 
 
 func test_timing() -> void:
-	var m := DcmmMap.load_file("res://maps/doors-levers-levels.json")
+	var m := DcmmMap.load_file("res://tests/maps/doors-levers-levels.json")
 	var w := LocalWorld.new(m)
 	w.spawn(1000)
 	var pair := _open_pair(m)
@@ -90,7 +91,7 @@ func test_timing() -> void:
 
 
 func test_door_toggle() -> void:
-	var m := DcmmMap.load_file("res://maps/doors-levers-levels.json")
+	var m := DcmmMap.load_file("res://tests/maps/doors-levers-levels.json")
 	var door: Variant = null
 	for e in m.edges:
 		if m.edge_kind(e) == "door" and not m.is_passable(e) and not e.has("onUse") \
