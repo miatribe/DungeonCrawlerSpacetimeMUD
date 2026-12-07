@@ -211,6 +211,14 @@ func map_def_by_id(id: int) -> DungeonMapDef:
 	return client.db.map_def.id.find(id) if client != null and client.db != null else null
 
 
+## The display name of a loaded map, or "" if the server doesn't have it.
+func map_name_of(key: String) -> String:
+	if client == null or client.db == null:
+		return ""
+	var def: DungeonMapDef = client.db.map_def.key.find(key)
+	return def.name if def != null else ""
+
+
 func player_name_of(id: PackedByteArray) -> String:
 	var p: DungeonPlayer = client.db.player.identity.find(id)
 	return p.name if p != null else "?"

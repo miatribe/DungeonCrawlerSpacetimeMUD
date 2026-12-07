@@ -45,6 +45,7 @@ func _ready() -> void:
 
 	builder = DcmmLevelBuilder.new()
 	builder.name = "Level"
+	builder.destination_name = Net.map_name_of
 	add_child(builder)
 	view = FirstPersonView.new()
 	view.name = "View"

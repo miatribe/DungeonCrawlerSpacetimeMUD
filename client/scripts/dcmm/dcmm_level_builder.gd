@@ -13,6 +13,8 @@ var _materials: Dictionary = {}    # material id -> StandardMaterial3D
 var _edge_nodes: Dictionary = {}   # edge._key -> Node3D
 var _prop_nodes: Dictionary = {}   # prop id -> MeshInstance3D
 var _surface_nodes: Array[MeshInstance3D] = []
+## Optional (map key: String) -> String display name for portal labels; falls back to the key.
+var destination_name: Callable
 
 
 func build(new_map: DcmmMap) -> void:
@@ -26,6 +28,10 @@ func build(new_map: DcmmMap) -> void:
 		_build_connection(e)
 	for p in map.props:
 		_build_prop(p)
+	for pos: Vector3i in map.cells:
+		var dest := portal_destination(map, pos)
+		if dest != "":
+			_build_portal(pos, dest)
 
 
 func clear() -> void:
@@ -244,6 +250,90 @@ func _apply_edge_state(e: Dictionary) -> void:
 	if node == null:
 		return
 	node.visible = map.edge_kind(e) == "ladder" or not map.is_passable(e)
+
+
+# --- Portals (cells whose onEnter changes map) ----------------------------------
+
+const PORTAL_COLOR := Color(0.45, 0.55, 1.0)
+
+## The map key a cell's onEnter sends the player to (a changeMap custom action, directly or
+## through runEvent / else branches), or "" if it doesn't.
+static func portal_destination(m: DcmmMap, pos: Vector3i) -> String:
+	var cell: Dictionary = m.cells.get(pos, {})
+	return _find_change_map(m, cell.get("onEnter"), 0)
+
+
+static func _find_change_map(m: DcmmMap, ref: Variant, depth: int) -> String:
+	if depth > 4 or ref == null:
+		return ""
+	var ev: Variant = m.events.get(ref) if ref is String else ref
+	if not (ev is Dictionary):
+		return ""
+	for list: Variant in [ev.get("actions", []), ev.get("else", [])]:
+		for a: Variant in list:
+			if not (a is Dictionary):
+				continue
+			if a.get("type") == "custom" and a.get("custom") == "changeMap":
+				return str(a.get("params", {}).get("map", ""))
+			if a.get("type") == "runEvent":
+				var found := _find_change_map(m, a.get("event"), depth + 1)
+				if found != "":
+					return found
+	return ""
+
+
+## A stone arch with a glowing, pulsing sheet, standing at the far side of the cell and
+## facing the way in, plus a floating label with the destination.
+func _build_portal(pos: Vector3i, dest: String) -> void:
+	var cs := map.cell_size
+	var lh := map.level_height
+	var entry := ""
+	for f in DcmmMap.FACINGS:
+		var e: Variant = map.edge_on(pos, f)
+		if e != null and map.is_passable(e) and map.has_cell(pos + DcmmMap.DELTA[f]):
+			entry = f
+			break
+	var root := Node3D.new()
+	root.name = "Portal_%d_%d_%d" % [pos.x, pos.y, pos.z]
+	add_child(root)
+	var toward := dir_vector(entry) if entry != "" else Vector3.BACK
+	root.position = cell_floor_center(pos) - toward * cs * 0.3
+	root.basis = Basis.looking_at(-toward, Vector3.UP)  # +Z faces the way in
+	var stone := _mat(Color(0.35, 0.34, 0.38))
+	var w := cs * 0.7
+	var h := lh * 0.72
+	for sx in [-1.0, 1.0]:
+		_box(root, Vector3(cs * 0.1, h, cs * 0.1), Vector3(sx * w * 0.5, h * 0.5, 0), stone)
+	_box(root, Vector3(w + cs * 0.1, cs * 0.1, cs * 0.12), Vector3(0, h, 0), stone)
+	var sheet_mat := _mat(PORTAL_COLOR, 1.5)
+	sheet_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	sheet_mat.albedo_color.a = 0.75
+	sheet_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	sheet_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var sheet := _box(root, Vector3(w - cs * 0.1, h - cs * 0.05, cs * 0.02), Vector3(0, (h - cs * 0.05) * 0.5, 0), sheet_mat)
+	var light := OmniLight3D.new()
+	light.position = Vector3(0, h * 0.5, cs * 0.3)
+	light.light_color = PORTAL_COLOR
+	light.light_energy = 1.0
+	light.omni_range = cs * 3.0
+	root.add_child(light)
+	var label := Label3D.new()
+	var shown := dest
+	if destination_name.is_valid():
+		shown = str(destination_name.call(dest))
+	label.text = shown if shown != "" else dest
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.position = Vector3(0, h + lh * 0.12, cs * 0.05)
+	label.pixel_size = 0.0035 * cs
+	label.modulate = PORTAL_COLOR.lightened(0.5)
+	label.outline_size = 8
+	root.add_child(label)
+	# Pulse the sheet and its light; the tween dies with the node when the level is rebuilt.
+	var t := root.create_tween().set_loops()
+	t.tween_property(sheet, "scale", Vector3(1.0, 1.0, 1.0) * 0.96, 0.9).set_trans(Tween.TRANS_SINE)
+	t.parallel().tween_property(light, "light_energy", 0.6, 0.9).set_trans(Tween.TRANS_SINE)
+	t.tween_property(sheet, "scale", Vector3.ONE, 0.9).set_trans(Tween.TRANS_SINE)
+	t.parallel().tween_property(light, "light_energy", 1.2, 0.9).set_trans(Tween.TRANS_SINE)
 
 
 # --- Props -------------------------------------------------------------------

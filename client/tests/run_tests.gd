@@ -26,6 +26,7 @@ func _init() -> void:
 	test_once_and_delays()
 	test_tutorial_playthrough()
 	test_chat_escape()
+	test_portals()
 	print("%d checks, %d failures" % [_checks, _failures])
 	quit(1 if _failures > 0 or _checks < 10 else 0)
 
@@ -243,3 +244,16 @@ func test_chat_escape() -> void:
 	check(label.get_parsed_text() == evil, "chat text shows as typed, no tags: %s" % label.get_parsed_text())
 	check(GameUi.bbcode_escape("a ] b") == "a ] b", "lone ] is left alone")
 	label.free()
+
+
+func test_portals() -> void:
+	var hub := DcmmMap.load_file("res://maps/hub.json")
+	var crypt := DcmmMap.load_file("res://maps/crypt.json")
+	check(DcmmLevelBuilder.portal_destination(hub, Vector3i(6, 0, 0)) == "crypt", "hub road end is a portal to the crypt")
+	check(DcmmLevelBuilder.portal_destination(crypt, Vector3i(0, 1, 0)) == "hub", "crypt exit is a portal to the hub")
+	var count := 0
+	for m: DcmmMap in [hub, crypt]:
+		for pos: Vector3i in m.cells:
+			if DcmmLevelBuilder.portal_destination(m, pos) != "":
+				count += 1
+	check(count == 2, "exactly the two exits are portals (got %d)" % count)
