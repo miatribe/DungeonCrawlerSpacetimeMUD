@@ -15,7 +15,7 @@
       },
       "max": {
         "x": 12,
-        "y": 11,
+        "y": 13,
         "z": 0
       }
     },
@@ -46,142 +46,7 @@
   "cells": [
     {
       "pos": {
-        "x": 8,
-        "y": 8,
-        "z": -1
-      },
-      "surfaces": {
-        "north": "bone",
-        "east": "bone",
-        "south": "bone",
-        "west": "bone",
-        "up": "ceiling",
-        "down": "dirt"
-      }
-    },
-    {
-      "pos": {
-        "x": 9,
-        "y": 8,
-        "z": -1
-      },
-      "surfaces": {
-        "north": "bone",
-        "east": "bone",
-        "south": "bone",
-        "west": "bone",
-        "up": "ceiling",
-        "down": "dirt"
-      }
-    },
-    {
-      "pos": {
         "x": 10,
-        "y": 8,
-        "z": -1
-      },
-      "surfaces": {
-        "north": "bone",
-        "east": "bone",
-        "south": "bone",
-        "west": "bone",
-        "up": "ceiling",
-        "down": "dirt"
-      }
-    },
-    {
-      "pos": {
-        "x": 11,
-        "y": 8,
-        "z": -1
-      },
-      "surfaces": {
-        "north": "bone",
-        "east": "bone",
-        "south": "bone",
-        "west": "bone",
-        "up": "ceiling",
-        "down": "dirt"
-      }
-    },
-    {
-      "pos": {
-        "x": 12,
-        "y": 8,
-        "z": -1
-      },
-      "surfaces": {
-        "north": "bone",
-        "east": "bone",
-        "south": "bone",
-        "west": "bone",
-        "up": "ceiling",
-        "down": "dirt"
-      }
-    },
-    {
-      "pos": {
-        "x": 8,
-        "y": 9,
-        "z": -1
-      },
-      "surfaces": {
-        "north": "bone",
-        "east": "bone",
-        "south": "bone",
-        "west": "bone",
-        "up": "ceiling",
-        "down": "dirt"
-      }
-    },
-    {
-      "pos": {
-        "x": 9,
-        "y": 9,
-        "z": -1
-      },
-      "surfaces": {
-        "north": "bone",
-        "east": "bone",
-        "south": "bone",
-        "west": "bone",
-        "up": "ceiling",
-        "down": "dirt"
-      }
-    },
-    {
-      "pos": {
-        "x": 10,
-        "y": 9,
-        "z": -1
-      },
-      "surfaces": {
-        "north": "bone",
-        "east": "bone",
-        "south": "bone",
-        "west": "bone",
-        "up": "ceiling",
-        "down": "dirt"
-      }
-    },
-    {
-      "pos": {
-        "x": 11,
-        "y": 9,
-        "z": -1
-      },
-      "surfaces": {
-        "north": "bone",
-        "east": "bone",
-        "south": "bone",
-        "west": "bone",
-        "up": "ceiling",
-        "down": "dirt"
-      }
-    },
-    {
-      "pos": {
-        "x": 12,
         "y": 9,
         "z": -1
       },
@@ -333,6 +198,156 @@
       "pos": {
         "x": 12,
         "y": 11,
+        "z": -1
+      },
+      "surfaces": {
+        "north": "bone",
+        "east": "bone",
+        "south": "bone",
+        "west": "bone",
+        "up": "ceiling",
+        "down": "dirt"
+      }
+    },
+    {
+      "pos": {
+        "x": 8,
+        "y": 12,
+        "z": -1
+      },
+      "surfaces": {
+        "north": "bone",
+        "east": "bone",
+        "south": "bone",
+        "west": "bone",
+        "up": "ceiling",
+        "down": "dirt"
+      }
+    },
+    {
+      "pos": {
+        "x": 9,
+        "y": 12,
+        "z": -1
+      },
+      "surfaces": {
+        "north": "bone",
+        "east": "bone",
+        "south": "bone",
+        "west": "bone",
+        "up": "ceiling",
+        "down": "dirt"
+      }
+    },
+    {
+      "pos": {
+        "x": 10,
+        "y": 12,
+        "z": -1
+      },
+      "surfaces": {
+        "north": "bone",
+        "east": "bone",
+        "south": "bone",
+        "west": "bone",
+        "up": "ceiling",
+        "down": "dirt"
+      }
+    },
+    {
+      "pos": {
+        "x": 11,
+        "y": 12,
+        "z": -1
+      },
+      "surfaces": {
+        "north": "bone",
+        "east": "bone",
+        "south": "bone",
+        "west": "bone",
+        "up": "ceiling",
+        "down": "dirt"
+      }
+    },
+    {
+      "pos": {
+        "x": 12,
+        "y": 12,
+        "z": -1
+      },
+      "surfaces": {
+        "north": "bone",
+        "east": "bone",
+        "south": "bone",
+        "west": "bone",
+        "up": "ceiling",
+        "down": "dirt"
+      }
+    },
+    {
+      "pos": {
+        "x": 8,
+        "y": 13,
+        "z": -1
+      },
+      "surfaces": {
+        "north": "bone",
+        "east": "bone",
+        "south": "bone",
+        "west": "bone",
+        "up": "ceiling",
+        "down": "dirt"
+      }
+    },
+    {
+      "pos": {
+        "x": 9,
+        "y": 13,
+        "z": -1
+      },
+      "surfaces": {
+        "north": "bone",
+        "east": "bone",
+        "south": "bone",
+        "west": "bone",
+        "up": "ceiling",
+        "down": "dirt"
+      }
+    },
+    {
+      "pos": {
+        "x": 10,
+        "y": 13,
+        "z": -1
+      },
+      "surfaces": {
+        "north": "bone",
+        "east": "bone",
+        "south": "bone",
+        "west": "bone",
+        "up": "ceiling",
+        "down": "dirt"
+      }
+    },
+    {
+      "pos": {
+        "x": 11,
+        "y": 13,
+        "z": -1
+      },
+      "surfaces": {
+        "north": "bone",
+        "east": "bone",
+        "south": "bone",
+        "west": "bone",
+        "up": "ceiling",
+        "down": "dirt"
+      }
+    },
+    {
+      "pos": {
+        "x": 12,
+        "y": 13,
         "z": -1
       },
       "surfaces": {
@@ -815,45 +830,15 @@
     },
     {
       "pos": {
-        "x": 9,
-        "y": 5,
-        "z": 0
-      },
-      "surfaces": {
-        "north": "bone",
-        "east": "bone",
-        "south": "bone",
-        "west": "bone",
-        "up": "ceiling",
-        "down": "flagstone"
-      }
-    },
-    {
-      "pos": {
         "x": 10,
         "y": 5,
         "z": 0
       },
       "surfaces": {
-        "north": "bone",
-        "east": "bone",
-        "south": "bone",
-        "west": "bone",
-        "up": "ceiling",
-        "down": "flagstone"
-      }
-    },
-    {
-      "pos": {
-        "x": 11,
-        "y": 5,
-        "z": 0
-      },
-      "surfaces": {
-        "north": "bone",
-        "east": "bone",
-        "south": "bone",
-        "west": "bone",
+        "north": "stone",
+        "east": "stone",
+        "south": "stone",
+        "west": "stone",
         "up": "ceiling",
         "down": "flagstone"
       }
@@ -967,6 +952,51 @@
       "pos": {
         "x": 10,
         "y": 8,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "bone",
+        "east": "bone",
+        "south": "bone",
+        "west": "bone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 11,
+        "y": 8,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "bone",
+        "east": "bone",
+        "south": "bone",
+        "west": "bone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 9,
+        "y": 9,
+        "z": 0
+      },
+      "surfaces": {
+        "north": "bone",
+        "east": "bone",
+        "south": "bone",
+        "west": "bone",
+        "up": "ceiling",
+        "down": "flagstone"
+      }
+    },
+    {
+      "pos": {
+        "x": 10,
+        "y": 9,
         "z": 0
       },
       "surfaces": {
@@ -990,7 +1020,7 @@
     {
       "pos": {
         "x": 11,
-        "y": 8,
+        "y": 9,
         "z": 0
       },
       "surfaces": {
@@ -1006,58 +1036,13 @@
   "edges": [
     {
       "from": {
-        "x": 8,
-        "y": 8,
-        "z": -1
-      },
-      "to": {
-        "x": 9,
-        "y": 8,
-        "z": -1
-      },
-      "dir": "east",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 8,
-        "y": 8,
-        "z": -1
-      },
-      "to": {
-        "x": 8,
+        "x": 10,
         "y": 9,
-        "z": -1
-      },
-      "dir": "south",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 9,
-        "y": 8,
         "z": -1
       },
       "to": {
         "x": 10,
-        "y": 8,
-        "z": -1
-      },
-      "dir": "east",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 9,
-        "y": 8,
-        "z": -1
-      },
-      "to": {
-        "x": 9,
-        "y": 9,
+        "y": 10,
         "z": -1
       },
       "dir": "south",
@@ -1067,42 +1052,12 @@
     {
       "from": {
         "x": 10,
-        "y": 8,
-        "z": -1
-      },
-      "to": {
-        "x": 11,
-        "y": 8,
-        "z": -1
-      },
-      "dir": "east",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 10,
-        "y": 8,
+        "y": 9,
         "z": -1
       },
       "to": {
         "x": 10,
         "y": 9,
-        "z": -1
-      },
-      "dir": "south",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 10,
-        "y": 8,
-        "z": -1
-      },
-      "to": {
-        "x": 10,
-        "y": 8,
         "z": 0
       },
       "dir": "up",
@@ -1111,186 +1066,6 @@
     },
     {
       "from": {
-        "x": 11,
-        "y": 8,
-        "z": -1
-      },
-      "to": {
-        "x": 12,
-        "y": 8,
-        "z": -1
-      },
-      "dir": "east",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 11,
-        "y": 8,
-        "z": -1
-      },
-      "to": {
-        "x": 11,
-        "y": 9,
-        "z": -1
-      },
-      "dir": "south",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 12,
-        "y": 8,
-        "z": -1
-      },
-      "to": {
-        "x": 12,
-        "y": 9,
-        "z": -1
-      },
-      "dir": "south",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 8,
-        "y": 9,
-        "z": -1
-      },
-      "to": {
-        "x": 9,
-        "y": 9,
-        "z": -1
-      },
-      "dir": "east",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 8,
-        "y": 9,
-        "z": -1
-      },
-      "to": {
-        "x": 8,
-        "y": 10,
-        "z": -1
-      },
-      "dir": "south",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 9,
-        "y": 9,
-        "z": -1
-      },
-      "to": {
-        "x": 10,
-        "y": 9,
-        "z": -1
-      },
-      "dir": "east",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 9,
-        "y": 9,
-        "z": -1
-      },
-      "to": {
-        "x": 9,
-        "y": 10,
-        "z": -1
-      },
-      "dir": "south",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 10,
-        "y": 9,
-        "z": -1
-      },
-      "to": {
-        "x": 11,
-        "y": 9,
-        "z": -1
-      },
-      "dir": "east",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 10,
-        "y": 9,
-        "z": -1
-      },
-      "to": {
-        "x": 10,
-        "y": 10,
-        "z": -1
-      },
-      "dir": "south",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 11,
-        "y": 9,
-        "z": -1
-      },
-      "to": {
-        "x": 12,
-        "y": 9,
-        "z": -1
-      },
-      "dir": "east",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 11,
-        "y": 9,
-        "z": -1
-      },
-      "to": {
-        "x": 11,
-        "y": 10,
-        "z": -1
-      },
-      "dir": "south",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 12,
-        "y": 9,
-        "z": -1
-      },
-      "to": {
-        "x": 12,
-        "y": 10,
-        "z": -1
-      },
-      "dir": "south",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
         "x": 8,
         "y": 10,
         "z": -1
@@ -1441,6 +1216,21 @@
     },
     {
       "from": {
+        "x": 8,
+        "y": 11,
+        "z": -1
+      },
+      "to": {
+        "x": 8,
+        "y": 12,
+        "z": -1
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
         "x": 9,
         "y": 11,
         "z": -1
@@ -1456,6 +1246,21 @@
     },
     {
       "from": {
+        "x": 9,
+        "y": 11,
+        "z": -1
+      },
+      "to": {
+        "x": 9,
+        "y": 12,
+        "z": -1
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
         "x": 10,
         "y": 11,
         "z": -1
@@ -1471,6 +1276,21 @@
     },
     {
       "from": {
+        "x": 10,
+        "y": 11,
+        "z": -1
+      },
+      "to": {
+        "x": 10,
+        "y": 12,
+        "z": -1
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
         "x": 11,
         "y": 11,
         "z": -1
@@ -1478,6 +1298,231 @@
       "to": {
         "x": 12,
         "y": 11,
+        "z": -1
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 11,
+        "y": 11,
+        "z": -1
+      },
+      "to": {
+        "x": 11,
+        "y": 12,
+        "z": -1
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 12,
+        "y": 11,
+        "z": -1
+      },
+      "to": {
+        "x": 12,
+        "y": 12,
+        "z": -1
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 8,
+        "y": 12,
+        "z": -1
+      },
+      "to": {
+        "x": 9,
+        "y": 12,
+        "z": -1
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 8,
+        "y": 12,
+        "z": -1
+      },
+      "to": {
+        "x": 8,
+        "y": 13,
+        "z": -1
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 9,
+        "y": 12,
+        "z": -1
+      },
+      "to": {
+        "x": 10,
+        "y": 12,
+        "z": -1
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 9,
+        "y": 12,
+        "z": -1
+      },
+      "to": {
+        "x": 9,
+        "y": 13,
+        "z": -1
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 10,
+        "y": 12,
+        "z": -1
+      },
+      "to": {
+        "x": 11,
+        "y": 12,
+        "z": -1
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 10,
+        "y": 12,
+        "z": -1
+      },
+      "to": {
+        "x": 10,
+        "y": 13,
+        "z": -1
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 11,
+        "y": 12,
+        "z": -1
+      },
+      "to": {
+        "x": 12,
+        "y": 12,
+        "z": -1
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 11,
+        "y": 12,
+        "z": -1
+      },
+      "to": {
+        "x": 11,
+        "y": 13,
+        "z": -1
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 12,
+        "y": 12,
+        "z": -1
+      },
+      "to": {
+        "x": 12,
+        "y": 13,
+        "z": -1
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 8,
+        "y": 13,
+        "z": -1
+      },
+      "to": {
+        "x": 9,
+        "y": 13,
+        "z": -1
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 9,
+        "y": 13,
+        "z": -1
+      },
+      "to": {
+        "x": 10,
+        "y": 13,
+        "z": -1
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 10,
+        "y": 13,
+        "z": -1
+      },
+      "to": {
+        "x": 11,
+        "y": 13,
+        "z": -1
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 11,
+        "y": 13,
+        "z": -1
+      },
+      "to": {
+        "x": 12,
+        "y": 13,
         "z": -1
       },
       "dir": "east",
@@ -2119,72 +2164,12 @@
     },
     {
       "from": {
-        "x": 9,
-        "y": 5,
-        "z": 0
-      },
-      "to": {
-        "x": 10,
-        "y": 5,
-        "z": 0
-      },
-      "dir": "east",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 9,
-        "y": 5,
-        "z": 0
-      },
-      "to": {
-        "x": 9,
-        "y": 6,
-        "z": 0
-      },
-      "dir": "south",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 10,
-        "y": 5,
-        "z": 0
-      },
-      "to": {
-        "x": 11,
-        "y": 5,
-        "z": 0
-      },
-      "dir": "east",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
         "x": 10,
         "y": 5,
         "z": 0
       },
       "to": {
         "x": 10,
-        "y": 6,
-        "z": 0
-      },
-      "dir": "south",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 11,
-        "y": 5,
-        "z": 0
-      },
-      "to": {
-        "x": 11,
         "y": 6,
         "z": 0
       },
@@ -2359,6 +2344,21 @@
     },
     {
       "from": {
+        "x": 9,
+        "y": 8,
+        "z": 0
+      },
+      "to": {
+        "x": 9,
+        "y": 9,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
         "x": 10,
         "y": 8,
         "z": 0
@@ -2366,6 +2366,66 @@
       "to": {
         "x": 11,
         "y": 8,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 10,
+        "y": 8,
+        "z": 0
+      },
+      "to": {
+        "x": 10,
+        "y": 9,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 11,
+        "y": 8,
+        "z": 0
+      },
+      "to": {
+        "x": 11,
+        "y": 9,
+        "z": 0
+      },
+      "dir": "south",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 9,
+        "y": 9,
+        "z": 0
+      },
+      "to": {
+        "x": 10,
+        "y": 9,
+        "z": 0
+      },
+      "dir": "east",
+      "type": "opening",
+      "state": "open"
+    },
+    {
+      "from": {
+        "x": 10,
+        "y": 9,
+        "z": 0
+      },
+      "to": {
+        "x": 11,
+        "y": 9,
         "z": 0
       },
       "dir": "east",
@@ -2418,7 +2478,7 @@
       "type": "altar",
       "cell": {
         "x": 12,
-        "y": 11,
+        "y": 12,
         "z": -1
       },
       "state": "dormant",
@@ -2487,7 +2547,7 @@
       "type": "spawner",
       "cell": {
         "x": 9,
-        "y": 7,
+        "y": 8,
         "z": 0
       },
       "state": "default",
@@ -2501,7 +2561,7 @@
       "type": "spawner",
       "cell": {
         "x": 11,
-        "y": 6,
+        "y": 7,
         "z": 0
       },
       "state": "default",
@@ -2515,7 +2575,7 @@
       "type": "spawner",
       "cell": {
         "x": 8,
-        "y": 11,
+        "y": 12,
         "z": -1
       },
       "state": "default",
@@ -2529,7 +2589,7 @@
       "type": "spawner",
       "cell": {
         "x": 11,
-        "y": 10,
+        "y": 11,
         "z": -1
       },
       "state": "default",

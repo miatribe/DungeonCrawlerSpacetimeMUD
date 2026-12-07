@@ -27,6 +27,7 @@ func _init() -> void:
 	test_tutorial_playthrough()
 	test_chat_escape()
 	test_portals()
+	test_no_thin_walls()
 	print("%d checks, %d failures" % [_checks, _failures])
 	quit(1 if _failures > 0 or _checks < 10 else 0)
 
@@ -257,3 +258,18 @@ func test_portals() -> void:
 			if DcmmLevelBuilder.portal_destination(m, pos) != "":
 				count += 1
 	check(count == 2, "exactly the two exits are portals (got %d)" % count)
+
+
+## Shipped maps keep rooms apart with solid ground: two cells that touch (side by side or
+## stacked) must be joined by a connection, or the renderer draws a paper-thin wall or floor.
+func test_no_thin_walls() -> void:
+	for file in DirAccess.get_files_at("res://maps"):
+		if not file.ends_with(".json"):
+			continue
+		var m := DcmmMap.load_file("res://maps/" + file)
+		var thin: Array[String] = []
+		for pos: Vector3i in m.cells:
+			for d: String in ["east", "south", "up"]:
+				if m.has_cell(pos + DcmmMap.DELTA[d]) and m.edge_on(pos, d) == null:
+					thin.append("%s %s" % [pos, d])
+		check(thin.is_empty(), "%s has no thin walls (%s)" % [file, ", ".join(thin)])

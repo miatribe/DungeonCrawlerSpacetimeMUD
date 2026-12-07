@@ -328,21 +328,6 @@
     },
     {
       "pos": {
-        "x": 2,
-        "y": 5,
-        "z": 0
-      },
-      "surfaces": {
-        "north": "moss",
-        "east": "moss",
-        "south": "moss",
-        "west": "moss",
-        "up": "ceiling",
-        "down": "flagstone"
-      }
-    },
-    {
-      "pos": {
         "x": 3,
         "y": 5,
         "z": 0
@@ -623,21 +608,6 @@
     {
       "pos": {
         "x": 1,
-        "y": 7,
-        "z": 0
-      },
-      "surfaces": {
-        "north": "moss",
-        "east": "moss",
-        "south": "moss",
-        "west": "moss",
-        "up": "ceiling",
-        "down": "flagstone"
-      }
-    },
-    {
-      "pos": {
-        "x": 2,
         "y": 7,
         "z": 0
       },
@@ -1439,37 +1409,7 @@
         "z": 0
       },
       "to": {
-        "x": 2,
-        "y": 5,
-        "z": 0
-      },
-      "dir": "east",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
         "x": 1,
-        "y": 5,
-        "z": 0
-      },
-      "to": {
-        "x": 1,
-        "y": 6,
-        "z": 0
-      },
-      "dir": "south",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 2,
-        "y": 5,
-        "z": 0
-      },
-      "to": {
-        "x": 2,
         "y": 6,
         "z": 0
       },
@@ -1750,21 +1690,6 @@
     },
     {
       "from": {
-        "x": 2,
-        "y": 6,
-        "z": 0
-      },
-      "to": {
-        "x": 2,
-        "y": 7,
-        "z": 0
-      },
-      "dir": "south",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
         "x": 3,
         "y": 6,
         "z": 0
@@ -1966,21 +1891,6 @@
       },
       "to": {
         "x": 1,
-        "y": 7,
-        "z": 0
-      },
-      "dir": "east",
-      "type": "opening",
-      "state": "open"
-    },
-    {
-      "from": {
-        "x": 1,
-        "y": 7,
-        "z": 0
-      },
-      "to": {
-        "x": 2,
         "y": 7,
         "z": 0
       },

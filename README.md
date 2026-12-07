@@ -11,7 +11,7 @@ where things stand is in [docs/status.md](docs/status.md).
 | `client/tests/maps/` | Sample DCMM maps used only by tests and the offline viewer (not exported) |
 | `server/` | SpacetimeDB 2.11 C# module: `Rules/` (pure, unit-tested) and `Module/` (tables, reducers) |
 | `server-tests/` | `dotnet run` unit tests for `server/Rules` |
-| `tools/` | Map generators (`gen_tutorial_map.py`, `gen_world_maps.py`, `mapgen.py`) and `import_map.py` |
+| `tools/` | Map generators (`gen_tutorial_map.py`, `gen_world_maps.py`, `mapgen.py`), `import_map.py`, and `check_thin_walls.py` (touching cells with no connection) |
 | `docs/` | Plan, status, DCMM export format, SDK notes |
 
 ## Client layout

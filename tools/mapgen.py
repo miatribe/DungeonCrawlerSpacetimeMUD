@@ -158,6 +158,13 @@ class MapBuilder:
             if frm not in self.cells:
                 raise ValueError(f"link from missing cell {frm} {d}")
         edges.sort(key=lambda e: (e["from"]["z"], e["from"]["y"], e["from"]["x"], e["dir"]))
+        linked = {((e["from"]["x"], e["from"]["y"], e["from"]["z"]), e["dir"]) for e in edges}
+        thin = [(c, d) for c in self.cells for d, (dx, dy, dz) in DELTA.items()
+                if (c[0] + dx, c[1] + dy, c[2] + dz) in self.cells and (c, d) not in linked]
+        if thin:
+            # Touching cells with no connection render as paper-thin walls/floors. Keep rooms
+            # apart with solid ground and join them through connections.
+            raise ValueError(f"{self.id}: thin walls (touching cells, no connection): {sorted(thin)}")
         used_conn = sorted({e["type"] for e in edges})
         used_props = sorted({p["type"] for p in self.props})
         mats = sorted({m for c in self.cells.values() for m in (c["wall"], c["floor"], c["ceiling"])}

@@ -61,8 +61,10 @@ def hub():
     b = MapBuilder("hub", "Lanternfall Square", start=(6, 6, 0), facing="north", levels={0: "Square"})
     b.area("square", rect(3, 3, 9, 9), wall="plaster", floor="cobble", ceiling="sky")
     b.area("crypt_road", [(6, 0, 0), (6, 1, 0), (6, 2, 0)], wall="stone", floor="dirt", ceiling="sky")
-    b.area("shrine", rect(0, 5, 2, 7), wall="moss", floor="flagstone")
+    b.area("shrine", rect(0, 5, 1, 7), wall="moss", floor="flagstone")
+    b.area("shrine_hall", [(2, 6, 0)], wall="moss", floor="flagstone")  # one cell of rock between rooms
     b.link((6, 2, 0), "south")                                    # road opens onto the square
+    b.link((1, 6, 0), "east")                                     # shrine -> its passage
     b.link((2, 6, 0), "east", "door", id="shrine_door")           # anyone can open or close it
 
     b.prop("sign_welcome", "sign", (7, 3, 0), side="north", onUse="readWelcome",
@@ -102,33 +104,39 @@ def crypt():
     b.area("exit", [(0, 1, 0)], wall="stone", floor="dirt", ceiling="sky")
     b.area("hall", rect(4, 1, 8, 1), wall="stone")
     b.area("levers", rect(9, 0, 11, 4), wall="stone")
-    b.area("bones", rect(9, 5, 11, 8), wall="bone")
-    b.area("ossuary", rect(8, 8, 12, 11, -1), wall="bone", floor="dirt")
+    b.area("gate_pass", [(10, 5, 0)], wall="stone")                # rock between the lever room and the bones
+    b.area("bones", rect(9, 6, 11, 9), wall="bone")
+    # The ossuary lies south of the bone hall, not under it: only the ladder shaft (10,9) is
+    # stacked, so no floor is shared without a connection.
+    b.area("shaft_foot", [(10, 9, -1)], wall="bone", floor="dirt")
+    b.area("ossuary", rect(8, 10, 12, 13, -1), wall="bone", floor="dirt")
 
     b.link((0, 1, 0), "east")                                      # the way out, west of the start
     b.link((3, 1, 0), "east")                                      # entry -> hall
     b.link((8, 1, 0), "east", "door", id="lever_door")             # hall -> lever room
     b.link((10, 4, 0), "south", "gate", id="bone_gate", onBump="bumpGate")
-    b.link((10, 8, 0), "down", "ladder")                           # bone hall -> ossuary
+    b.link((10, 5, 0), "south")                                    # gate passage -> bone hall
+    b.link((10, 9, 0), "down", "ladder")                           # bone hall -> ossuary
+    b.link((10, 9, -1), "south")                                   # foot of the ladder -> ossuary
 
     b.on((0, 1, 0), "onEnter", "toHub")
     b.on((1, 1, 0), "onEnter", {"once": True, "actions": [msg("The air smells of dust. West leads back to town.")]})
     b.on((9, 1, 0), "onEnter", {"once": True, "actions": [msg("Two levers, two walls. Pull both and the gate south opens for everyone.")]})
-    b.on((10, 8, 0), "onEnter", {"once": True, "actions": [msg("A ladder leads down into the ossuary.")]})
+    b.on((10, 9, 0), "onEnter", {"once": True, "actions": [msg("A ladder leads down into the ossuary.")]})
 
     b.prop("sign_entry", "sign", (2, 0, 0), side="north", onUse="readEntry", params={"text": "Mind the rats."})
     b.prop("lever_w", "lever", (9, 0, 0), side="north", onUse="pull_lever_w")
     b.prop("lever_e", "lever", (11, 4, 0), side="south", onUse="pull_lever_e")
-    b.prop("altar", "altar", (12, 11, -1), side="east", onUse="touchAltar")
+    b.prop("altar", "altar", (12, 12, -1), side="east", onUse="touchAltar")
     torch(b, "torch_entry", (1, 2, 0), "south")
 
     b.spawner("sp_rat_hall", (7, 1, 0), "rat", respawn=20, aggro=4)
     b.spawner("sp_rat_levers", (10, 2, 0), "rat", respawn=25, aggro=4)
     b.spawner("sp_bat_levers", (11, 0, 0), "bat", respawn=30, aggro=5)
-    b.spawner("sp_skel_a", (9, 7, 0), "skeleton", respawn=45)
-    b.spawner("sp_skel_b", (11, 6, 0), "skeleton", respawn=45)
-    b.spawner("sp_goblin", (8, 11, -1), "goblin", respawn=60)
-    b.spawner("sp_ghoul", (11, 10, -1), "ghoul", respawn=90, aggro=4)
+    b.spawner("sp_skel_a", (9, 8, 0), "skeleton", respawn=45)
+    b.spawner("sp_skel_b", (11, 7, 0), "skeleton", respawn=45)
+    b.spawner("sp_goblin", (8, 12, -1), "goblin", respawn=60)
+    b.spawner("sp_ghoul", (11, 11, -1), "ghoul", respawn=90, aggro=4)
 
     lever_events(b, "lever_w", "lever_e", "bone_gate",
                  "Both levers are down. The bone gate grinds open!",
