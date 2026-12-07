@@ -37,6 +37,12 @@ python tools/import_map.py client/maps/hub.json client/maps/crypt.json
 godot --path client                                         # then "Dev login"
 ```
 
+The server keeps maps as database rows, imported from the same `client/maps/*.json` the client draws. Re-import a map after editing it; that resets its doors, flags and monsters. To remove one (players on it go to the hub):
+
+```powershell
+& $S call -s local dungeon admin_unload_map crypt
+```
+
 Tests:
 
 ```powershell

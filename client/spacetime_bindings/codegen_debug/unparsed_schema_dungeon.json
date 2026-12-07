@@ -3684,6 +3684,32 @@
 					}
 				},
 				{
+					"source_name": "AdminUnloadMap",
+					"params": {
+						"elements": [
+							{
+								"name": {
+									"some": "mapKey"
+								},
+								"algebraic_type": {
+									"String": []
+								}
+							}
+						]
+					},
+					"visibility": {
+						"ClientCallable": []
+					},
+					"ok_return_type": {
+						"Product": {
+							"elements": []
+						}
+					},
+					"err_return_type": {
+						"String": []
+					}
+				},
+				{
 					"source_name": "Attack",
 					"params": {
 						"elements": []
@@ -4176,6 +4202,12 @@
 						"Function": {
 							"source_name": "AdminSetHub",
 							"canonical_name": "admin_set_hub"
+						}
+					},
+					{
+						"Function": {
+							"source_name": "AdminUnloadMap",
+							"canonical_name": "admin_unload_map"
 						}
 					},
 					{

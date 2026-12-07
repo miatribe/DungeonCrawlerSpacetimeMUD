@@ -7,7 +7,7 @@ M0–M2 are in commit `1a072d0`, and M3–M8 (a first playable pass) are in `428
 | Milestone | State | Checked by |
 | --- | --- | --- |
 | M3 accounts | Unique names (case-insensitive), `TutorialDone`, tutorial reward (50 XP, once), global chat with a rate limit. SpacetimeAuth sign-in is written but untested (no client id yet). A dev login uses anonymous identities when the server's auth is off. | E2E, real client run |
-| M4 hub online | The importer loads maps (`admin_load_map`, owner only, with a content hash). Movement is server-authoritative with a cooldown. Other players are visible, and each map has its own subscription. | E2E, screenshot |
+| M4 hub online | The importer loads maps (`admin_load_map`, owner only, with a content hash); `admin_unload_map` removes one. Movement is server-authoritative with a cooldown. Other players are visible, and each map has its own subscription. | E2E, screenshot |
 | M5 shared state | Doors, levers, gates and surfaces are shared through the `EdgeState`, `PropState` and `SurfaceState` tables. The C# event interpreter mirrors the GDScript one. | E2E (shrine door), server unit tests |
 | M6 enemies | Spawners, a 150 ms enemy tick (it runs only on maps with online players), idle, wander and chase AI with breadth-first pathing, and respawns. | E2E, real client run |
 | M7 progression | Melee combat (F), XP and level-ups (exponential curve), HP and XP bars, damage numbers. Death sends you to the hub at full HP after 3 s. | E2E (kill, XP, death), screenshot |

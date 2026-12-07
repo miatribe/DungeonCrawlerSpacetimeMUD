@@ -1175,6 +1175,18 @@
 			"return_type": {}
 		},
 		{
+			"name": "admin_unload_map",
+			"source_name": "AdminUnloadMap",
+			"params": [
+				{
+					"name": "mapKey",
+					"type": "String",
+					"godot_type_hint": "String"
+				}
+			],
+			"return_type": {}
+		},
+		{
 			"name": "attack",
 			"source_name": "Attack",
 			"params": [],

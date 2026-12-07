@@ -20,6 +20,10 @@ func admin_load_map(json: String, contentHash: String) -> SpacetimeDBReducerCall
 func admin_set_hub(mapKey: String) -> SpacetimeDBReducerCall:
 	return _client.call_reducer('admin_set_hub', [mapKey], [&'String'])
 
+## 0. mapKey: String [br]
+func admin_unload_map(mapKey: String) -> SpacetimeDBReducerCall:
+	return _client.call_reducer('admin_unload_map', [mapKey], [&'String'])
+
 
 func attack() -> SpacetimeDBReducerCall:
 	return _client.call_reducer('attack', [], [])

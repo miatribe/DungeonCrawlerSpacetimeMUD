@@ -206,6 +206,28 @@ public static partial class Module
             + $"{data.Props.Count} props, {data.Events.Count} events");
     }
 
+    /// Removes a loaded map and all its state. Players on it are moved to the hub's start.
+    /// The hub itself can't be unloaded.
+    [SpacetimeDB.Reducer]
+    public static void AdminUnloadMap(ReducerContext ctx, string mapKey)
+    {
+        RequireOwner(ctx);
+        var def = ctx.Db.MapDef.Key.Find(mapKey) ?? throw new Exception($"map '{mapKey}' isn't loaded");
+        if (mapKey == Cfg(ctx).HubMapKey) throw new Exception("can't unload the hub; set another hub first");
+        var hub = Hub(ctx);
+        foreach (var pl in ctx.Db.Player.MapId.Filter(def.Id).ToList())
+        {
+            PlaceOnMap(ctx, pl, hub, null, null, Motion.Teleport);
+            ctx.Db.Player.Identity.Update(pl);
+            Tell(ctx, pl.Identity, $"{def.Name} was closed. You're back in town.", "info");
+        }
+        ClearMap(ctx, def.Id);
+        foreach (var r in ctx.Db.DelayedEvent.Iter().Where(r => r.MapId == def.Id).ToList())
+            ctx.Db.DelayedEvent.ScheduledId.Delete(r.ScheduledId);
+        ctx.Db.MapDef.Id.Delete(def.Id);
+        Log.Info($"unloaded map '{mapKey}' ({def.Id})");
+    }
+
     static void ClearMap(ReducerContext ctx, uint mapId)
     {
         foreach (var r in ctx.Db.MapCell.MapId.Filter(mapId).ToList()) ctx.Db.MapCell.CellKey.Delete(r.CellKey);
