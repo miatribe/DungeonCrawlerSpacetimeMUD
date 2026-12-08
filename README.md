@@ -16,9 +16,9 @@ where things stand is in [docs/status.md](docs/status.md).
 
 ## Client layout
 
-- `scripts/game.gd` (main scene `scenes/game.tscn`): sign-in → name → solo tutorial → shared maps
+- `scripts/game.gd` (main scene `scenes/game.tscn`): login → name → solo tutorial → shared maps
 - `scripts/net/net.gd`: autoload `Net`. Connection, subscriptions, reducer calls
-- `scripts/net/auth_login.gd` + `oidc.gd`: SpacetimeAuth sign-in (OIDC code + PKCE; web redirect or desktop loopback)
+- `scripts/net/login_store.gd`: the token this device keeps, and login codes (8 digits, shown once to a new character)
 - `scripts/world/online_world.gd`: shared map. Requests become reducers; rows become motion and map state
 - `scripts/world/local_world.gd` + `scripts/dcmm/dcmm_events.gd`: the client-only tutorial world and event interpreter
 - `scripts/world/actors_layer.gd`: other players and monsters (placeholder boxes with name and HP)
@@ -34,9 +34,10 @@ $S = "$env:LOCALAPPDATA\SpacetimeDB\spacetime.exe"
 & $S start --listen-addr 127.0.0.1:3000                     # separate terminal
 & $S publish -s local dungeon -p server --yes
 python tools/import_map.py client/maps/hub.json client/maps/crypt.json
-& $S call -s local dungeon admin_configure_auth false '""'   # dev login on
-godot --path client                                         # then "Dev login"
+godot --path client                                         # then "New character"
 ```
+
+Logging in: anyone can connect. A new character gets an 8-digit login code once it has a name; the client also keeps the connection token, so the same device logs straight back in. Entering the code (on the login screen, or `--code=12345678`) trades it for that token. `/code` in chat shows your code again.
 
 The server keeps maps as database rows, imported from the same `client/maps/*.json` the client draws. Re-import a map after editing it; that resets its doors, flags and monsters. To remove one (players on it go to the hub):
 
@@ -55,7 +56,7 @@ godot --headless --path client res://tests/e2e_online.tscn               # two b
 Scripted smoke run with a screenshot (F/B/L/R move, `<` `>` turn, U use, X attack):
 
 ```powershell
-godot --path client -- --dev-login=user://bot.txt --name=Bot1 "--tutorial-walk=<FU>FRFFFUFFFFR>U<BBLL<U>FFRFF<FF>FF" "--walk=FFF" --screenshot=shot.png
+godot --path client -- --account=user://bot.txt --name=Bot1 "--tutorial-walk=<FU>FRFFFUFFFFR>U<BBLL<U>FFRFF<FF>FF" "--walk=FFF" --screenshot=shot.png
 ```
 
 After changing server tables or reducers, regenerate the client bindings:

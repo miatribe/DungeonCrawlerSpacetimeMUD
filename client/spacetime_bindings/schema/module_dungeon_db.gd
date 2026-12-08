@@ -2,14 +2,16 @@
 # FILE WILL NOT BE SAVED. MODIFY TABLES IN YOUR MODULE SOURCE CODE INSTEAD.
 class_name DungeonModuleDb extends RefCounted
 
-const table_names : Array[String] = ["enemy", "surface_state", "chat_message", "edge_state", "player", "player_message", "combat_event", "map_def", "prop_state"]
+const table_names : Array[String] = ["enemy", "surface_state", "chat_message", "edge_state", "login_code", "player", "player_message", "login_redeem", "combat_event", "map_def", "prop_state"]
 
 var enemy: DungeonEnemyTable
 var surface_state: DungeonSurfaceStateTable
 var chat_message: DungeonChatMessageTable
 var edge_state: DungeonEdgeStateTable
+var login_code: DungeonLoginCodeTable
 var player: DungeonPlayerTable
 var player_message: DungeonPlayerMessageTable
+var login_redeem: DungeonLoginRedeemTable
 var combat_event: DungeonCombatEventTable
 var map_def: DungeonMapDefTable
 var prop_state: DungeonPropStateTable
@@ -19,8 +21,10 @@ func _init(p_local_db: LocalDatabase) -> void:
 	surface_state = preload('res://spacetime_bindings/schema/tables/dungeon_surface_state_table.gd').create(p_local_db)
 	chat_message = preload('res://spacetime_bindings/schema/tables/dungeon_chat_message_table.gd').create(p_local_db)
 	edge_state = preload('res://spacetime_bindings/schema/tables/dungeon_edge_state_table.gd').create(p_local_db)
+	login_code = preload('res://spacetime_bindings/schema/tables/dungeon_login_code_table.gd').create(p_local_db)
 	player = preload('res://spacetime_bindings/schema/tables/dungeon_player_table.gd').create(p_local_db)
 	player_message = preload('res://spacetime_bindings/schema/tables/dungeon_player_message_table.gd').create(p_local_db)
+	login_redeem = preload('res://spacetime_bindings/schema/tables/dungeon_login_redeem_table.gd').create(p_local_db)
 	combat_event = preload('res://spacetime_bindings/schema/tables/dungeon_combat_event_table.gd').create(p_local_db)
 	map_def = preload('res://spacetime_bindings/schema/tables/dungeon_map_def_table.gd').create(p_local_db)
 	prop_state = preload('res://spacetime_bindings/schema/tables/dungeon_prop_state_table.gd').create(p_local_db)

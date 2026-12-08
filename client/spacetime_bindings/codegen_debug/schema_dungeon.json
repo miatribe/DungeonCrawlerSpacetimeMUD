@@ -216,21 +216,6 @@
 					"godot_type_hint": "PackedByteArray"
 				},
 				{
-					"name": "require_auth",
-					"type": "Bool",
-					"godot_type_hint": "bool"
-				},
-				{
-					"name": "auth_issuer",
-					"type": "String",
-					"godot_type_hint": "String"
-				},
-				{
-					"name": "auth_client_ids",
-					"type": "String",
-					"godot_type_hint": "String"
-				},
-				{
 					"name": "hub_map_key",
 					"type": "String",
 					"godot_type_hint": "String"
@@ -479,6 +464,76 @@
 			"primary_key_name": "id",
 			"is_public": [
 				false
+			]
+		},
+		{
+			"name": "DungeonLoginCode",
+			"godot_type_hint": "DungeonLoginCode",
+			"struct": [
+				{
+					"name": "owner",
+					"type": "__identity__",
+					"godot_type_hint": "PackedByteArray"
+				},
+				{
+					"name": "code",
+					"type": "String",
+					"godot_type_hint": "String"
+				},
+				{
+					"name": "token",
+					"type": "String",
+					"godot_type_hint": "String"
+				},
+				{
+					"name": "created_at",
+					"type": "I64",
+					"godot_type_hint": "int"
+				}
+			],
+			"table_names": [
+				"login_code"
+			],
+			"table_name": "login_code",
+			"primary_key": 0,
+			"primary_key_name": "owner",
+			"is_public": [
+				true
+			]
+		},
+		{
+			"name": "DungeonLoginRedeem",
+			"godot_type_hint": "DungeonLoginRedeem",
+			"struct": [
+				{
+					"name": "owner",
+					"type": "__identity__",
+					"godot_type_hint": "PackedByteArray"
+				},
+				{
+					"name": "token",
+					"type": "String",
+					"godot_type_hint": "String"
+				},
+				{
+					"name": "error",
+					"type": "String",
+					"godot_type_hint": "String"
+				},
+				{
+					"name": "attempt",
+					"type": "U32",
+					"godot_type_hint": "int"
+				}
+			],
+			"table_names": [
+				"login_redeem"
+			],
+			"table_name": "login_redeem",
+			"primary_key": 0,
+			"primary_key_name": "owner",
+			"is_public": [
+				true
 			]
 		},
 		{
@@ -1032,6 +1087,61 @@
 			]
 		},
 		{
+			"name": "DungeonRedeemThrottle",
+			"godot_type_hint": "DungeonRedeemThrottle",
+			"struct": [
+				{
+					"name": "id",
+					"type": "U32",
+					"godot_type_hint": "int"
+				},
+				{
+					"name": "window_start",
+					"type": "I64",
+					"godot_type_hint": "int"
+				},
+				{
+					"name": "failures",
+					"type": "U32",
+					"godot_type_hint": "int"
+				}
+			],
+			"table_names": [
+				"redeem_throttle"
+			],
+			"table_name": "redeem_throttle",
+			"primary_key": 0,
+			"primary_key_name": "id",
+			"is_public": [
+				false
+			]
+		},
+		{
+			"name": "DungeonSession",
+			"godot_type_hint": "DungeonSession",
+			"struct": [
+				{
+					"name": "id",
+					"type": "__connection_id__",
+					"godot_type_hint": "PackedByteArray"
+				},
+				{
+					"name": "owner",
+					"type": "__identity__",
+					"godot_type_hint": "PackedByteArray"
+				}
+			],
+			"table_names": [
+				"session"
+			],
+			"table_name": "session",
+			"primary_key": 0,
+			"primary_key_name": "id",
+			"is_public": [
+				false
+			]
+		},
+		{
 			"name": "DungeonSpawnPoint",
 			"godot_type_hint": "DungeonSpawnPoint",
 			"struct": [
@@ -1159,23 +1269,6 @@
 	],
 	"reducers": [
 		{
-			"name": "admin_configure_auth",
-			"source_name": "AdminConfigureAuth",
-			"params": [
-				{
-					"name": "requireAuth",
-					"type": "Bool",
-					"godot_type_hint": "bool"
-				},
-				{
-					"name": "clientIds",
-					"type": "String",
-					"godot_type_hint": "String"
-				}
-			],
-			"return_type": {}
-		},
-		{
 			"name": "admin_load_map",
 			"source_name": "AdminLoadMap",
 			"params": [
@@ -1226,6 +1319,35 @@
 			"name": "complete_tutorial",
 			"source_name": "CompleteTutorial",
 			"params": [],
+			"return_type": {}
+		},
+		{
+			"name": "redeem_login_code",
+			"source_name": "RedeemLoginCode",
+			"params": [
+				{
+					"name": "code",
+					"type": "String",
+					"godot_type_hint": "String"
+				}
+			],
+			"return_type": {}
+		},
+		{
+			"name": "register_login_code",
+			"source_name": "RegisterLoginCode",
+			"params": [
+				{
+					"name": "code",
+					"type": "String",
+					"godot_type_hint": "String"
+				},
+				{
+					"name": "token",
+					"type": "String",
+					"godot_type_hint": "String"
+				}
+			],
 			"return_type": {}
 		},
 		{
@@ -1319,7 +1441,7 @@
 		},
 		{
 			"name": "dungeon_map_cell",
-			"type_idx": 11,
+			"type_idx": 13,
 			"primary_key": 0,
 			"primary_key_name": "cell_key",
 			"unique_indexes": [
@@ -1335,7 +1457,7 @@
 		},
 		{
 			"name": "dungeon_spawn_point",
-			"type_idx": 22,
+			"type_idx": 26,
 			"primary_key": 0,
 			"primary_key_name": "id",
 			"unique_indexes": [
@@ -1367,7 +1489,7 @@
 		},
 		{
 			"name": "dungeon_map_edge",
-			"type_idx": 13,
+			"type_idx": 15,
 			"primary_key": 0,
 			"primary_key_name": "edge_key",
 			"unique_indexes": [
@@ -1399,7 +1521,7 @@
 		},
 		{
 			"name": "dungeon_map_event",
-			"type_idx": 14,
+			"type_idx": 16,
 			"primary_key": 0,
 			"primary_key_name": "id",
 			"unique_indexes": [
@@ -1437,7 +1559,7 @@
 		},
 		{
 			"name": "dungeon_map_flag",
-			"type_idx": 15,
+			"type_idx": 17,
 			"primary_key": 0,
 			"primary_key_name": "id",
 			"unique_indexes": [
@@ -1459,7 +1581,7 @@
 		},
 		{
 			"name": "dungeon_surface_state",
-			"type_idx": 23,
+			"type_idx": 27,
 			"primary_key": 0,
 			"primary_key_name": "id",
 			"unique_indexes": [
@@ -1550,8 +1672,30 @@
 			"is_event": false
 		},
 		{
+			"name": "dungeon_login_code",
+			"type_idx": 11,
+			"primary_key": 0,
+			"primary_key_name": "owner",
+			"unique_indexes": [
+				{
+					"name": "code",
+					"type": "String",
+					"godot_type_hint": "String",
+					"constraint_name": "login_code_code_key"
+				},
+				{
+					"name": "owner",
+					"type": "__identity__",
+					"godot_type_hint": "PackedByteArray",
+					"constraint_name": "login_code_owner_key"
+				}
+			],
+			"is_public": true,
+			"is_event": false
+		},
+		{
 			"name": "dungeon_map_prop",
-			"type_idx": 17,
+			"type_idx": 19,
 			"primary_key": 0,
 			"primary_key_name": "id",
 			"unique_indexes": [
@@ -1567,7 +1711,7 @@
 		},
 		{
 			"name": "dungeon_player",
-			"type_idx": 18,
+			"type_idx": 20,
 			"primary_key": 0,
 			"primary_key_name": "identity",
 			"unique_indexes": [
@@ -1589,7 +1733,7 @@
 		},
 		{
 			"name": "dungeon_player_message",
-			"type_idx": 20,
+			"type_idx": 22,
 			"primary_key": 0,
 			"primary_key_name": "id",
 			"unique_indexes": [
@@ -1598,6 +1742,22 @@
 					"type": "U64",
 					"godot_type_hint": "int",
 					"constraint_name": "player_message_id_key"
+				}
+			],
+			"is_public": true,
+			"is_event": false
+		},
+		{
+			"name": "dungeon_login_redeem",
+			"type_idx": 12,
+			"primary_key": 0,
+			"primary_key_name": "owner",
+			"unique_indexes": [
+				{
+					"name": "owner",
+					"type": "__identity__",
+					"godot_type_hint": "PackedByteArray",
+					"constraint_name": "login_redeem_owner_key"
 				}
 			],
 			"is_public": true,
@@ -1626,8 +1786,40 @@
 			"is_event": false
 		},
 		{
+			"name": "dungeon_redeem_throttle",
+			"type_idx": 24,
+			"primary_key": 0,
+			"primary_key_name": "id",
+			"unique_indexes": [
+				{
+					"name": "id",
+					"type": "U32",
+					"godot_type_hint": "int",
+					"constraint_name": "redeem_throttle_id_key"
+				}
+			],
+			"is_public": false,
+			"is_event": false
+		},
+		{
+			"name": "dungeon_session",
+			"type_idx": 25,
+			"primary_key": 0,
+			"primary_key_name": "id",
+			"unique_indexes": [
+				{
+					"name": "id",
+					"type": "__connection_id__",
+					"godot_type_hint": "PackedByteArray",
+					"constraint_name": "session_id_key"
+				}
+			],
+			"is_public": false,
+			"is_event": false
+		},
+		{
 			"name": "dungeon_player_flag",
-			"type_idx": 19,
+			"type_idx": 21,
 			"primary_key": 0,
 			"primary_key_name": "id",
 			"unique_indexes": [
@@ -1665,7 +1857,7 @@
 		},
 		{
 			"name": "dungeon_map_def",
-			"type_idx": 12,
+			"type_idx": 14,
 			"primary_key": 0,
 			"primary_key_name": "id",
 			"unique_indexes": [
@@ -1687,7 +1879,7 @@
 		},
 		{
 			"name": "dungeon_map_flag_def",
-			"type_idx": 16,
+			"type_idx": 18,
 			"primary_key": 0,
 			"primary_key_name": "id",
 			"unique_indexes": [
@@ -1709,7 +1901,7 @@
 		},
 		{
 			"name": "dungeon_prop_state",
-			"type_idx": 21,
+			"type_idx": 23,
 			"primary_key": 0,
 			"primary_key_name": "id",
 			"unique_indexes": [

@@ -6,7 +6,7 @@ M0–M2 are in commit `1a072d0`, and M3–M8 (a first playable pass) are in `428
 
 | Milestone | State | Checked by |
 | --- | --- | --- |
-| M3 accounts | Unique names (case-insensitive), `TutorialDone`, tutorial reward (50 XP, once), global chat with a rate limit. SpacetimeAuth sign-in is written but untested (no client id yet). A dev login uses anonymous identities when the server's auth is off. | E2E, real client run |
+| M3 accounts | Unique names (case-insensitive), `TutorialDone`, tutorial reward (50 XP, once), global chat with a rate limit. Login codes: a new character gets an 8-digit code that logs it in anywhere (replaced SpacetimeAuth on 2026-12-07). | E2E, real client run |
 | M4 hub online | The importer loads maps (`admin_load_map`, owner only, with a content hash); `admin_unload_map` removes one. Movement is server-authoritative with a cooldown. Other players are visible, and each map has its own subscription. | E2E, screenshot |
 | M5 shared state | Doors, levers, gates and surfaces are shared through the `EdgeState`, `PropState` and `SurfaceState` tables. The C# event interpreter mirrors the GDScript one. | E2E (shrine door), server unit tests |
 | M6 enemies | Spawners, a 150 ms enemy tick (it runs only on maps with online players), idle, wander and chase AI with breadth-first pathing, and respawns. | E2E, real client run |
@@ -28,11 +28,7 @@ Test results at the end of this session:
 
 ## Needs you
 
-1. **SpacetimeAuth client.** Create a client in the SpacetimeAuth dashboard with Discord and GitHub enabled.
-   - Register two redirect URIs: `http://127.0.0.1:8077/callback` for desktop and the web game's page URL.
-   - Put its `client_id` in `client/config/online.json` (`auth.client_id`).
-   - On the server, run `admin_configure_auth true "client_xxx"`. More than one id is comma-separated.
-   - Until then, the Sign in button is disabled and only Dev login works (when auth is off).
+1. **Republish with a wipe.** Dropping the auth settings changed the `config` table, so the existing local `dungeon` database only takes the new module with `spacetime publish -s local dungeon -p server --delete-data --yes` (then re-import the maps). It held only test characters.
 2. **Where to host:** maincloud or self-hosted. Set `server` and `database` in `config/online.json`, then publish and import the maps there.
 3. **Design calls I made provisionally:**
    - Death penalty: none beyond the trip home.

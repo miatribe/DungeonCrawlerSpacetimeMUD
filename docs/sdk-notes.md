@@ -18,7 +18,8 @@
 6. **Every table needs a primary key**, or the local cache doesn't store its rows. Only the insert and delete callbacks fire.
 7. **Identity literals in SQL are `0x<hex>`.** The SDK's identity `hex_encode()` matches what the CLI shows.
 8. **There is no auto-reconnect or token refresh.** `reconnect_db()` reuses the old token, so both have to be built in `Net`. Neither is built yet.
-9. **On web, the token travels in the WebSocket URL** (`?token=`), so it can show up in proxy logs. That's acceptable for short-lived SpacetimeAuth ID tokens.
+9. **On web, the token travels in the WebSocket URL** (`?token=`), so it can show up in proxy logs. Tokens don't expire, so serve the game and database over `https`/`wss`.
 10. **The web export logs a harmless parse error** about `SpacetimeParsedSchema`, because `core_types/module_config.gd` refers to the excluded `codegen/` folder.
 11. **Codegen only runs from the editor dock.** `client/tools/codegen_cli.gd` runs it headless instead; the README has the command.
 12. **The server must build for `net10.0`.** The CLI publishes with `-f net10.0`, so the csproj targets `net8.0;net10.0`, and `global.json` pins SDK 10.0.100.
+13. **`connect_db` with an empty token reuses the previous one.** `options.token` only overwrites the client's `_token` when it's non-empty, so `Net` sets `client._token` itself before connecting as a new identity.

@@ -17,7 +17,7 @@ A first-person, grid-based multiplayer dungeon crawler: a Godot 4 client in GDSc
 | Server maps | All shared (hub, dungeons); no server-side instances for now |
 | Tutorial | Solo, runs fully on the client; nothing earned there comes from the client |
 | Death | Return to the hub's start cell |
-| Auth | Discord or GitHub via SpacetimeAuth (itch.io dropped for now) |
+| Auth | An 8-digit login code per character (no third-party login) |
 | Social | Global chat; unique player names |
 | Progression | Levels with an exponential XP curve |
 
@@ -39,8 +39,7 @@ The official SpacetimeDB Godot SDK (added in 2.3) is C# and needs .NET Godot, wh
 The spike (milestone 0) is a web export that connects to a local SpacetimeDB, calls a reducer and gets a row update back. It also checks:
 
 - [ ] Parameterized subscriptions (filter by `MapId`)
-- [ ] Supplying our own auth token (SpacetimeAuth ID token)
-- [ ] Reconnect behavior when the token expires
+- [ ] Supplying our own auth token
 
 Once it works, lock the SpacetimeDB server version to whatever the chosen SDK supports. Server code uses 2.x syntax: `Accessor`, not `Name`, on `[SpacetimeDB.Table]`.
 
@@ -141,30 +140,12 @@ Skipping the tutorial by calling `CompleteTutorial` directly is harmless, becaus
 
 ## Accounts and auth
 
-Players log in with Discord or GitHub through SpacetimeAuth, so every login comes from one OIDC issuer. itch.io login is out of scope for now. No custom bridge or HTTP procedure is needed.
+This is a small game, so there's no third-party login (SpacetimeAuth with Discord/GitHub was the first plan, dropped 2026-12-07).
 
-- **Login:** the client opens a SpacetimeAuth popup, the player picks Discord or GitHub, and the client gets an ID token. It connects to SpacetimeDB with that token. The game doesn't need to know which provider was used.
-- **No anonymous connections:** every client arrives with a real JWT. `ClientConnected` throws if `ctx.SenderAuth.Jwt` is null or the issuer isn't SpacetimeAuth.
-- **No Account/AccountIdentity layer for now:** a SpacetimeAuth login gives a stable `Identity`, so `Player` is keyed on `Identity`. Every gameplay reducer still checks that a `Player` row exists for `ctx.Sender`.
-
-Providers: [SpacetimeAuth docs](https://spacetimedb.com/docs/core-concepts/authentication/spacetimeauth/) list Discord, GitHub, Google, Twitch, Kick, Steam and magic link. They don't say what it costs.
-
-## Open question: one person, two logins
-
-It's still unknown whether SpacetimeAuth merges a Discord login and a GitHub login into one user (e.g. by matching email). If it doesn't, one person using both providers gets **two separate characters**.
-
-| Option | What it takes | When |
-| --- | --- | --- |
-| Accept it: clear login buttons, players pick one | Nothing | Launch default |
-| Turn on SpacetimeAuth account linking, if it offers that | Project config only | If available |
-| Build linking: bring back a small `Account` table + a one-time-code "link another login" flow | Server + UI work | Later, if players ask |
-
-- [ ] Test merge behavior when setting up the SpacetimeAuth project
-- [ ] Check SpacetimeAuth pricing and free-tier limits
-
-## Auth in the build order
-
-Auth is part of **build step 3**, together with player names and global chat. The token checks it depends on are part of the SDK spike (milestone 0).
+- **Anyone may connect.** SpacetimeDB gives a new connection an anonymous `Identity` and a token for it; the client keeps that token, so the same device logs back in.
+- **Login code:** once a character has a name, the client picks a random 8-digit code and registers it with its token (`RegisterLoginCode`). The player is told to save it. `RedeemLoginCode` on any device trades the code for the token, and the client reconnects as that identity.
+- **Guessing:** wrong codes are limited to 30 a minute across the server, since new identities are free. With 10^8 codes that's years per account to sweep.
+- **`Player` is keyed on `Identity`.** Every gameplay reducer checks that a `Player` row exists for `ctx.Sender`. One character can be open on two devices; `Online` stays true until both leave.
 
 ## Names, chat and leveling
 
@@ -191,7 +172,6 @@ Pure exponential growth eventually becomes a grind wall: scale enemy XP with dep
 
 - Use the Compatibility renderer, and connect to SpacetimeDB over `wss://`.
 - Godot's threaded web export needs cross-origin isolation headers. The thread-less export avoids this and makes hosting (e.g. on itch.io) much easier.
-- Do the SpacetimeAuth login in a popup (`window.open` via `JavaScriptBridge`), since the game may run inside an iframe.
 
 ## Build order
 
@@ -200,7 +180,7 @@ Milestones 1–2 give a playable single-player game before any backend work, and
 - [ ] **0. SDK spike:** GDScript SDK + web export talking to a local SpacetimeDB
 - [ ] **1. DCMM loader (local):** render a level from JSON, `canMove`, first-person movement
 - [ ] **2. Tutorial (local):** tutorial map + GDScript event interpreter
-- [ ] **3. Accounts:** SpacetimeAuth login (Discord/GitHub), names, `TutorialDone`, global chat
+- [ ] **3. Accounts:** login codes, names, `TutorialDone`, global chat
 - [ ] **4. Hub online:** importer + `AdminLoadMap`, server-authoritative movement, other players visible
 - [ ] **5. Shared state:** door/prop/flag state + C# event interpreter
 - [ ] **6. Enemies:** spawners, `EnemyTick`, chase AI
@@ -215,13 +195,11 @@ Milestones 1–2 give a playable single-player game before any backend work, and
 - [ ] XP curve constants (base, growth) and whether to cap levels
 - [ ] Flag-scope and `once` conventions, documented for map authors
 - [ ] Step duration and turn cooldown values
-- [ ] Whether SpacetimeAuth merges Discord and GitHub logins, and its pricing
 
 ## Sources
 
 - [DCMM — Dungeon Crawler Map Maker](https://miatribe.github.io/DungeonCrawlerMapMaker/) (JSON export inspected 2026-12-05)
 - [SpacetimeDB authentication](https://spacetimedb.com/docs/core-concepts/authentication)
-- [SpacetimeAuth](https://spacetimedb.com/docs/core-concepts/authentication/spacetimeauth/)
 - [SpacetimeDB schedule tables](https://spacetimedb.com/docs/tables/schedule-tables)
 - [SpacetimeDB Godot tutorial](https://spacetimedb.com/docs/tutorials/godot)
 - [flametime/Godot-SpacetimeDB-SDK](https://relatedrepos.com/gh/flametime/Godot-SpacetimeDB-SDK)

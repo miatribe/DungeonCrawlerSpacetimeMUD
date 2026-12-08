@@ -1,11 +1,14 @@
 class_name GameUi
 extends CanvasLayer
-## All 2D UI, built in code: the sign-in and name screens, the HUD (name, level, HP and XP
+## All 2D UI, built in code: the login, name and login-code screens, the HUD (name, level, HP and XP
 ## bars, map), the message log and the chat box. Emits what the player chose; game.gd decides.
 
-signal sign_in_pressed
-signal dev_login_pressed
+signal continue_pressed
+signal new_account_pressed
+signal code_submitted(code: String)
 signal offline_pressed
+## The player closed the "save your login code" screen.
+signal code_saved
 signal name_submitted(name: String)
 signal chat_submitted(text: String)
 ## The chat box took or released focus (movement keys are off while typing).
@@ -32,8 +35,11 @@ var hurt_flash: ColorRect
 
 var login_panel: PanelContainer
 var login_status: Label
-var sign_in_button: Button
-var dev_button: Button
+var continue_button: Button
+var new_button: Button
+var code_input: LineEdit
+var code_panel: PanelContainer
+var code_label: Label
 var name_panel: PanelContainer
 var name_input: LineEdit
 var name_error: Label
@@ -110,20 +116,64 @@ func _ready() -> void:
 	lv.add_child(_title("Dungeon Crawler"))
 	login_status = _label(16)
 	login_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	login_status.custom_minimum_size = Vector2(360, 0)
+	login_status.custom_minimum_size = Vector2(380, 0)
 	lv.add_child(login_status)
-	sign_in_button = Button.new()
-	sign_in_button.text = "Sign in (Discord or GitHub)"
-	sign_in_button.pressed.connect(func() -> void: sign_in_pressed.emit())
-	lv.add_child(sign_in_button)
-	dev_button = Button.new()
-	dev_button.text = "Dev login (local server)"
-	dev_button.pressed.connect(func() -> void: dev_login_pressed.emit())
-	lv.add_child(dev_button)
+	continue_button = Button.new()
+	continue_button.text = "Continue"
+	continue_button.pressed.connect(func() -> void: continue_pressed.emit())
+	lv.add_child(continue_button)
+	new_button = Button.new()
+	new_button.text = "New character"
+	new_button.pressed.connect(func() -> void: new_account_pressed.emit())
+	lv.add_child(new_button)
+	var code_hint := _label(14)
+	code_hint.text = "Have a login code?"
+	lv.add_child(code_hint)
+	var code_row := HBoxContainer.new()
+	code_input = LineEdit.new()
+	code_input.placeholder_text = "1234 5678"
+	code_input.max_length = 12
+	code_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	code_input.text_submitted.connect(func(t: String) -> void: code_submitted.emit(t))
+	code_row.add_child(code_input)
+	var code_go := Button.new()
+	code_go.text = "Log in"
+	code_go.pressed.connect(func() -> void: code_submitted.emit(code_input.text))
+	code_row.add_child(code_go)
+	lv.add_child(code_row)
 	var offline := Button.new()
 	offline.text = "Play the tutorial offline"
 	offline.pressed.connect(func() -> void: offline_pressed.emit())
 	lv.add_child(offline)
+
+	code_panel = _panel(root)
+	var cpv: VBoxContainer = code_panel.get_child(0)
+	cpv.add_child(_title("Your login code"))
+	code_label = _label(44)
+	code_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	code_label.add_theme_color_override("font_color", Color(1, 0.9, 0.5))
+	cpv.add_child(code_label)
+	var code_text := _label(15)
+	code_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	code_text.custom_minimum_size = Vector2(420, 0)
+	code_text.text = "Write this down or save it somewhere safe. It's how you log in to this character " 		+ "from now on: on another device, or if this one forgets you. Anyone with the code can " 		+ "play as you, so keep it to yourself.
+
+Type /code in chat to see it again."
+	cpv.add_child(code_text)
+	var copy := Button.new()
+	copy.text = "Copy to clipboard"
+	copy.pressed.connect(func() -> void:
+		DisplayServer.clipboard_set(code_label.text.replace(" ", ""))
+		copy.text = "Copied")
+	cpv.add_child(copy)
+	var saved := Button.new()
+	saved.text = "I've saved it"
+	saved.pressed.connect(func() -> void:
+		code_panel.visible = false
+		copy.text = "Copy to clipboard"
+		code_saved.emit())
+	cpv.add_child(saved)
+	code_panel.visible = false
 
 	name_panel = _panel(root)
 	var nv: VBoxContainer = name_panel.get_child(0)
@@ -199,11 +249,10 @@ func _panel(root: Control) -> PanelContainer:
 
 # --- Screens ------------------------------------------------------------------------------
 
-func show_login(status: String, can_sign_in: bool, allow_dev: bool) -> void:
+## `saved_login`: this device remembers a character, so offer Continue.
+func show_login(status: String, saved_login: bool) -> void:
 	login_status.text = status
-	sign_in_button.disabled = not can_sign_in
-	sign_in_button.tooltip_text = "" if can_sign_in else "Set auth.client_id in config/online.json"
-	dev_button.visible = allow_dev
+	continue_button.visible = saved_login
 	login_panel.visible = true
 	name_panel.visible = false
 
@@ -219,6 +268,16 @@ func show_name_prompt(error := "") -> void:
 	name_input.grab_focus()
 
 
+func show_login_code(code: String) -> void:
+	code_label.text = LoginStore.pretty_code(code)
+	code_panel.visible = true
+
+
+func is_code_shown() -> bool:
+	return code_panel.visible
+
+
+## Leaves the login-code screen up: it has to be closed on purpose.
 func hide_screens() -> void:
 	login_panel.visible = false
 	name_panel.visible = false

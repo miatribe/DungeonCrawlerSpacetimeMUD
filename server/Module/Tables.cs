@@ -5,17 +5,12 @@ using SpacetimeDB;
 // on the module's clock (ctx.Timestamp).
 public static partial class Module
 {
-    /// One row (Id 0): who owns the module and how logins are checked.
+    /// One row (Id 0): who owns the module and which map is the hub.
     [SpacetimeDB.Table(Accessor = "Config")]
     public partial class Config
     {
         [SpacetimeDB.PrimaryKey] public uint Id;
         public Identity Owner;
-        /// When false, any identity may connect (local development). Production: true.
-        public bool RequireAuth;
-        public string AuthIssuer = "";
-        /// Comma-separated SpacetimeAuth client ids accepted in the token's aud.
-        public string AuthClientIds = "";
         /// The map players start on after the tutorial and return to on death.
         public string HubMapKey = "";
     }
@@ -76,7 +71,57 @@ public static partial class Module
     /// whatever SQL it sends. (Experimental in SpacetimeDB 2.11.)
     [SpacetimeDB.ClientVisibilityFilter]
     public static readonly Filter OwnMessagesOnly = new Filter.Sql("SELECT * FROM player_message WHERE owner = :sender");
+
+    [SpacetimeDB.ClientVisibilityFilter]
+    public static readonly Filter OwnLoginCodeOnly = new Filter.Sql("SELECT * FROM login_code WHERE owner = :sender");
+
+    [SpacetimeDB.ClientVisibilityFilter]
+    public static readonly Filter OwnLoginRedeemOnly = new Filter.Sql("SELECT * FROM login_redeem WHERE owner = :sender");
 #pragma warning restore STDB_UNSTABLE
+
+    // --- Login codes (Accounts.cs) --------------------------------------------------------
+
+    /// A player's login code and the SpacetimeDB token it stands for. Entering the code on
+    /// another device hands that token back, so the device connects as the same identity.
+    /// Public so the owner can subscribe, but OwnLoginCodeOnly hides everyone else's rows.
+    [SpacetimeDB.Table(Accessor = "LoginCode", Public = true)]
+    public partial class LoginCode
+    {
+        [SpacetimeDB.PrimaryKey] public Identity Owner;
+        [SpacetimeDB.Unique] public string Code = "";
+        public string Token = "";
+        public long CreatedAt;
+    }
+
+    /// The answer to a RedeemLoginCode call, for the (throwaway) identity that asked: the
+    /// account's token, or why not. Deleted when that connection goes away.
+    [SpacetimeDB.Table(Accessor = "LoginRedeem", Public = true)]
+    public partial class LoginRedeem
+    {
+        [SpacetimeDB.PrimaryKey] public Identity Owner;
+        public string Token = "";
+        public string Error = "";
+        /// Bumped on every attempt so a repeat of the same answer still arrives as an update.
+        public uint Attempt;
+    }
+
+    /// Open connections, so Player.Online stays true while any device is still connected.
+    [SpacetimeDB.Table(Accessor = "Session")]
+    public partial class Session
+    {
+        [SpacetimeDB.PrimaryKey] public ConnectionId Id;
+        [SpacetimeDB.Index.BTree] public Identity Owner;
+    }
+
+    /// One row (Id 0): failed code guesses in the current minute, across all connections
+    /// (new identities are free, so a per-identity limit wouldn't stop guessing).
+    [SpacetimeDB.Table(Accessor = "RedeemThrottle")]
+    public partial class RedeemThrottle
+    {
+        [SpacetimeDB.PrimaryKey] public uint Id;
+        public long WindowStart;
+        public uint Failures;
+    }
 
     /// Per-player cooldowns that aren't the action slot, e.g. "identity|heal". Server-only.
     [SpacetimeDB.Table(Accessor = "Cooldown")]

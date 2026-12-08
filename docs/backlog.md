@@ -54,11 +54,8 @@ Done 2026-12-07:
 
 ## Before going public
 
-- [ ] SpacetimeAuth client id (see [status.md](status.md) "Needs you") and `admin_configure_auth true`.
-- [ ] `allow_dev_login` is `true` in [config/online.json](../client/config/online.json); a public build
-  should ship with it `false` (the server refuses anyway once auth is on, but the button shouldn't show).
 - [ ] Pick hosting (maincloud vs self-hosted) and a static host for the web build.
-- [ ] Reconnect on drop instead of going back to the login screen; use `refresh_token`.
+- [ ] Reconnect on drop instead of going back to the login screen (the saved token is enough).
 - [ ] Release (not debug) web export; install `wasm-opt` so `spacetime publish` optimises the module.
 
 ## Gameplay and content

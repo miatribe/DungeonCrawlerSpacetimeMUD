@@ -1,11 +1,13 @@
 extends Node3D
-## The game: sign in -> pick a name -> the solo tutorial (client-only) -> shared maps on the
+## The game: log in -> pick a name (a new character gets a login code) -> the solo tutorial (client-only) -> shared maps on the
 ## server (hub, dungeons), with chat, combat and map transitions. The local map harness is
 ## still scenes/main.tscn.
 ##
 ## Command line (after `--`):
 ##   --server=URL --db=NAME     override config/online.json
-##   --dev-login[=user://file]  sign in with a dev (anonymous) identity at once
+##   --account=user://file      log in at once with the token kept in that file (a new
+##                              character if it doesn't exist), e.g. one per test bot
+##   --code=12345678            log in with a login code (saved to --account's file)
 ##   --name=Name                answer the name prompt
 ##   --tutorial-walk=FFRU       scripted inputs in the tutorial (F/B/L/R, < >, U use, X attack)
 ##   --walk=FFRU                scripted inputs once on a shared map
@@ -18,7 +20,6 @@ var view: FirstPersonView
 var actors: ActorsLayer
 var input: PlayerInput
 var ui: GameUi
-var auth: AuthLogin
 
 var map: DcmmMap
 var world: GameWorld
@@ -60,20 +61,14 @@ func _ready() -> void:
 
 	ui = GameUi.new()
 	add_child(ui)
-	ui.sign_in_pressed.connect(_on_sign_in)
-	ui.dev_login_pressed.connect(func() -> void: _dev_login(Net.DEV_TOKEN_PATH))
+	ui.continue_pressed.connect(func() -> void: Net.connect_saved())
+	ui.new_account_pressed.connect(_on_new_account)
+	ui.code_submitted.connect(_on_code_submitted)
 	ui.offline_pressed.connect(_start_offline_tutorial)
 	ui.name_submitted.connect(_on_name_submitted)
-	ui.chat_submitted.connect(func(t: String) -> void: Net.send("send_chat", [t], []))
-	ui.typing_changed.connect(func(typing: bool) -> void: input.enabled = not typing)
-
-	auth = AuthLogin.new()
-	auth.config = Net.config
-	add_child(auth)
-	auth.signed_in.connect(func(who: String) -> void:
-		ui.set_login_status("Signed in as %s. Connecting..." % (who if who != "" else "you"))
-		Net.connect_with_token(auth.id_token))
-	auth.login_failed.connect(func(reason: String) -> void: ui.set_login_status(reason))
+	ui.chat_submitted.connect(_on_chat_submitted)
+	ui.typing_changed.connect(func(typing: bool) -> void: input.enabled = not typing and not ui.is_code_shown())
+	ui.code_saved.connect(func() -> void: input.enabled = true)
 
 	Net.status_changed.connect(func(t: String) -> void:
 		if mode in ["login", "entering"] and t != "":
@@ -83,31 +78,59 @@ func _ready() -> void:
 	Net.own_player_changed.connect(_on_own_player)
 	Net.server_message.connect(func(text: String, kind: String) -> void: ui.show_message(text, kind))
 	Net.chat_received.connect(func(r: DungeonChatMessage) -> void: ui.add_chat(r.sender_name, r.text))
+	Net.login_code_created.connect(func(code: String) -> void:
+		input.enabled = false
+		ui.show_login_code(code))
 
 	_show_login("")
-	if _args.has("dev-login"):
-		_dev_login(_args["dev-login"] if _args["dev-login"] != "" else Net.DEV_TOKEN_PATH)
-	elif auth.resume_if_pending():
-		ui.set_login_status("Finishing sign-in...")
-	elif auth.load_saved():
-		ui.set_login_status("Welcome back, %s. Connecting..." % auth.display_name())
-		Net.connect_with_token(auth.id_token)
+	var account: String = _args.get("account", "")
+	if account == "":
+		account = LoginStore.DEFAULT_PATH
+	if _args.has("code"):
+		Net.connect_with_code(_args["code"], account)
+	elif _args.has("account"):
+		Net.connect_saved(account)
+	elif Net.has_saved_login():
+		ui.set_login_status("Welcome back. Connecting...")
+		Net.connect_saved()
+
+
+var _confirm_new := false
 
 
 func _show_login(status: String) -> void:
 	mode = "login"
-	ui.show_login(status if status != "" else "Sign in to enter the shared world.",
-		Net.config.auth_ready(), Net.config.allow_dev_login)
+	_confirm_new = false
+	ui.show_login(status if status != "" else "Make a new character, or log in with your code.",
+		Net.has_saved_login())
 
 
-func _on_sign_in() -> void:
-	ui.set_login_status("Opening the sign-in page...")
-	auth.begin_login()
+func _on_new_account() -> void:
+	# This device forgets its current character, so make sure that's meant.
+	if Net.has_saved_login() and not _confirm_new:
+		_confirm_new = true
+		ui.set_login_status("This device is logged in to a character already. Unless you have " 			+ "its login code, you won't get back to it. Press New character again to go ahead.")
+		return
+	ui.set_login_status("Connecting...")
+	Net.connect_new()
 
 
-func _dev_login(token_file: String) -> void:
-	ui.set_login_status("Connecting with a dev identity...")
-	Net.connect_dev(token_file)
+func _on_code_submitted(text: String) -> void:
+	var code := LoginStore.clean_code(text)
+	if code.length() != LoginStore.CODE_LENGTH:
+		ui.set_login_status("A login code is %d digits." % LoginStore.CODE_LENGTH)
+		return
+	Net.connect_with_code(code)
+
+
+func _on_chat_submitted(text: String) -> void:
+	if text.strip_edges().to_lower() == "/code":
+		if Net.login_code != "":
+			ui.show_message("Your login code: %s" % LoginStore.pretty_code(Net.login_code), "custom")
+		else:
+			ui.show_message("You don't have a login code yet.", "warn")
+		return
+	Net.send("send_chat", [text], [])
 
 
 func _on_session_started() -> void:
@@ -197,7 +220,7 @@ func _on_tutorial_custom(id: String, _params: Dictionary) -> void:
 	if id != "completeTutorial":
 		return
 	if mode == "offline":
-		ui.show_message("Tutorial complete! Sign in to enter the shared world.", "level")
+		ui.show_message("Tutorial complete! Make a character to enter the shared world.", "level")
 		return
 	ui.show_message("Tutorial complete! Heading to town...", "level")
 	# The server grants the XP and places us on the hub; the row update moves us there.

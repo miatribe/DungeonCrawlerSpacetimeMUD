@@ -1,10 +1,9 @@
 extends Node
-## End-to-end check against a running server with hub and crypt loaded and auth off:
+## End-to-end check against a running server with hub and crypt loaded:
 ##   spacetime start; spacetime publish -s local dungeon -p server
 ##   python tools/import_map.py client/maps/hub.json client/maps/crypt.json
-##   spacetime call dungeon admin_configure_auth false '""'
 ##   godot --headless --path client res://tests/e2e_online.tscn [-- --server=URL --db=NAME]
-## Two fresh anonymous clients: names, tutorial reward, hub placement, seeing each other,
+## Two fresh anonymous clients: names, login codes (and logging in with one), tutorial reward, hub placement, seeing each other,
 ## chat, the action cooldown, a shared door, a portal to the crypt, map-filtered rows,
 ## combat with a monster and, if it happens in time, death and respawn in the hub.
 ## Prints "E2E ok/FAIL" lines and ends with "E2E PASS" or "E2E FAIL".
@@ -22,6 +21,7 @@ class Bot:
 	var c: DungeonModuleClient
 	var identity := PackedByteArray()
 	var hex := ""
+	var token := ""
 	var errors: Array[String] = []
 	var messages: Array[String] = []
 	var chat: Array[String] = []
@@ -46,9 +46,7 @@ func _ready() -> void:
 
 func _run() -> void:
 	var a := await _connect("A", SpacetimeDB.Dungeon)
-	var b_client: DungeonModuleClient = load("res://spacetime_bindings/schema/module_dungeon_client.gd").new()
-	add_child(b_client)
-	var b := await _connect("B", b_client)
+	var b := await _connect("B", _new_client())
 	if a == null or b == null:
 		return _finish()
 	for m: DungeonMapDef in a.c.db.map_def.iter():
@@ -99,6 +97,8 @@ func _run() -> void:
 	await _until(func() -> bool: return not a.errors.is_empty(), 2.0)
 	_check(a.errors.any(func(e: String) -> bool: return e.contains("too fast")), "chat is rate limited")
 	a.errors.clear()
+
+	await _login_codes(a, b)
 
 	# --- M4: movement, cooldown ---
 	a.send("turn", [-1])            # face west
@@ -186,23 +186,31 @@ func _run() -> void:
 	_finish()
 
 
-func _connect(label: String, client: DungeonModuleClient) -> Bot:
+func _new_client() -> DungeonModuleClient:
+	var c: DungeonModuleClient = load("res://spacetime_bindings/schema/module_dungeon_client.gd").new()
+	add_child(c)
+	return c
+
+
+func _connect(label: String, client: DungeonModuleClient, token := "") -> Bot:
 	var bot := Bot.new()
 	bot.label = label
 	bot.c = client
 	var o := SpacetimeDBConnectionOptions.new()
 	o.threading = false
 	o.one_time_token = true
-	o.token = ""
+	o.token = token
+	client._token = token
 	client.save_token = false
 	client.connect_db(server, database, o)
 	var got: Array = []
-	client.connected.connect(func(id: PackedByteArray, _t: String) -> void: got.append(id), CONNECT_ONE_SHOT)
+	client.connected.connect(func(id: PackedByteArray, t: String) -> void: got.append([id, t]), CONNECT_ONE_SHOT)
 	await _until(func() -> bool: return not got.is_empty(), 5.0)
 	if got.is_empty():
 		_check(false, "%s connects to %s/%s" % [label, server, database])
 		return null
-	bot.identity = got[0]
+	bot.identity = got[0][0]
+	bot.token = got[0][1]
 	bot.hex = bot.identity.hex_encode()
 	client.db.player_message.on_insert(func(m: DungeonPlayerMessage) -> void:
 		if m.owner == bot.identity:
@@ -218,6 +226,58 @@ func _connect(label: String, client: DungeonModuleClient) -> Bot:
 	_check(sub.error == OK, "%s subscribes" % label)
 	await sub.applied
 	return bot
+
+
+## A registers a code; nobody else can read it or take it; a fresh client trades it for A's
+## token, and connecting with that token is A again.
+func _login_codes(a: Bot, b: Bot) -> void:
+	var sub_a := a.c.subscribe(["SELECT * FROM login_code"])
+	var sub_b := b.c.subscribe(["SELECT * FROM login_code"])
+	await sub_a.applied
+	await sub_b.applied
+	var code := LoginStore.make_code()
+	a.send("register_login_code", ["123", a.token])
+	await _until(func() -> bool: return not a.errors.is_empty(), 3.0)
+	_check(a.errors.size() == 1, "a malformed code is refused (%s)" % ", ".join(a.errors))
+	a.errors.clear()
+	a.send("register_login_code", [code, a.token])
+	await _until(func() -> bool: return a.c.db.login_code.owner.find(a.identity) != null, 3.0)
+	var row: DungeonLoginCode = a.c.db.login_code.owner.find(a.identity)
+	_check(row != null and row.code == code, "A has login code %s" % code)
+	a.send("register_login_code", [LoginStore.make_code(), a.token])
+	await _until(func() -> bool: return not a.errors.is_empty(), 3.0)
+	_check(a.errors.any(func(e: String) -> bool: return e.contains("already")), "a second code is refused")
+	a.errors.clear()
+	b.send("register_login_code", [code, b.token])
+	await _until(func() -> bool: return not b.errors.is_empty(), 3.0)
+	_check(b.errors.any(func(e: String) -> bool: return e.contains("taken")), "B can't take A's code")
+	b.errors.clear()
+	await _wait(0.3)
+	_check(b.c.db.login_code.owner.find(a.identity) == null and b.c.db.login_code.code.find(code) == null,
+		"B can't see A's code")
+
+	var c := await _connect("C", _new_client())
+	if c == null:
+		return
+	var answers: Array[DungeonLoginRedeem] = []
+	c.c.db.login_redeem.on_insert(func(r: DungeonLoginRedeem) -> void: answers.append(r))
+	c.c.db.login_redeem.on_update(func(_o: DungeonLoginRedeem, r: DungeonLoginRedeem) -> void: answers.append(r))
+	var sub_c := c.c.subscribe(["SELECT * FROM login_redeem"])
+	await sub_c.applied
+	var wrong := "00000000" if code != "00000000" else "11111111"
+	c.send("redeem_login_code", [wrong])
+	await _until(func() -> bool: return answers.size() >= 1, 3.0)
+	_check(answers.size() == 1 and answers[0].token == "" and answers[0].error != "",
+		"a wrong code gets no token (%s)" % (answers[0].error if answers.size() > 0 else "no answer"))
+	c.send("redeem_login_code", [code.substr(0, 4) + " " + code.substr(4)])
+	await _until(func() -> bool: return answers.size() >= 2, 3.0)
+	var got := answers[answers.size() - 1].token if answers.size() >= 2 else ""
+	_check(got == a.token, "the right code (typed with a space) gets A's token")
+	c.c.disconnect_db(true)
+	var a2 := await _connect("A2", _new_client(), got)
+	_check(a2 != null and a2.identity == a.identity, "logging in with that token is A again")
+	if a2 != null:
+		a2.c.disconnect_db(true)
 
 
 func _sub_map(bot: Bot, map_id: int) -> void:

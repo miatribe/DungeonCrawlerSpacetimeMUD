@@ -1,10 +1,9 @@
 using DungeonRules;
 using SpacetimeDB;
 
-// Lifecycle, the login gate, owner-only configuration and map import.
+// Lifecycle, owner-only configuration and map import.
 public static partial class Module
 {
-    public const string SpacetimeAuthIssuer = "https://auth.spacetimedb.com/oidc";
     static readonly TimeSpan EnemyTickStep = TimeSpan.FromMilliseconds(150);
     static readonly TimeSpan CleanupStep = TimeSpan.FromSeconds(5);
 
@@ -15,8 +14,7 @@ public static partial class Module
     {
         ctx.Db.Config.Insert(new Config
         {
-            Id = 0, Owner = ctx.Sender, RequireAuth = true, AuthIssuer = SpacetimeAuthIssuer,
-            AuthClientIds = "", HubMapKey = "hub",
+            Id = 0, Owner = ctx.Sender, HubMapKey = "hub",
         });
         EnsureSchedules(ctx);
         Log.Info($"Init: owner {ctx.Sender}");
@@ -43,31 +41,12 @@ public static partial class Module
         if (!ctx.SenderAuth.IsInternal) throw new Exception("scheduled reducer");
     }
 
-    /// The login gate. SpacetimeDB checks a JWT's signature and derives Identity from (iss, sub)
-    /// but checks neither issuer nor audience, so this does. The owner is always admitted (CLI).
-    static string? AdmissionProblem(ReducerContext ctx)
-    {
-        var cfg = Cfg(ctx);
-        if (ctx.Sender == cfg.Owner || !cfg.RequireAuth) return null;
-        var jwt = ctx.SenderAuth.Jwt;
-        if (jwt is null) return "no login token";
-        if (jwt.Issuer != cfg.AuthIssuer) return $"issuer {jwt.Issuer} is not this game's";
-        var ids = cfg.AuthClientIds.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        if (ids.Length == 0) return "server has no login client configured";
-        if (!ids.Any(id => jwt.Audience.Contains(id))) return "token was not issued to this game";
-        return null;
-    }
-
     [SpacetimeDB.Reducer(ReducerKind.ClientConnected)]
     public static void ClientConnected(ReducerContext ctx)
     {
         EnsureSchedules(ctx);
-        var problem = AdmissionProblem(ctx);
-        if (problem is not null)
-        {
-            Log.Info($"refused {ctx.Sender}: {problem}");
-            throw new Exception($"Unauthorized: {problem}");
-        }
+        if (ctx.ConnectionId is { } conn)
+            ctx.Db.Session.Insert(new Session { Id = conn, Owner = ctx.Sender });
         if (ctx.Db.Player.Identity.Find(ctx.Sender) is { } p)
         {
             p.Online = true;
@@ -78,23 +57,15 @@ public static partial class Module
     [SpacetimeDB.Reducer(ReducerKind.ClientDisconnected)]
     public static void ClientDisconnected(ReducerContext ctx)
     {
-        if (ctx.Db.Player.Identity.Find(ctx.Sender) is { } p)
+        if (ctx.ConnectionId is { } conn)
+            ctx.Db.Session.Id.Delete(conn);
+        // A login code lets one character be open on two devices: it's online until both go.
+        if (ctx.Db.Player.Identity.Find(ctx.Sender) is { } p && !ctx.Db.Session.Owner.Filter(ctx.Sender).Any())
         {
             p.Online = false;
             ctx.Db.Player.Identity.Update(p);
         }
-    }
-
-    /// requireAuth=false lets anyone connect (local development only).
-    [SpacetimeDB.Reducer]
-    public static void AdminConfigureAuth(ReducerContext ctx, bool requireAuth, string clientIds)
-    {
-        RequireOwner(ctx);
-        var cfg = Cfg(ctx);
-        cfg.RequireAuth = requireAuth;
-        cfg.AuthClientIds = clientIds;
-        ctx.Db.Config.Id.Update(cfg);
-        Log.Info($"auth: require={requireAuth} clients=[{clientIds}]");
+        ctx.Db.LoginRedeem.Owner.Delete(ctx.Sender);
     }
 
     [SpacetimeDB.Reducer]

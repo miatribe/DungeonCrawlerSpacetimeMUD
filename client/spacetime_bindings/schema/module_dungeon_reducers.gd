@@ -6,11 +6,6 @@ var _client: SpacetimeDBClient
 
 func _init(p_client: SpacetimeDBClient) -> void:
 	_client = p_client
-## 0. requireAuth: bool [br]
-## 1. clientIds: String [br]
-func admin_configure_auth(requireAuth: bool, clientIds: String) -> SpacetimeDBReducerCall:
-	return _client.call_reducer('admin_configure_auth', [requireAuth, clientIds], [&'Bool', &'String'])
-
 ## 0. json: String [br]
 ## 1. contentHash: String [br]
 func admin_load_map(json: String, contentHash: String) -> SpacetimeDBReducerCall:
@@ -31,6 +26,15 @@ func attack() -> SpacetimeDBReducerCall:
 
 func complete_tutorial() -> SpacetimeDBReducerCall:
 	return _client.call_reducer('complete_tutorial', [], [])
+
+## 0. code: String [br]
+func redeem_login_code(code: String) -> SpacetimeDBReducerCall:
+	return _client.call_reducer('redeem_login_code', [code], [&'String'])
+
+## 0. code: String [br]
+## 1. token: String [br]
+func register_login_code(code: String, token: String) -> SpacetimeDBReducerCall:
+	return _client.call_reducer('register_login_code', [code, token], [&'String', &'String'])
 
 ## 0. dir: int [br]
 func request_move(dir: int) -> SpacetimeDBReducerCall:

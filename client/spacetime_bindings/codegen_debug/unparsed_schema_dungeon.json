@@ -424,30 +424,6 @@
 								},
 								{
 									"name": {
-										"some": "require_auth"
-									},
-									"algebraic_type": {
-										"Bool": []
-									}
-								},
-								{
-									"name": {
-										"some": "auth_issuer"
-									},
-									"algebraic_type": {
-										"String": []
-									}
-								},
-								{
-									"name": {
-										"some": "auth_client_ids"
-									},
-									"algebraic_type": {
-										"String": []
-									}
-								},
-								{
-									"name": {
 										"some": "hub_map_key"
 									},
 									"algebraic_type": {
@@ -746,6 +722,104 @@
 								{
 									"name": {
 										"some": "map_id"
+									},
+									"algebraic_type": {
+										"U32": []
+									}
+								}
+							]
+						}
+					},
+					{
+						"Product": {
+							"elements": [
+								{
+									"name": {
+										"some": "owner"
+									},
+									"algebraic_type": {
+										"Product": {
+											"elements": [
+												{
+													"name": {
+														"some": "__identity__"
+													},
+													"algebraic_type": {
+														"U256": []
+													}
+												}
+											]
+										}
+									}
+								},
+								{
+									"name": {
+										"some": "code"
+									},
+									"algebraic_type": {
+										"String": []
+									}
+								},
+								{
+									"name": {
+										"some": "token"
+									},
+									"algebraic_type": {
+										"String": []
+									}
+								},
+								{
+									"name": {
+										"some": "created_at"
+									},
+									"algebraic_type": {
+										"I64": []
+									}
+								}
+							]
+						}
+					},
+					{
+						"Product": {
+							"elements": [
+								{
+									"name": {
+										"some": "owner"
+									},
+									"algebraic_type": {
+										"Product": {
+											"elements": [
+												{
+													"name": {
+														"some": "__identity__"
+													},
+													"algebraic_type": {
+														"U256": []
+													}
+												}
+											]
+										}
+									}
+								},
+								{
+									"name": {
+										"some": "token"
+									},
+									"algebraic_type": {
+										"String": []
+									}
+								},
+								{
+									"name": {
+										"some": "error"
+									},
+									"algebraic_type": {
+										"String": []
+									}
+								},
+								{
+									"name": {
+										"some": "attempt"
 									},
 									"algebraic_type": {
 										"U32": []
@@ -1477,6 +1551,80 @@
 										"some": "id"
 									},
 									"algebraic_type": {
+										"U32": []
+									}
+								},
+								{
+									"name": {
+										"some": "window_start"
+									},
+									"algebraic_type": {
+										"I64": []
+									}
+								},
+								{
+									"name": {
+										"some": "failures"
+									},
+									"algebraic_type": {
+										"U32": []
+									}
+								}
+							]
+						}
+					},
+					{
+						"Product": {
+							"elements": [
+								{
+									"name": {
+										"some": "id"
+									},
+									"algebraic_type": {
+										"Product": {
+											"elements": [
+												{
+													"name": {
+														"some": "__connection_id__"
+													},
+													"algebraic_type": {
+														"U128": []
+													}
+												}
+											]
+										}
+									}
+								},
+								{
+									"name": {
+										"some": "owner"
+									},
+									"algebraic_type": {
+										"Product": {
+											"elements": [
+												{
+													"name": {
+														"some": "__identity__"
+													},
+													"algebraic_type": {
+														"U256": []
+													}
+												}
+											]
+										}
+									}
+								}
+							]
+						}
+					},
+					{
+						"Product": {
+							"elements": [
+								{
+									"name": {
+										"some": "id"
+									},
+									"algebraic_type": {
 										"U64": []
 									}
 								},
@@ -1659,15 +1807,15 @@
 						"scope": [],
 						"source_name": "MapEdge"
 					},
-					"ty": 13.0,
+					"ty": 15.0,
 					"custom_ordering": true
 				},
 				{
 					"source_name": {
 						"scope": [],
-						"source_name": "SpawnPoint"
+						"source_name": "Session"
 					},
-					"ty": 22.0,
+					"ty": 25.0,
 					"custom_ordering": true
 				},
 				{
@@ -1699,7 +1847,7 @@
 						"scope": [],
 						"source_name": "PlayerMessage"
 					},
-					"ty": 20.0,
+					"ty": 22.0,
 					"custom_ordering": true
 				},
 				{
@@ -1713,9 +1861,9 @@
 				{
 					"source_name": {
 						"scope": [],
-						"source_name": "SurfaceState"
+						"source_name": "SpawnPoint"
 					},
-					"ty": 23.0,
+					"ty": 26.0,
 					"custom_ordering": true
 				},
 				{
@@ -1723,7 +1871,7 @@
 						"scope": [],
 						"source_name": "MapProp"
 					},
-					"ty": 17.0,
+					"ty": 19.0,
 					"custom_ordering": true
 				},
 				{
@@ -1731,7 +1879,7 @@
 						"scope": [],
 						"source_name": "MapCell"
 					},
-					"ty": 11.0,
+					"ty": 13.0,
 					"custom_ordering": true
 				},
 				{
@@ -1739,7 +1887,15 @@
 						"scope": [],
 						"source_name": "PlayerFlag"
 					},
-					"ty": 19.0,
+					"ty": 21.0,
+					"custom_ordering": true
+				},
+				{
+					"source_name": {
+						"scope": [],
+						"source_name": "SurfaceState"
+					},
+					"ty": 27.0,
 					"custom_ordering": true
 				},
 				{
@@ -1753,9 +1909,9 @@
 				{
 					"source_name": {
 						"scope": [],
-						"source_name": "MapEvent"
+						"source_name": "LoginRedeem"
 					},
-					"ty": 14.0,
+					"ty": 12.0,
 					"custom_ordering": true
 				},
 				{
@@ -1771,7 +1927,15 @@
 						"scope": [],
 						"source_name": "MapDef"
 					},
-					"ty": 12.0,
+					"ty": 14.0,
+					"custom_ordering": true
+				},
+				{
+					"source_name": {
+						"scope": [],
+						"source_name": "MapEvent"
+					},
+					"ty": 16.0,
 					"custom_ordering": true
 				},
 				{
@@ -1779,7 +1943,7 @@
 						"scope": [],
 						"source_name": "MapFlagDef"
 					},
-					"ty": 16.0,
+					"ty": 18.0,
 					"custom_ordering": true
 				},
 				{
@@ -1793,9 +1957,17 @@
 				{
 					"source_name": {
 						"scope": [],
+						"source_name": "LoginCode"
+					},
+					"ty": 11.0,
+					"custom_ordering": true
+				},
+				{
+					"source_name": {
+						"scope": [],
 						"source_name": "Player"
 					},
-					"ty": 18.0,
+					"ty": 20.0,
 					"custom_ordering": true
 				},
 				{
@@ -1811,7 +1983,7 @@
 						"scope": [],
 						"source_name": "PropState"
 					},
-					"ty": 21.0,
+					"ty": 23.0,
 					"custom_ordering": true
 				},
 				{
@@ -1819,7 +1991,7 @@
 						"scope": [],
 						"source_name": "MapFlag"
 					},
-					"ty": 15.0,
+					"ty": 17.0,
 					"custom_ordering": true
 				},
 				{
@@ -1828,6 +2000,14 @@
 						"source_name": "Config"
 					},
 					"ty": 5.0,
+					"custom_ordering": true
+				},
+				{
+					"source_name": {
+						"scope": [],
+						"source_name": "RedeemThrottle"
+					},
+					"ty": 24.0,
 					"custom_ordering": true
 				}
 			]
@@ -1956,7 +2136,7 @@
 				},
 				{
 					"source_name": "MapCell",
-					"product_type_ref": 11.0,
+					"product_type_ref": 13.0,
 					"primary_key": [
 						0.0
 					],
@@ -2014,7 +2194,7 @@
 				},
 				{
 					"source_name": "SpawnPoint",
-					"product_type_ref": 22.0,
+					"product_type_ref": 26.0,
 					"primary_key": [
 						0.0
 					],
@@ -2151,7 +2331,7 @@
 				},
 				{
 					"source_name": "MapEdge",
-					"product_type_ref": 13.0,
+					"product_type_ref": 15.0,
 					"primary_key": [
 						0.0
 					],
@@ -2271,7 +2451,7 @@
 				},
 				{
 					"source_name": "MapEvent",
-					"product_type_ref": 14.0,
+					"product_type_ref": 16.0,
 					"primary_key": [
 						0.0
 					],
@@ -2429,7 +2609,7 @@
 				},
 				{
 					"source_name": "MapFlag",
-					"product_type_ref": 15.0,
+					"product_type_ref": 17.0,
 					"primary_key": [
 						0.0
 					],
@@ -2529,7 +2709,7 @@
 				},
 				{
 					"source_name": "SurfaceState",
-					"product_type_ref": 23.0,
+					"product_type_ref": 27.0,
 					"primary_key": [
 						0.0
 					],
@@ -2910,8 +3090,78 @@
 					"is_event": false
 				},
 				{
+					"source_name": "LoginCode",
+					"product_type_ref": 11.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "LoginCode_Owner_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Owner"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "LoginCode_Code_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Code"
+							},
+							"algorithm": {
+								"BTree": [
+									1.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "login_code_code_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										1.0
+									]
+								}
+							}
+						},
+						{
+							"source_name": {
+								"some": "login_code_owner_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Public": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
 					"source_name": "MapProp",
-					"product_type_ref": 17.0,
+					"product_type_ref": 19.0,
 					"primary_key": [
 						0.0
 					],
@@ -2999,7 +3249,7 @@
 				},
 				{
 					"source_name": "Player",
-					"product_type_ref": 18.0,
+					"product_type_ref": 20.0,
 					"primary_key": [
 						0.0
 					],
@@ -3082,7 +3332,7 @@
 				},
 				{
 					"source_name": "PlayerMessage",
-					"product_type_ref": 20.0,
+					"product_type_ref": 22.0,
 					"primary_key": [
 						0.0
 					],
@@ -3146,6 +3396,51 @@
 							"increment": 1.0
 						}
 					],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Public": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "LoginRedeem",
+					"product_type_ref": 12.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "LoginRedeem_Owner_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Owner"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "login_redeem_owner_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [],
 					"table_type": {
 						"User": []
 					},
@@ -3256,8 +3551,111 @@
 					"is_event": false
 				},
 				{
+					"source_name": "RedeemThrottle",
+					"product_type_ref": 24.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "RedeemThrottle_Id_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Id"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "redeem_throttle_id_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Private": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
+					"source_name": "Session",
+					"product_type_ref": 25.0,
+					"primary_key": [
+						0.0
+					],
+					"indexes": [
+						{
+							"source_name": {
+								"some": "Session_Owner_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Owner"
+							},
+							"algorithm": {
+								"BTree": [
+									1.0
+								]
+							}
+						},
+						{
+							"source_name": {
+								"some": "Session_Id_idx_btree"
+							},
+							"accessor_name": {
+								"some": "Id"
+							},
+							"algorithm": {
+								"BTree": [
+									0.0
+								]
+							}
+						}
+					],
+					"constraints": [
+						{
+							"source_name": {
+								"some": "session_id_key"
+							},
+							"data": {
+								"Unique": {
+									"columns": [
+										0.0
+									]
+								}
+							}
+						}
+					],
+					"sequences": [],
+					"table_type": {
+						"User": []
+					},
+					"table_access": {
+						"Private": []
+					},
+					"default_values": [],
+					"is_event": false
+				},
+				{
 					"source_name": "PlayerFlag",
-					"product_type_ref": 19.0,
+					"product_type_ref": 21.0,
 					"primary_key": [
 						0.0
 					],
@@ -3432,7 +3830,7 @@
 				},
 				{
 					"source_name": "MapDef",
-					"product_type_ref": 12.0,
+					"product_type_ref": 14.0,
 					"primary_key": [
 						0.0
 					],
@@ -3519,7 +3917,7 @@
 				},
 				{
 					"source_name": "MapFlagDef",
-					"product_type_ref": 16.0,
+					"product_type_ref": 18.0,
 					"primary_key": [
 						0.0
 					],
@@ -3619,7 +4017,7 @@
 				},
 				{
 					"source_name": "PropState",
-					"product_type_ref": 21.0,
+					"product_type_ref": 23.0,
 					"primary_key": [
 						0.0
 					],
@@ -3696,40 +4094,6 @@
 		},
 		{
 			"Reducers": [
-				{
-					"source_name": "AdminConfigureAuth",
-					"params": {
-						"elements": [
-							{
-								"name": {
-									"some": "requireAuth"
-								},
-								"algebraic_type": {
-									"Bool": []
-								}
-							},
-							{
-								"name": {
-									"some": "clientIds"
-								},
-								"algebraic_type": {
-									"String": []
-								}
-							}
-						]
-					},
-					"visibility": {
-						"ClientCallable": []
-					},
-					"ok_return_type": {
-						"Product": {
-							"elements": []
-						}
-					},
-					"err_return_type": {
-						"String": []
-					}
-				},
 				{
 					"source_name": "AdminLoadMap",
 					"params": {
@@ -3891,6 +4255,66 @@
 					},
 					"visibility": {
 						"Private": []
+					},
+					"ok_return_type": {
+						"Product": {
+							"elements": []
+						}
+					},
+					"err_return_type": {
+						"String": []
+					}
+				},
+				{
+					"source_name": "RedeemLoginCode",
+					"params": {
+						"elements": [
+							{
+								"name": {
+									"some": "code"
+								},
+								"algebraic_type": {
+									"String": []
+								}
+							}
+						]
+					},
+					"visibility": {
+						"ClientCallable": []
+					},
+					"ok_return_type": {
+						"Product": {
+							"elements": []
+						}
+					},
+					"err_return_type": {
+						"String": []
+					}
+				},
+				{
+					"source_name": "RegisterLoginCode",
+					"params": {
+						"elements": [
+							{
+								"name": {
+									"some": "code"
+								},
+								"algebraic_type": {
+									"String": []
+								}
+							},
+							{
+								"name": {
+									"some": "token"
+								},
+								"algebraic_type": {
+									"String": []
+								}
+							}
+						]
+					},
+					"visibility": {
+						"ClientCallable": []
 					},
 					"ok_return_type": {
 						"Product": {
@@ -4155,7 +4579,13 @@
 		{
 			"RowLevelSecurity": [
 				{
+					"sql": "SELECT * FROM login_redeem WHERE owner = :sender"
+				},
+				{
 					"sql": "SELECT * FROM player_message WHERE owner = :sender"
+				},
+				{
+					"sql": "SELECT * FROM login_code WHERE owner = :sender"
 				}
 			]
 		},
@@ -4254,6 +4684,12 @@
 					},
 					{
 						"Table": {
+							"source_name": "LoginCode",
+							"canonical_name": "login_code"
+						}
+					},
+					{
+						"Table": {
 							"source_name": "MapProp",
 							"canonical_name": "map_prop"
 						}
@@ -4272,8 +4708,26 @@
 					},
 					{
 						"Table": {
+							"source_name": "LoginRedeem",
+							"canonical_name": "login_redeem"
+						}
+					},
+					{
+						"Table": {
 							"source_name": "ConnState",
 							"canonical_name": "conn_state"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "RedeemThrottle",
+							"canonical_name": "redeem_throttle"
+						}
+					},
+					{
+						"Table": {
+							"source_name": "Session",
+							"canonical_name": "session"
 						}
 					},
 					{
@@ -4304,12 +4758,6 @@
 						"Table": {
 							"source_name": "PropState",
 							"canonical_name": "prop_state"
-						}
-					},
-					{
-						"Function": {
-							"source_name": "AdminConfigureAuth",
-							"canonical_name": "admin_configure_auth"
 						}
 					},
 					{
@@ -4358,6 +4806,18 @@
 						"Function": {
 							"source_name": "Init",
 							"canonical_name": "init"
+						}
+					},
+					{
+						"Function": {
+							"source_name": "RedeemLoginCode",
+							"canonical_name": "redeem_login_code"
+						}
+					},
+					{
+						"Function": {
+							"source_name": "RegisterLoginCode",
+							"canonical_name": "register_login_code"
 						}
 					},
 					{
