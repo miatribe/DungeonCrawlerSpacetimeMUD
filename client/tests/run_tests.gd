@@ -258,6 +258,12 @@ func test_portals() -> void:
 			if DcmmLevelBuilder.portal_destination(m, pos) != "":
 				count += 1
 	check(count == 2, "exactly the two exits are portals (got %d)" % count)
+	var tut := DcmmMap.load_file("res://maps/tutorial.json")
+	var tut_portals: Array[Vector3i] = []
+	for pos: Vector3i in tut.cells:
+		if DcmmLevelBuilder.portal_destination(tut, pos) == "hub":
+			tut_portals.append(pos)
+	check(tut_portals == [Vector3i(11, 0, 1)], "the tutorial's finish cell is a portal to the hub (%s)" % [tut_portals])
 
 
 ## Shipped maps keep rooms apart with solid ground: two cells that touch (side by side or

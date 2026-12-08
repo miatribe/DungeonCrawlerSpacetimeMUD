@@ -255,9 +255,12 @@ func _apply_edge_state(e: Dictionary) -> void:
 # --- Portals (cells whose onEnter changes map) ----------------------------------
 
 const PORTAL_COLOR := Color(0.45, 0.55, 1.0)
+## Where completeTutorial sends players (the server's default HubMapKey).
+const TUTORIAL_EXIT_MAP := "hub"
 
 ## The map key a cell's onEnter sends the player to (a changeMap custom action, directly or
-## through runEvent / else branches), or "" if it doesn't.
+## through runEvent / else branches), or "" if it doesn't. The tutorial's completeTutorial
+## counts as a way to the hub.
 static func portal_destination(m: DcmmMap, pos: Vector3i) -> String:
 	var cell: Dictionary = m.cells.get(pos, {})
 	return _find_change_map(m, cell.get("onEnter"), 0)
@@ -275,6 +278,8 @@ static func _find_change_map(m: DcmmMap, ref: Variant, depth: int) -> String:
 				continue
 			if a.get("type") == "custom" and a.get("custom") == "changeMap":
 				return str(a.get("params", {}).get("map", ""))
+			if a.get("type") == "custom" and a.get("custom") == "completeTutorial":
+				return TUTORIAL_EXIT_MAP
 			if a.get("type") == "runEvent":
 				var found := _find_change_map(m, a.get("event"), depth + 1)
 				if found != "":
@@ -318,10 +323,10 @@ func _build_portal(pos: Vector3i, dest: String) -> void:
 	light.omni_range = cs * 3.0
 	root.add_child(light)
 	var label := Label3D.new()
-	var shown := dest
+	var shown := ""
 	if destination_name.is_valid():
 		shown = str(destination_name.call(dest))
-	label.text = shown if shown != "" else dest
+	label.text = shown if shown != "" else dest.capitalize()
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.position = Vector3(0, h + lh * 0.12, cs * 0.05)
 	label.pixel_size = 0.0035 * cs
