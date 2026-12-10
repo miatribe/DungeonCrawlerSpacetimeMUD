@@ -6,7 +6,7 @@ where things stand is in [docs/status.md](docs/status.md).
 
 | Folder | What |
 | --- | --- |
-| `client/` | Godot 4.7 project (Compatibility renderer, web export preset `Web`) |
+| `client/` | Godot 4.8 project (Compatibility renderer, web export preset `Web`) |
 | `client/maps/` | DCMM runtime JSON exports (`dcmm-map` v1). The server imports the shared ones |
 | `client/tests/maps/` | Sample DCMM maps used only by tests and the offline viewer (not exported) |
 | `server/` | SpacetimeDB 2.11 C# module: `Rules/` (pure, unit-tested) and `Module/` (tables, reducers) |

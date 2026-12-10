@@ -29,8 +29,7 @@ Test results at the end of this session:
 ## Needs you
 
 1. **Republish with a wipe.** Dropping the auth settings changed the `config` table, so the existing local `dungeon` database only takes the new module with `spacetime publish -s local dungeon -p server --delete-data --yes` (then re-import the maps). It held only test characters.
-2. **Where to host:** maincloud or self-hosted. Set `server` and `database` in `config/online.json`, then publish and import the maps there.
-3. **Design calls I made provisionally:**
+2. **Design calls I made provisionally:**
    - Death penalty: none beyond the trip home.
    - Monster stats and the XP table: `server/Rules/Progression.cs`.
    - Max level: 50.
