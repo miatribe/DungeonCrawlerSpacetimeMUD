@@ -1,6 +1,6 @@
 class_name GameUi
 extends CanvasLayer
-## All 2D UI, built in code: the login, name and login-code screens, the HUD (name, level, HP and XP
+## All 2D UI, built in code: the login, name, loading and login-code screens, the HUD (name, level, HP and XP
 ## bars, map), the message log and the chat box. Emits what the player chose; game.gd decides.
 
 signal continue_pressed
@@ -32,6 +32,10 @@ var chat_log: RichTextLabel
 var chat_input: LineEdit
 var chat_panel: PanelContainer
 var hurt_flash: ColorRect
+var loading_screen: ColorRect
+var loading_label: Label
+var _loading_text := ""
+var _loading_tween: Tween
 
 var login_panel: PanelContainer
 var login_status: Label
@@ -110,6 +114,25 @@ func _ready() -> void:
 	chat_input.focus_exited.connect(func() -> void: typing_changed.emit(false))
 	cv.add_child(chat_input)
 	chat_panel.visible = false
+
+	# Covers the HUD, chat and the half-built world; the login and code screens stay above it.
+	loading_screen = ColorRect.new()
+	loading_screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	loading_screen.color = Color(0.02, 0.02, 0.03)
+	loading_screen.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.add_child(loading_screen)
+	var lc := VBoxContainer.new()
+	lc.set_anchors_preset(Control.PRESET_CENTER)
+	lc.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	lc.grow_vertical = Control.GROW_DIRECTION_BOTH
+	lc.add_theme_constant_override("separation", 12)
+	loading_screen.add_child(lc)
+	lc.add_child(_title("Dungeon Crawler"))
+	loading_label = _label(18)
+	loading_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	loading_label.custom_minimum_size = Vector2(380, 0)
+	lc.add_child(loading_label)
+	loading_screen.visible = false
 
 	login_panel = _panel(root)
 	var lv: VBoxContainer = login_panel.get_child(0)
@@ -283,6 +306,37 @@ func hide_screens() -> void:
 	name_panel.visible = false
 
 
+## Puts the loading screen up at once (no fade in), over the HUD, chat and world.
+func show_loading(text := "Loading") -> void:
+	if _loading_tween != null:
+		_loading_tween.kill()
+		_loading_tween = null
+	_loading_text = text
+	loading_screen.modulate.a = 1.0
+	loading_screen.visible = true
+	_update_loading_label()
+
+
+## Fades the loading screen out.
+func hide_loading() -> void:
+	if not loading_screen.visible or _loading_tween != null:
+		return
+	_loading_tween = create_tween()
+	_loading_tween.tween_property(loading_screen, "modulate:a", 0.0, 0.3)
+	_loading_tween.tween_callback(func() -> void:
+		loading_screen.visible = false
+		_loading_tween = null)
+
+
+func is_loading() -> bool:
+	return loading_screen.visible and _loading_tween == null
+
+
+func _update_loading_label() -> void:
+	var dots := int(Time.get_ticks_msec() / 400) % 4
+	loading_label.text = _loading_text + ".".repeat(dots) + " ".repeat(3 - dots)
+
+
 func set_bars_visible(on: bool) -> void:
 	hp_bar.visible = on
 	xp_bar.visible = on
@@ -339,6 +393,8 @@ func add_chat(sender: String, text: String) -> void:
 
 
 func _process(_delta: float) -> void:
+	if loading_screen.visible:
+		_update_loading_label()
 	var now := Time.get_ticks_msec()
 	var changed := false
 	while not _log.is_empty() and now - int(_log[0].at) > LOG_SECONDS * 1000:

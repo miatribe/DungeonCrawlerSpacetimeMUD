@@ -139,6 +139,7 @@ func _on_session_started() -> void:
 
 func _on_session_lost(reason: String) -> void:
 	_leave_world()
+	ui.hide_loading()
 	ui.set_chat_visible(false)
 	ui.set_bars_visible(false)
 	_show_login(reason)
@@ -178,14 +179,27 @@ func _on_name_submitted(n: String) -> void:
 
 func _start_tutorial() -> void:
 	mode = "tutorial"
+	ui.show_loading("Loading the tutorial")
 	ui.hide_screens()
 	_load_local(TUTORIAL_MAP)
+	_reveal(world)
 
 
 func _start_offline_tutorial() -> void:
 	mode = "offline"
+	ui.show_loading("Loading the tutorial")
 	ui.hide_screens()
 	_load_local(TUTORIAL_MAP)
+	_reveal(world)
+
+
+## Lifts the loading screen once world `w` has been drawn a few times (the first frames of a
+## new level compile its shaders and stall), unless another world replaced it meanwhile.
+func _reveal(w: GameWorld) -> void:
+	for _i in 3:
+		await get_tree().process_frame
+	if w != null and world == w:
+		ui.hide_loading()
 
 
 func _load_local(path: String) -> void:
@@ -232,17 +246,20 @@ func _on_tutorial_custom(id: String, _params: Dictionary) -> void:
 func _enter_map(row: DungeonPlayer) -> void:
 	var def := Net.map_def_by_id(row.map_id)
 	if def == null:
+		ui.hide_loading()
 		ui.show_message("Unknown map %d on the server." % row.map_id, "error")
 		return
 	var path := "res://maps/%s.json" % def.key
 	var m := DcmmMap.load_file(path)
 	if m == null:
+		ui.hide_loading()
 		ui.show_message("This client doesn't have the map '%s'. Update the game." % def.key, "error")
 		return
 	if def.content_hash != "" and FileAccess.get_sha256(path) != def.content_hash:
 		ui.show_message("Map '%s' differs from the server's copy; things may not line up." % def.key, "warn")
 	mode = "entering"
 	_entering_map = row.map_id
+	ui.show_loading("Entering %s" % def.name)
 	_leave_world()
 	map = m
 	builder.build(map)
@@ -263,6 +280,9 @@ func _enter_map(row: DungeonPlayer) -> void:
 		return
 	mode = "online"
 	ow.start(Net.me)
+	await _reveal(ow)
+	if world != ow:
+		return
 	input.world = ow
 	ui.show_message("%s" % def.name, "custom")
 	if _args.has("walk") and not _walk_done:
