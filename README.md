@@ -12,6 +12,7 @@ where things stand is in [docs/status.md](docs/status.md).
 | `server/` | SpacetimeDB 2.11 C# module: `Rules/` (pure, unit-tested) and `Module/` (tables, reducers) |
 | `server-tests/` | `dotnet run` unit tests for `server/Rules` |
 | `tools/` | Map generators (`gen_tutorial_map.py`, `gen_world_maps.py`, `mapgen.py`), `import_map.py`, and `check_thin_walls.py` (touching cells with no connection) |
+| `tools/monsters/` | Blender scripts that build the monster models into `client/assets/monsters/*.glb` (see below) |
 | `docs/` | Plan, status, DCMM export format, SDK notes |
 
 ## Client layout
@@ -21,9 +22,22 @@ where things stand is in [docs/status.md](docs/status.md).
 - `scripts/net/login_store.gd`: the token this device keeps, and login codes (8 digits, shown once to a new character)
 - `scripts/world/online_world.gd`: shared map. Requests become reducers; rows become motion and map state
 - `scripts/world/local_world.gd` + `scripts/dcmm/dcmm_events.gd`: the client-only tutorial world and event interpreter
-- `scripts/world/actors_layer.gd`: other players and monsters (placeholder boxes with name and HP)
+- `scripts/world/actors_layer.gd`: other players (boxes) and monsters (animated models; `LOOKS` maps each enemy type to a model, tint and size)
+- `tests/monster_preview.tscn`: the monster models in the crypt hall, playing through their animations
 - `scripts/ui/game_ui.gd`: login, name, HUD bars, message log, chat
 - `scripts/main.gd` (`scenes/main.tscn`): the offline map harness (Tab cycles maps)
+
+## Monster models
+
+Slime, bat and goblin are built by Python scripts run inside Blender (5.0): each makes a
+rigged mesh with `idle`, `move`, `attack`, `hit` and `die` animations. Materials named
+`Body`, `BodyDark` and `BodyLight` are tinted per enemy type in the client.
+
+```
+blender -b --factory-startup --python tools/monsters/build.py -- [slime bat goblin] [--preview] [--closeup]
+```
+
+`--preview` renders a contact sheet per monster (a row per animation) to `tools/monsters/previews/`.
 
 ## Run locally
 

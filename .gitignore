@@ -19,3 +19,6 @@ server-tests/obj/
 
 # Python
 __pycache__/
+
+# Monster preview renders (tools/monsters/build.py --preview)
+tools/monsters/previews/
