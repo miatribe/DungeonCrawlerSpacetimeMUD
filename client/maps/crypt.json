@@ -2446,7 +2446,7 @@
       "side": "north",
       "onUse": "readEntry",
       "params": {
-        "text": "Mind the rats."
+        "text": "Mind the slimes."
       }
     },
     {
@@ -2498,7 +2498,7 @@
       "onUse": "use_torch_entry"
     },
     {
-      "id": "sp_rat_hall",
+      "id": "sp_slime_hall",
       "type": "spawner",
       "cell": {
         "x": 7,
@@ -2507,13 +2507,13 @@
       },
       "state": "default",
       "params": {
-        "monster": "rat",
+        "monster": "slime",
         "respawnSec": 20,
         "aggro": 4
       }
     },
     {
-      "id": "sp_rat_levers",
+      "id": "sp_slime_levers",
       "type": "spawner",
       "cell": {
         "x": 10,
@@ -2522,7 +2522,7 @@
       },
       "state": "default",
       "params": {
-        "monster": "rat",
+        "monster": "slime",
         "respawnSec": 25,
         "aggro": 4
       }
@@ -2543,7 +2543,7 @@
       }
     },
     {
-      "id": "sp_skel_a",
+      "id": "sp_goblin_a",
       "type": "spawner",
       "cell": {
         "x": 9,
@@ -2552,12 +2552,12 @@
       },
       "state": "default",
       "params": {
-        "monster": "skeleton",
+        "monster": "goblin",
         "respawnSec": 45
       }
     },
     {
-      "id": "sp_skel_b",
+      "id": "sp_goblin_b",
       "type": "spawner",
       "cell": {
         "x": 11,
@@ -2566,12 +2566,12 @@
       },
       "state": "default",
       "params": {
-        "monster": "skeleton",
+        "monster": "goblin",
         "respawnSec": 45
       }
     },
     {
-      "id": "sp_goblin",
+      "id": "sp_goblin_c",
       "type": "spawner",
       "cell": {
         "x": 8,
@@ -2585,7 +2585,7 @@
       }
     },
     {
-      "id": "sp_ghoul",
+      "id": "sp_goblin_d",
       "type": "spawner",
       "cell": {
         "x": 11,
@@ -2594,7 +2594,7 @@
       },
       "state": "default",
       "params": {
-        "monster": "ghoul",
+        "monster": "goblin",
         "respawnSec": 90,
         "aggro": 4
       }
@@ -2762,11 +2762,9 @@
           "name": "monster",
           "type": "enum",
           "options": [
-            "rat",
+            "slime",
             "bat",
-            "skeleton",
-            "goblin",
-            "ghoul"
+            "goblin"
           ],
           "required": true
         },
@@ -3031,7 +3029,7 @@
       "actions": [
         {
           "type": "showMessage",
-          "text": "\"Mind the rats. Pull both levers to reach the bones. The altar below blesses the brave.\""
+          "text": "\"Mind the slimes. Pull both levers to reach the bones. The altar below blesses the brave.\""
         }
       ]
     },

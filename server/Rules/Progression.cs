@@ -58,11 +58,9 @@ public static class Monsters
 {
     public static readonly MonsterStats[] All =
     {
-        new("rat", "Giant rat", 1, 6, 1, 2, 450, 1100, 12, 4),
+        new("slime", "Slime", 1, 8, 1, 2, 550, 1100, 12, 4),
         new("bat", "Cave bat", 2, 5, 1, 3, 300, 900, 15, 5),
-        new("skeleton", "Skeleton", 3, 16, 2, 4, 600, 1400, 35, 5),
         new("goblin", "Goblin", 4, 20, 2, 5, 400, 1200, 45, 6),
-        new("ghoul", "Ghoul", 6, 34, 3, 7, 700, 1600, 90, 4),
     };
 
     public static MonsterStats? Find(string id) => Array.Find(All, m => m.Id == id);

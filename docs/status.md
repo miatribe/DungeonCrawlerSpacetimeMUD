@@ -11,7 +11,7 @@ M0–M2 are in commit `1a072d0`, and M3–M8 (a first playable pass) are in `428
 | M5 shared state | Doors, levers, gates and surfaces are shared through the `EdgeState`, `PropState` and `SurfaceState` tables. The C# event interpreter mirrors the GDScript one. | E2E (shrine door), server unit tests |
 | M6 enemies | Spawners, a 150 ms enemy tick (it runs only on maps with online players), idle, wander and chase AI with breadth-first pathing, and respawns. | E2E, real client run |
 | M7 progression | Melee combat (F), XP and level-ups (exponential curve), HP and XP bars, damage numbers. Death sends you to the hub at full HP after 3 s. | E2E (kill, XP, death), screenshot |
-| M8 dungeons | `crypt` map: rats, a bat, skeletons, a goblin and a ghoul, a two-lever shared gate, a ladder down to the ossuary, and a portal back to the hub. Map changes swap subscriptions on the client. | E2E (portal), real client run |
+| M8 dungeons | `crypt` map: slimes, a bat and goblins, a two-lever shared gate, a ladder down to the ossuary, and a portal back to the hub. Map changes swap subscriptions on the client. | E2E (portal), real client run |
 
 Test results at the end of this session:
 
@@ -22,8 +22,8 @@ Test results at the end of this session:
   - seeing each other, chat and the chat rate limit;
   - the cooldown, a bump, and the shared door;
   - the crypt portal and map-filtered rows;
-  - killing a rat for XP, then dying and respawning on the hub.
-- The real client ran the whole flow windowed with scripted input: login, name, the full tutorial, hub, crypt, and killing a rat.
+  - killing a slime for XP, then dying and respawning on the hub.
+- The real client ran the whole flow windowed with scripted input: login, name, the full tutorial, hub, crypt, and killing a slime.
 - Web export (`client/builds/web`, threads off): it loads, connects, gets a dev identity and shows the name prompt. Keys typed by the automated browser didn't reach Godot's text box, so the web name entry and gameplay still need a try by hand.
 
 ## Needs you

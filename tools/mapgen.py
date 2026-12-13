@@ -48,7 +48,7 @@ PROP_TYPES = {
     "torch": {"name": "Torch", "states": ["lit", "out"], "initialState": "lit", "preview": {"color": "#ff9a30", "icon": "generic"}},
     # Server-side: becomes a SpawnPoint row. Clients don't draw it.
     "spawner": {"name": "Monster spawner", "states": ["default"], "initialState": "default",
-                "params": [{"name": "monster", "type": "enum", "options": ["rat", "bat", "skeleton", "goblin", "ghoul"], "required": True},
+                "params": [{"name": "monster", "type": "enum", "options": ["slime", "bat", "goblin"], "required": True},
                            {"name": "respawnSec", "type": "int", "default": 30},
                            {"name": "aggro", "type": "int", "default": 5}],
                 "preview": {"color": "#d04040", "icon": "generic"}},
@@ -59,7 +59,7 @@ CUSTOM_TYPES = {
         {"name": "map", "type": "string", "required": True}, {"name": "cell", "type": "gridPos"},
         {"name": "facing", "type": "direction"}]},
     "spawnMonster": {"category": "action", "name": "Spawn monster", "params": [
-        {"name": "monster", "type": "enum", "options": ["rat", "bat", "skeleton", "goblin", "ghoul"], "required": True},
+        {"name": "monster", "type": "enum", "options": ["slime", "bat", "goblin"], "required": True},
         {"name": "at", "type": "gridPos", "required": True}]},
     "heal": {"category": "action", "name": "Heal player", "params": [
         {"name": "amount", "type": "int"}, {"name": "cooldownSec", "type": "int"}]},

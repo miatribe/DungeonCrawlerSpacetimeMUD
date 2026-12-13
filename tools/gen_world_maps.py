@@ -124,25 +124,25 @@ def crypt():
     b.on((9, 1, 0), "onEnter", {"once": True, "actions": [msg("Two levers, two walls. Pull both and the gate south opens for everyone.")]})
     b.on((10, 9, 0), "onEnter", {"once": True, "actions": [msg("A ladder leads down into the ossuary.")]})
 
-    b.prop("sign_entry", "sign", (2, 0, 0), side="north", onUse="readEntry", params={"text": "Mind the rats."})
+    b.prop("sign_entry", "sign", (2, 0, 0), side="north", onUse="readEntry", params={"text": "Mind the slimes."})
     b.prop("lever_w", "lever", (9, 0, 0), side="north", onUse="pull_lever_w")
     b.prop("lever_e", "lever", (11, 4, 0), side="south", onUse="pull_lever_e")
     b.prop("altar", "altar", (12, 12, -1), side="east", onUse="touchAltar")
     torch(b, "torch_entry", (1, 2, 0), "south")
 
-    b.spawner("sp_rat_hall", (7, 1, 0), "rat", respawn=20, aggro=4)
-    b.spawner("sp_rat_levers", (10, 2, 0), "rat", respawn=25, aggro=4)
+    b.spawner("sp_slime_hall", (7, 1, 0), "slime", respawn=20, aggro=4)
+    b.spawner("sp_slime_levers", (10, 2, 0), "slime", respawn=25, aggro=4)
     b.spawner("sp_bat_levers", (11, 0, 0), "bat", respawn=30, aggro=5)
-    b.spawner("sp_skel_a", (9, 8, 0), "skeleton", respawn=45)
-    b.spawner("sp_skel_b", (11, 7, 0), "skeleton", respawn=45)
-    b.spawner("sp_goblin", (8, 12, -1), "goblin", respawn=60)
-    b.spawner("sp_ghoul", (11, 11, -1), "ghoul", respawn=90, aggro=4)
+    b.spawner("sp_goblin_a", (9, 8, 0), "goblin", respawn=45)
+    b.spawner("sp_goblin_b", (11, 7, 0), "goblin", respawn=45)
+    b.spawner("sp_goblin_c", (8, 12, -1), "goblin", respawn=60)
+    b.spawner("sp_goblin_d", (11, 11, -1), "goblin", respawn=90, aggro=4)
 
     lever_events(b, "lever_w", "lever_e", "bone_gate",
                  "Both levers are down. The bone gate grinds open!",
                  "A lever clicks. The gate waits for its partner.")
     b.event("bumpGate", actions=[msg("The iron gate won't budge. Two levers in this room work it.")])
-    b.event("readEntry", actions=[msg("\"Mind the rats. Pull both levers to reach the bones. The altar below blesses the brave.\"")])
+    b.event("readEntry", actions=[msg("\"Mind the slimes. Pull both levers to reach the bones. The altar below blesses the brave.\"")])
     b.event("touchAltar",
             conditions=[custom_condition("minLevel", level=4)],
             actions=[{"type": "runEvent", "event": "altarHeal"}],

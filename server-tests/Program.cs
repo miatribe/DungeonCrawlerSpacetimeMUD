@@ -37,8 +37,8 @@ Check(Progression.LevelFor(Progression.XpForLevel(7)) == 7, "XpForLevel / LevelF
 Check(Progression.LevelFor(Progression.XpForLevel(5) + 10_000) > 5, "one big award gives several levels");
 Check(Progression.LevelFor(ulong.MaxValue / 2) == Progression.MaxLevel, "level cap");
 Check(Progression.TutorialRewardXp < Progression.XpToNext(1), "tutorial reward stays under a level");
-var rat = Monsters.Find("rat")!;
-Check(Progression.KillXp(rat, 1) == rat.Xp && Progression.KillXp(rat, 20) < rat.Xp, "kill XP decays when out-levelled");
+var slime = Monsters.Find("slime")!;
+Check(Progression.KillXp(slime, 1) == slime.Xp && Progression.KillXp(slime, 20) < slime.Xp, "kill XP decays when out-levelled");
 
 // --- Names and chat ----------------------------------------------------------------
 Check(Names.Problem("Ab") is not null && Names.Problem("Abc") is null, "name length");
