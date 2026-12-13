@@ -1,4 +1,4 @@
-"""Slime: a glossy gumdrop blob with big eyes. Moves by hopping, attacks by lunging and
+"""Slime: a glossy gumdrop blob with a scowl and a mouth full of teeth. Moves by hopping, attacks by lunging and
 splatting, dies by melting into a puddle. About 0.3 m tall at scale 1."""
 import math
 
@@ -12,9 +12,10 @@ CAM_DIST = 1.1
 def build():
     body, dark, light = body_mats()
     body.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.18
-    white = mat("EyeWhite", (0.95, 0.95, 0.92), 0.3)
+    eye = mat("Eye", (1.0, 0.8, 0.15), 0.3, emit=(1.0, 0.65, 0.05), emit_strength=2.5)
     black = mat("Pupil", (0.02, 0.02, 0.03), 0.2)
-    mouth = mat("Mouth", (0.08, 0.02, 0.03), 0.6)
+    mouth = mat("Mouth", (0.06, 0.01, 0.02), 0.6)
+    tooth = mat("Tooth", (0.9, 0.88, 0.72), 0.4)
 
     m = Model("Slime")
     m.bone("root", (0, 0, 0), (0, 0, 0.05))
@@ -35,15 +36,27 @@ def build():
             shrink = 1 - 0.25 * t ** 2
             v.co.x *= shrink
             v.co.y *= shrink
-    # Highlight blob and a lighter belly so it reads as wet.
+    # Highlight so it reads as wet.
     m.sphere("body", light, (0.05, 0.09, 0.2), (0.035, 0.02, 0.025), rot=(0, 0, 30), segments=8, rings=6)
-    m.sphere("body", light, (0, 0.11, 0.06), (0.13, 0.09, 0.06), segments=14, rings=8)
 
-    for side in (-1, 1):
-        m.sphere("body", white, (side * 0.06, 0.15, 0.15), (0.043, 0.03, 0.053), segments=12, rings=8)
-        m.sphere("body", black, (side * 0.06, 0.18, 0.145), (0.022, 0.012, 0.028), segments=10, rings=6)
-        m.sphere("body", white, (side * 0.055 + 0.01, 0.19, 0.16), 0.007, segments=6, rings=4)
-    m.sphere("body", mouth, (0, 0.176, 0.09), (0.03, 0.012, 0.012), segments=10, rings=6)
+    # Face: narrow glowing eyes with slit pupils under a heavy V-shaped brow, and a wide
+    # maw full of crooked teeth.
+    for s in (-1, 1):
+        m.sphere("body", eye, (s * 0.056, 0.168, 0.158), (0.03, 0.012, 0.015),
+                 rot=(0, -s * 18, -s * 18), segments=12, rings=6)
+        m.sphere("body", black, (s * 0.054, 0.179, 0.157), (0.0045, 0.004, 0.012),
+                 rot=(0, -s * 10, 0), segments=6, rings=4)
+        m.box("body", dark, (s * 0.052, 0.168, 0.182), (0.075, 0.035, 0.02),
+              rot=(0, -s * 28, -s * 16), smooth=True, subdiv=1)
+    m.sphere("body", mouth, (0, 0.162, 0.082), (0.088, 0.032, 0.042), segments=16, rings=8)
+    for i, x in enumerate((-0.06, -0.037, -0.013, 0.012, 0.036, 0.06)):
+        y = 0.188 - 4 * x * x
+        m.cone("body", tooth, (x, y, 0.112 - 0.004 * (i % 2)), 0.011, 0.0, 0.036 + 0.01 * (i % 2),
+               rot=(165, 0, 0), verts=5)
+    for i, x in enumerate((-0.048, -0.024, 0.0, 0.024, 0.048)):
+        y = 0.186 - 4 * x * x
+        m.cone("body", tooth, (x, y, 0.05), 0.009, 0.0, 0.028 + 0.008 * ((i + 1) % 2),
+               rot=(-15, 0, 0), verts=5)
 
     arm = m.finish()
 
